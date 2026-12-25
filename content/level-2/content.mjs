@@ -41,7 +41,7 @@ export const units = [
     act: ['First, look happy. Then look sad.', 'Primero, pon cara feliz. Luego pon cara triste.', 'acthappysad'],
     sight: ['because', 'now', 'says'] },
 
-  { id: 'move', title: 'Move and play', es: 'Muévete y juega', color: '#8fd694', area: 'Social and instructional',
+  { id: 'move', title: 'On the move', es: 'En movimiento', color: '#8fd694', area: 'Social and instructional',
     words: [['run', 'correr', 'run'], ['jump', 'saltar', 'jump'], ['kick', 'patear', 'kick'], ['throw', 'lanzar', 'throw'], ['swim', 'nadar', 'swim'], ['dance', 'bailar', 'dance'], ['sing', 'cantar', 'sing'], ['climb', 'trepar', 'climb']],
     phrases: [['He is running to the bus.', 'Él corre hacia el autobús.', 'runbus', 'running', ['singing', 'swimming']], ['Can you throw the ball to me?', '¿Me puedes lanzar la pelota?', 'throwtome', 'throw', ['sing', 'swim']],
       ['They are dancing to the music.', 'Ellos bailan con la música.', 'dancemusic', 'dancing', ['kicking', 'climbing']], ['She is climbing the tree.', 'Ella trepa el árbol.', 'climbtree', 'climbing', ['singing', 'throwing']]],

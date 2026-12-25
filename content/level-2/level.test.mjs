@@ -18,22 +18,24 @@ test('lesson ids start with the level, and every grade gets a full lesson', () =
   }
 });
 
-test('nothing is asked before it is taught', () => {
+test.each([0, 5, 6, 12])('nothing is asked before it is taught, grade %i', (grade) => {
+  const suits = (steps) => steps.filter((s) => s.minGrade <= grade && grade <= s.maxGrade);
   const met = new Set(Object.keys(level.items).filter((id) => id.startsWith('old.')));
   for (const l of level.lessons.filter((l) => !l.check)) {
     const taught = (s) => [s.id ?? s.ids ?? s.pages ?? []].flat();
-    for (const s of l.warmup) for (const id of taught(s)) expect(met.has(id), `${l.id} warm-up ${id}`).toBe(true);
-    for (const s of l.steps) {
+    for (const s of suits(l.warmup)) for (const id of taught(s)) expect(met.has(id), `${l.id} warm-up ${id}`).toBe(true);
+    for (const s of suits(l.steps)) {
       const isNew = s.type === 'learn' || s.type === 'story' || s.type === 'do' || !taught(s).some((id) => level.items[id].kind === 'word');
       for (const id of taught(s)) isNew ? met.add(id) : expect(met.has(id), `${l.id} ${id}`).toBe(true);
     }
-    for (const s of l.review) for (const id of taught(s)) expect(met.has(id), `${l.id} review ${id}`).toBe(true);
+    for (const s of suits(l.review)) for (const id of taught(s)) expect(met.has(id), `${l.id} review ${id}`).toBe(true);
   }
 });
 
-test('the 80 new words do not repeat Level 1', () => {
+test.each([5, 12])('grade %i learns 80 new words that Level 1 does not teach', (grade) => {
   const known = before.flatMap((u) => u.words.map(([text]) => text));
-  const words = level.units.flatMap((u) => u.words.map((id) => level.items[id].text));
+  const steps = level.lessons.flatMap((l) => l.steps).filter((s) => s.type === 'learn' && s.minGrade <= grade && grade <= s.maxGrade);
+  const words = [...new Set(steps.map((s) => level.items[s.id]))].filter((i) => i.kind === 'word').map((i) => i.text);
   expect(words).toHaveLength(80);
   expect(words.filter((w) => known.includes(w))).toEqual([]);
 });

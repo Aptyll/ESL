@@ -1,4 +1,4 @@
-import { pictureUrl, stepsFor, useLevel } from '../lesson/content';
+import { pictureUrl, stepsFor, titleFor, useLevel, wordsFor } from '../lesson/content';
 import { READY, useCurrentLevel } from '../lesson/levels';
 import { nextLesson } from '../lesson/logic';
 import { useProgress } from '../lesson/useProgress';
@@ -77,12 +77,12 @@ function Lessons({ n }: { n: number }) {
               <Hear text={u.title} />
             </div>
             <div className="trio">
-              {u.words.slice(0, 3).map((id) => (
+              {wordsFor(level, u, grade).slice(0, 3).map((id) => (
                 <img key={id} src={pictureUrl(n, level.items[id].pic)} alt="" loading="lazy" />
               ))}
             </div>
             <div className="lessons">
-              {level.lessons.filter((l) => l.unit === u.id).map((l) => link(l, `${l.day}. ${l.title}`))}
+              {level.lessons.filter((l) => l.unit === u.id).map((l) => link(l, `${l.day}. ${titleFor(l, grade)}`))}
             </div>
           </section>
         ))}

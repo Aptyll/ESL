@@ -119,6 +119,15 @@ export function prepare(level: Level): Level {
 /** The steps of a lesson that suit a grade. */
 export const fits = (s: Step, grade: number) => (s.minGrade ?? 0) <= grade && grade <= (s.maxGrade ?? 12);
 export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => fits(s, grade));
+/** A lesson's name for a grade. A story lesson is named after the story that the grade reads. */
+export const titleFor = (l: Lesson, grade: number) => stepsFor(l.steps, grade).find((s) => s.type === 'story')?.title ?? l.title;
+/** The words of a unit that a grade learns, or all of them when the lessons do not say. */
+export function wordsFor(level: Level, unit: Unit, grade: number): string[] {
+  const steps = level.lessons.filter((l) => l.unit === unit.id).flatMap((l) => stepsFor(l.steps, grade));
+  const learned = new Set(steps.flatMap((s) => (s.type === 'learn' ? [s.id] : [])));
+  const words = unit.words.filter((id) => learned.has(id));
+  return words.length ? words : unit.words;
+}
 
 /** The items a step is about. A sight word is not an item. */
 export const idsOf = (s: Step): string[] =>

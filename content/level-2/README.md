@@ -3,6 +3,7 @@
 The source of the Level 2 lessons. The site loads `public/levels/2/`, which is built from here and should not be edited by hand. After a change, run `npm run content` and commit the result. `npm test` fails if the two are out of step.
 
 - `content.mjs`: themes, words, sentences, stories, questions and their Spanish help lines. **The Spanish is a draft: a fluent speaker has not checked it yet**
+- `older.mjs`: what grades 6 to 12 get instead: other words, sentences and 9 other stories, about jobs, tests and money. Everything it does not name is shared with `content.mjs`
 - `art.mjs`: pictures, drawn with Level 1's helpers. `icons.json` holds the extra Microsoft Fluent Emoji (license in `../level-1/LICENSE-fluent-emoji.txt`) and `letters.json` the extra Andika letters
 - `build.mjs`: makes the lessons, warm-ups, reviews and check
 
@@ -24,6 +25,8 @@ The format is Level 1's (see `../level-1/README.md`), with three more steps, sho
 
 Items with `review: true` are never taught with a `learn` step. Ids that start with `old.` are Level 1 words.
 
-Kindergarten skips steps that need reading or building a sentence, 1st grade skips the longer sentences, and building the longest sentences starts in 4th grade. All other content is the same for every grade.
+Kindergarten skips steps that need reading or building a sentence, 1st grade skips the longer sentences, and building the longest sentences starts in 4th grade. 
+
+Every step carries `minGrade` and `maxGrade`, so one lesson id holds both versions: kindergarten to 5th grade, and 6th to 12th. The themes, their order and the written words are the same in both.
 
 Themes and activities follow the Level 2 abilities in WIDA's public Can Do Descriptors and the 2020 standards' proficiency level descriptors. All questions are original.
