@@ -45,8 +45,16 @@ export function PracticeFrame(props: {
   );
 }
 
-export function Finished(props: { skill: Skill; title: string; onAgain: () => void; children?: ReactNode }) {
-  const { skill, title, onAgain, children } = props;
+export function Finished(props: {
+  skill: Skill;
+  title: string;
+  goalsMet: boolean;
+  onAgain: () => void;
+  children?: ReactNode;
+}) {
+  const { skill, title, goalsMet, onAgain, children } = props;
+  // The day's goals were just finished, so the reward comes before anything else.
+  const next = goalsMet ? 'goals-done' : practiceRoute(skill);
   return (
     <>
       <div role="status">
@@ -58,11 +66,13 @@ export function Finished(props: { skill: Skill; title: string; onAgain: () => vo
       </div>
       {children}
       <div className="pa-actions">
-        <button type="button" className="btn quiet" onClick={onAgain}>
-          Try again
-        </button>
-        <button type="button" className="btn" onClick={() => go(practiceRoute(skill))}>
-          More practice
+        {!goalsMet && (
+          <button type="button" className="btn quiet" onClick={onAgain}>
+            Try again
+          </button>
+        )}
+        <button type="button" className="btn" onClick={() => go(next)}>
+          {goalsMet ? 'Next' : 'More practice'}
           <Icon name="next" />
         </button>
       </div>

@@ -2,19 +2,23 @@
  * Daily and weekly goal rules. Pure functions, no storage and no React.
  *
  * - A day has three small goals. Speaking is always one; the student picks the other two.
- * - A day counts for the week when its three goals are done.
- * - The student picks how many days a week (3 to 5). Any days count, so a missed day costs nothing.
+ * - Students have one 20-minute session a day, at school, Monday to Friday.
+ * - A day counts when its three goals are done, or after 12 minutes of practice, so slow work counts too.
+ * - The student picks how many days a week (3 to 5). It starts at 4, so an absence costs nothing.
  * - Progress is practice done in each skill. It is never a predicted WIDA level.
  */
 
 export const SKILLS = ['listening', 'speaking', 'reading', 'writing'] as const;
 export type Skill = (typeof SKILLS)[number];
 
-export const SIZES = [5, 10, 15] as const;
+export const SIZES = [2, 3, 5, 8] as const;
 export type GoalSize = (typeof SIZES)[number];
 
 export const WEEK_TARGETS = [3, 4, 5] as const;
 export type WeekTarget = (typeof WEEK_TARGETS)[number];
+
+/** Leaves room in a 20-minute session for signing in, new words and the reward. */
+export const ENOUGH_SECONDS = 12 * 60;
 
 export interface Activity {
   skill: Skill;
@@ -33,7 +37,7 @@ export interface DayRecord {
   plan: Plan;
   items: Record<Skill, number>;
   seconds: number;
-  /** Stays true once reached, even if the student then picks bigger goals. */
+  /** Goals done, or enough time spent. Stays true once reached, even if the student then picks bigger goals. */
   complete: boolean;
 }
 
@@ -47,8 +51,14 @@ export interface GoalsState {
 
 export const DEFAULT_PLAN: Plan = { skills: ['listening', 'speaking', 'writing'], size: 5 };
 
-export function emptyState(): GoalsState {
-  return { version: 1, plan: DEFAULT_PLAN, weekTarget: 3, days: {} };
+/** Kindergarten and 1st grade start with reading, because early lessons have little or no writing for them. */
+const YOUNG_PLAN: Plan = { skills: ['listening', 'speaking', 'reading'], size: 3 };
+export const isYoung = (grade: number) => grade <= 1;
+export const planFor = (grade: number): Plan => (isYoung(grade) ? YOUNG_PLAN : DEFAULT_PLAN);
+export const sizesFor = (grade: number): GoalSize[] => (isYoung(grade) ? [2, 3, 5] : [3, 5, 8]);
+
+export function emptyState(plan: Plan = DEFAULT_PLAN): GoalsState {
+  return { version: 1, plan, weekTarget: 4, days: {} };
 }
 
 /** The student's own calendar date. toISOString would give the UTC date, which is tomorrow by evening in Alabama. */
@@ -58,11 +68,11 @@ export function dateKey(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-/** The seven dates, Monday to Sunday, of the week that holds `date`. */
+/** The school days, Monday to Friday, of the week that holds `date`. Weeks start on Monday. */
 export function weekDates(date: Date): Date[] {
   const sinceMonday = (date.getDay() + 6) % 7;
   return Array.from(
-    { length: 7 },
+    { length: 5 },
     (_, i) => new Date(date.getFullYear(), date.getMonth(), date.getDate() - sinceMonday + i),
   );
 }
@@ -89,7 +99,8 @@ function newDay(plan: Plan): DayRecord {
 }
 
 function withCompletion(day: DayRecord): DayRecord {
-  const complete = day.complete || day.plan.skills.every((s) => day.items[s] >= day.plan.size);
+  const complete =
+    day.complete || day.seconds >= ENOUGH_SECONDS || day.plan.skills.every((s) => day.items[s] >= day.plan.size);
   return { ...day, complete };
 }
 
@@ -135,6 +146,8 @@ export function todayGoals(state: GoalsState, now: Date): Goal[] {
     complete: day.items[skill] >= day.plan.size,
   }));
 }
+
+export const isDayComplete = (state: GoalsState, now: Date) => state.days[dateKey(now)]?.complete ?? false;
 
 export type DayStatus = 'done' | 'some' | 'none';
 
@@ -213,8 +226,8 @@ function parsePlan(value: unknown): Plan {
 }
 
 /** Reads saved data. Anything damaged falls back to a safe value so the page always opens. */
-export function readState(raw: unknown): GoalsState {
-  if (!isObject(raw) || raw.version !== 1) return emptyState();
+export function readState(raw: unknown, plan: Plan = DEFAULT_PLAN): GoalsState {
+  if (!isObject(raw) || raw.version !== 1) return emptyState(plan);
   const days: GoalsState['days'] = {};
   for (const [key, value] of Object.entries(isObject(raw.days) ? raw.days : {})) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !isObject(value)) continue;
@@ -228,7 +241,7 @@ export function readState(raw: unknown): GoalsState {
   return {
     version: 1,
     plan: parsePlan(raw.plan),
-    weekTarget: WEEK_TARGETS.find((t) => t === raw.weekTarget) ?? 3,
+    weekTarget: WEEK_TARGETS.find((t) => t === raw.weekTarget) ?? 4,
     days,
   };
 }
