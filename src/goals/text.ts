@@ -26,6 +26,7 @@ export const TEXT = {
   allDone: { en: 'You did it! See you next time.', es: '¡Lo lograste! Hasta la próxima.' },
   youDidIt: { en: 'You did it!', es: '¡Lo lograste!' },
   dayDone: { en: 'You finished today.', es: 'Terminaste por hoy.' },
+  newWords: { en: 'New words', es: 'Palabras nuevas' },
   seeYou: { en: 'See you next time', es: 'Hasta la próxima' },
   start: { en: 'Start', es: 'Empezar' },
   keepGoing: { en: 'Keep going', es: 'Seguir' },
