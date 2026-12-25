@@ -1,0 +1,202 @@
+.path-page {
+  display: grid;
+  /* The map is as wide as fits the window's height, and the goals take the rest. */
+  grid-template-columns: minmax(0, calc((100dvh - var(--topbar)) * 1048 / 824)) minmax(372px, 1fr);
+  background: linear-gradient(var(--paper) 0 0) right / 372px 100% no-repeat;
+}
+.path-page aside {
+  background: var(--paper);
+  padding: 30px clamp(20px, 2.4vw, 40px);
+}
+.path-page aside > * {
+  max-width: 520px;
+  margin-inline: auto;
+}
+.map {
+  position: relative;
+  align-self: start;
+}
+.map picture img {
+  width: 100%;
+  height: auto;
+}
+.hello {
+  position: absolute;
+  left: 3.8%;
+  top: 4%;
+  font-size: 22px;
+}
+.hello .hear {
+  background: var(--paper);
+}
+.map ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+}
+.stop button {
+  position: absolute;
+  transform: translate(-50%, -30px);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fff;
+  border: 3px solid #fff;
+  font: 800 27px/1 var(--font-title);
+  transition: transform 0.15s;
+}
+.stop button:hover .dot {
+  transform: scale(1.08);
+}
+.current button {
+  transform: translate(-50%, -42px);
+}
+.current .dot {
+  width: 84px;
+  height: 84px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 5px solid var(--ink);
+  font-size: 40px;
+}
+.sign {
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 4px 12px 6px;
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sign strong {
+  display: block;
+  font-size: 16px;
+}
+@media (max-width: 1100px) {
+  .path-page {
+    grid-template-columns: 1fr;
+    background: none;
+  }
+}
+@media (max-width: 640px) {
+  .path-page aside {
+    display: none; /* phones have the Today tab */
+  }
+  .hello {
+    color: #fff;
+    left: 18px;
+    top: 12px;
+    font-size: 18px;
+    max-width: 55%;
+  }
+  .hello h1 {
+    font-size: 32px;
+  }
+  .hello .row {
+    gap: 8px;
+  }
+  .hello .hear {
+    color: var(--ink);
+  }
+  .stop {
+    left: var(--tx);
+    top: var(--ty);
+  }
+  .stop button {
+    transform: translate(-50%, -25px);
+    gap: 3px;
+  }
+  .dot {
+    width: 50px;
+    height: 50px;
+    font-size: 23px;
+  }
+  .current button {
+    transform: translate(-50%, -33px);
+  }
+  .current .dot {
+    width: 66px;
+    height: 66px;
+    font-size: 32px;
+  }
+  .sign {
+    font-size: 14px;
+    padding: 3px 9px 4px;
+  }
+  .sign strong {
+    font-size: 15px;
+  }
+}
+
+/* Level page */
+.units {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 20px;
+}
+.unit {
+  border-radius: 24px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.unit .row {
+  justify-content: space-between;
+}
+.unit h2 {
+  font-size: 27px;
+}
+.unit .help {
+  color: var(--ink);
+}
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.trio img {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+}
+.lessons {
+  display: grid;
+  gap: 8px;
+}
+.lessons a {
+  min-height: 52px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.65);
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lessons a:hover {
+  background: #fff;
+}
+.lessons .next {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.lessons .next:hover {
+  background: #22365c;
+}

@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'react';
+
+/** The lesson format. content/level-1/README.md describes it from the author's side. */
+export interface Item {
+  text: string;
+  es?: string;
+  pic: string;
+  kind: 'word' | 'phrase';
+  /** What to give a computer voice when the spelling can be read two ways. */
+  say?: string;
+}
+export type Step = StepKind & {
+  /** Too hard before this grade (0 is kindergarten). */
+  minGrade?: number;
+};
+type StepKind =
+  | { type: 'learn' | 'say' | 'do'; id: string }
+  | { type: 'listen' | 'read' | 'label'; id: string; choices: string[] }
+  | { type: 'sight'; text: string; choices: string[] }
+  | { type: 'cloze'; id: string; blank: string; choices: string[] }
+  | { type: 'spell'; id: string; copy?: boolean; tiles: string[] }
+  | { type: 'order'; id: string; tiles: string[] };
+export interface Unit {
+  id: string;
+  title: string;
+  es?: string;
+  color: string;
+  words: string[];
+  phrases: string[];
+  sight: string[];
+}
+export interface Lesson {
+  id: string;
+  unit: string;
+  day: number;
+  title: string;
+  es?: string;
+  /** A check has no second tries and keeps the best score. */
+  check?: boolean;
+  steps: Step[];
+}
+export interface Level {
+  level: number;
+  name: string;
+  items: Record<string, Item>;
+  units: Unit[];
+  lessons: Lesson[];
+}
+export type Skill = 'listening' | 'speaking' | 'reading' | 'writing';
+export const SKILLS: Skill[] = ['listening', 'speaking', 'reading', 'writing'];
+
+const skills: Record<Step['type'], Skill | null> = {
+  learn: null,
+  listen: 'listening',
+  sight: 'listening',
+  do: 'listening',
+  read: 'reading',
+  label: 'reading',
+  say: 'speaking',
+  cloze: 'writing',
+  spell: 'writing',
+  order: 'writing',
+};
+export const skillOf = (s: Step) => skills[s.type];
+
+/** Lessons can gain new kinds of steps before the site learns to show them. Those are left out. */
+export function prepare(level: Level): Level {
+  return { ...level, lessons: level.lessons.map((l) => ({ ...l, steps: l.steps.filter((s) => s.type in skills) })) };
+}
+
+/** The steps of a lesson that suit a grade. */
+export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => (s.minGrade ?? 0) <= grade);
+
+export const pictureUrl = (level: number, pic: string) => `./levels/${level}/pictures/${pic}.svg`;
+
+const cache = new Map<number, Promise<Level>>();
+function loadLevel(n: number): Promise<Level> {
+  let p = cache.get(n);
+  if (!p) {
+    p = fetch(`./levels/${n}/level.json`).then(async (r) => {
+      if (!r.ok) throw new Error(`Level ${n} did not load (${r.status})`);
+      return prepare((await r.json()) as Level);
+    });
+    p.catch(() => cache.delete(n));
+    cache.set(n, p);
+  }
+  return p;
+}
+
+export function useLevel(n: number): { level: Level | null; failed: boolean; retry: () => void } {
+  const [state, setState] = useState<{ level: Level | null; failed: boolean }>({ level: null, failed: false });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let live = true;
+    setState((s) => ({ ...s, failed: false }));
+    loadLevel(n).then(
+      (level) => live && setState({ level, failed: false }),
+      () => live && setState({ level: null, failed: true }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [n, attempt]);
+  return { ...state, retry: () => setAttempt((a) => a + 1) };
+}
