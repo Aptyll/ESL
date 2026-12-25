@@ -10,7 +10,7 @@
 export const SKILLS = ['listening', 'speaking', 'reading', 'writing'] as const;
 export type Skill = (typeof SKILLS)[number];
 
-export const SIZES = [5, 10, 15] as const;
+export const SIZES = [3, 5, 10, 15] as const;
 export type GoalSize = (typeof SIZES)[number];
 
 export const WEEK_TARGETS = [3, 4, 5] as const;
@@ -47,8 +47,14 @@ export interface GoalsState {
 
 export const DEFAULT_PLAN: Plan = { skills: ['listening', 'speaking', 'writing'], size: 5 };
 
-export function emptyState(): GoalsState {
-  return { version: 1, plan: DEFAULT_PLAN, weekTarget: 3, days: {} };
+/** Kindergarten and 1st grade start with reading, because early lessons have little or no writing for them. */
+const YOUNG_PLAN: Plan = { skills: ['listening', 'speaking', 'reading'], size: 3 };
+export const isYoung = (grade: number) => grade <= 1;
+export const planFor = (grade: number): Plan => (isYoung(grade) ? YOUNG_PLAN : DEFAULT_PLAN);
+export const sizesFor = (grade: number): GoalSize[] => (isYoung(grade) ? [3, 5, 10] : [5, 10, 15]);
+
+export function emptyState(plan: Plan = DEFAULT_PLAN): GoalsState {
+  return { version: 1, plan, weekTarget: 3, days: {} };
 }
 
 /** The student's own calendar date. toISOString would give the UTC date, which is tomorrow by evening in Alabama. */
@@ -213,8 +219,8 @@ function parsePlan(value: unknown): Plan {
 }
 
 /** Reads saved data. Anything damaged falls back to a safe value so the page always opens. */
-export function readState(raw: unknown): GoalsState {
-  if (!isObject(raw) || raw.version !== 1) return emptyState();
+export function readState(raw: unknown, plan: Plan = DEFAULT_PLAN): GoalsState {
+  if (!isObject(raw) || raw.version !== 1) return emptyState(plan);
   const days: GoalsState['days'] = {};
   for (const [key, value] of Object.entries(isObject(raw.days) ? raw.days : {})) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || !isObject(value)) continue;
