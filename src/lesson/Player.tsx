@@ -3,6 +3,8 @@ import { onSoundChange, SLOW, soundBroken, speak, stopSpeaking } from '../lib/sp
 import { useRecorder } from '../lib/useRecorder';
 import { Icon } from '../shell/Icon';
 import { useProfile } from '../lib/profiles';
+import { SoundCard } from '../sound/SoundCard';
+import { VoiceWave } from '../sound/Wave';
 import { Hear, Help } from '../shell/ui';
 import { type Item, type Level, type Skill, type Step, idsOf, pictureUrl, skillOf } from './content';
 import { type ChoiceStep, type Run, type TileStep, advance, answerOf, finished, shuffle, startRun, targetOf } from './logic';
@@ -111,9 +113,12 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
   const [missed, setMissed] = useState(false);
   const [shown, setShown] = useState(false);
   const nextButton = useRef<HTMLButtonElement>(null);
+  // The sound card reads the instructions and the words by itself.
+  const card = step.type === 'listen' || step.type === 'sight';
   const broken = useSyncExternalStore(onSoundChange, soundBroken);
 
   useEffect(() => {
+    if (card) return;
     let live = true;
     void (async () => {
       if (readAsk) await speak(ask);
@@ -157,7 +162,7 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
           </div>
           <Help es={es} />
         </div>
-        {broken && <p className="note">Sound is not working on this device. Ask your teacher for help.</p>}
+        {broken && !card && <p className="note">Sound is not working on this device. Ask your teacher for help.</p>}
         {step.type === 'learn' && (
           <>
             {picture}
@@ -203,7 +208,15 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
         {step.type === 'match' && <Match level={level} ids={step.ids} onWrong={() => setMissed(true)} onDone={solve} />}
         {'choices' in step && (
           <>
-            {(step.type === 'listen' || step.type === 'sight') && sound}
+            {card && (
+              <SoundCard
+                lines={[item.text]}
+                say={item.say}
+                intro={readAsk ? ask : undefined}
+                hideWords={check || step.type === 'sight'}
+                reveal={ready}
+              />
+            )}
             {step.type === 'read' && word}
             {(step.type === 'label' || step.type === 'cloze') && picture}
             {step.type === 'cloze' && <Gap text={item.text} blank={step.blank} filled={ready} />}
@@ -215,7 +228,7 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
               onWrong={() => {
                 setMissed(true);
                 if (check) solve();
-                else if (step.type === 'listen' || step.type === 'sight') hear(item);
+                else if (card) hear(item);
               }}
               onRight={solve}
             />
@@ -434,7 +447,7 @@ function Tiles({
 }
 
 function Speak({ onDone }: { onDone: () => void }) {
-  const { state, start, stop, play } = useRecorder();
+  const { state, live: stream, start, stop, play } = useRecorder();
   useEffect(() => {
     if (state === 'recorded') onDone();
     // Only when the recording ends.
@@ -454,9 +467,10 @@ function Speak({ onDone }: { onDone: () => void }) {
             else void start();
           }}
         >
-          <Icon name={live ? 'stop' : 'speak'} size={44} />
+          <Icon name="speak" size={52} />
         </button>
       )}
+      {live && <VoiceWave stream={stream} />}
       <div aria-live="polite">
         {state === 'idle' && (
           <>

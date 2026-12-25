@@ -594,6 +594,62 @@ function Solar() {
   );
 }
 
+function Pine({ x, y, big }: { x: number; y: number; big?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${big ? 1.25 : 1})`}>
+      <rect x="-3" y="77" width="6" height="13" fill="#5b3a2e" />
+      <path d="M-24 78L0 38l24 40zM-19 54L0 18l19 36zM-14 32L0 0l14 32z" fill={big ? '#17553f' : leaf} />
+    </g>
+  );
+}
+
+/** The river picture from the approved mockup. */
+function Fishing() {
+  return (
+    <>
+      <rect width="640" height="590" fill={sky} />
+      <circle cx="470" cy="150" r="66" fill={yellow} />
+      <path d="M0 250l120-80 90 60 110-80 130 90 90-50 100 60v80H0z" fill={purple} />
+      <path d="M0 262q320-36 640 0v98H0z" fill={green} />
+      <Pine x={60} y={184} />
+      <Pine x={120} y={170} big />
+      <Pine x={560} y={166} big />
+      <Pine x={612} y={182} />
+      <rect y="300" width="640" height="290" fill={water} />
+      <path d="M0 214h640v24H0z" fill="#b94f33" />
+      <path d="M0 238h640v92h-40q-40-84-140-84T330 330h-30q-20-84-120-84T45 330H0z" fill={brick} />
+      <path
+        d="M0 196h640M20 196v18M100 196v18M180 196v18M260 196v18M340 196v18M420 196v18M500 196v18M580 196v18"
+        stroke="#933a24"
+        strokeWidth="6"
+      />
+      <path
+        d="M40 400h80M480 390h90M210 480h100M520 450h50M70 460h50"
+        stroke={foam}
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path d="M210 392h230l-32 50H242z" fill="#fff" />
+      <path d="M222 411h206l-7 11H229z" fill={coral} />
+      <path d="M362 398l93-108" stroke={navy} strokeWidth="4" />
+      <path d="M455 290v114" stroke="#fff" strokeWidth="2" />
+      <path d="M296 394q-4-52 26-52t28 52z" fill={navy} />
+      <circle cx="322" cy="325" r="18" fill="#a9663f" />
+      <path d="M298 322q2-22 24-22t24 22z" fill={yellow} />
+      <path d="M334 352l32 28" stroke={navy} strokeWidth="11" strokeLinecap="round" />
+      <g transform="translate(0 70)">
+        <path d="M0 520v-70q90-10 170 70z" fill={lime} />
+        <path d="M82 482v-52M94 482v-52" stroke={navy} strokeWidth="4" />
+        <path
+          d="M60 430Q60 396 98 400 110 372 98 358 92 340 110 338L136 346 112 352Q124 376 116 404 112 432 88 434z"
+          fill="#fff"
+        />
+        <path d="M112 340l26 6-26 5z" fill={yellow} />
+      </g>
+    </>
+  );
+}
+
 const scenes = {
   hallway: Hallway,
   garden: Garden,
@@ -606,12 +662,22 @@ const scenes = {
   job: Job,
   wetland: Wetland,
   solar: Solar,
+  fishing: Fishing,
 };
+
+const tall: SceneId[] = ['fishing'];
 
 export function Scene({ id, alt }: { id: SceneId; alt: string }) {
   const Picture = scenes[id];
   return (
-    <svg className="pa-scene" viewBox="0 0 640 480" role="img" aria-label={alt}>
+    <svg
+      className="pa-scene"
+      viewBox={tall.includes(id) ? '0 0 640 590' : '0 0 640 480'}
+      preserveAspectRatio={tall.includes(id) ? 'xMidYMid slice' : undefined}
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
+    >
       <Picture />
     </svg>
   );

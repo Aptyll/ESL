@@ -82,6 +82,10 @@
   width: 92px;
   height: 92px;
 }
+.stage > .sound-card {
+  width: min(100%, 560px);
+  text-align: left;
+}
 .show {
   min-height: 160px;
   min-width: 260px;
@@ -244,15 +248,15 @@
   }
 }
 .speak {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 16px 26px;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
 }
 .mic {
-  width: 92px;
-  height: 92px;
+  width: 112px;
+  height: 112px;
+  border: 8px solid var(--pale);
   border-radius: 50%;
   background: var(--coral);
   color: #fff;
@@ -260,12 +264,12 @@
   place-items: center;
 }
 .mic.live {
+  border-color: #fbd3c8;
   animation: pulse 1.2s infinite;
-  box-shadow: 0 0 0 10px #fbd3c8;
 }
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 18px #fbd3c8;
+    box-shadow: 0 0 0 8px rgb(240 96 63 / 16%);
   }
 }
 .player-foot {
@@ -282,7 +286,26 @@
 .player-foot .btn {
   width: min(100%, 420px);
 }
+@media (min-width: 760px) {
+  /* Speaking: the picture on the left, the student's turn on the right. */
+  .stage-say {
+    grid-template: auto auto auto 1fr / 1.2fr 1fr;
+    align-items: center;
+    column-gap: 36px;
+  }
+  .stage-say > * {
+    grid-column: 2;
+  }
+  .stage-say > .picture {
+    grid-area: 1 / 1 / 5 / 2;
+    width: min(100%, 62dvh);
+  }
+}
 @media (max-width: 520px) {
+  .mic {
+    width: 92px;
+    height: 92px;
+  }
   /* Pictures on the left, words on the right */
   .match {
     grid-template-columns: 2fr 3fr;
