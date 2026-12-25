@@ -1,8 +1,6 @@
-export type Skill = 'listening' | 'reading' | 'speaking' | 'writing';
+import type { GradeGroup } from '../lib/profiles';
 
-/** WIDA's own grade groups. */
-export const gradeGroups = ['K', '1', '2-3', '4-5', '6-8', '9-12'] as const;
-export type GradeGroup = (typeof gradeGroups)[number];
+export type Skill = 'listening' | 'reading' | 'speaking' | 'writing';
 
 export type SceneId =
   'hallway' | 'garden' | 'river' | 'store' | 'town' | 'lab' | 'chart' | 'bus' | 'job' | 'wetland' | 'solar';

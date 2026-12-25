@@ -1,14 +1,14 @@
-import { useState } from 'react';
+import { type GradeGroup, groupOf, useProfile } from '../lib/profiles';
 import { go } from '../lib/router';
 import { Icon, type IconName } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import { ChoicePractice } from './ChoicePractice';
 import { setsFor } from './content';
-import { loadGrades, loadResults, resultOf, saveGrades } from './progress';
+import { loadResults, resultOf } from './progress';
 import { practiceRoute, readRoute, skills } from './routes';
 import { Scene } from './Scene';
 import { SpeakingPractice } from './SpeakingPractice';
-import { gradeGroups, type GradeGroup, type PracticeSet, type Skill } from './types';
+import type { PracticeSet, Skill } from './types';
 import { WritingPractice } from './WritingPractice';
 import './practice.css';
 
@@ -48,23 +48,11 @@ const about: Record<Skill, { title: string; icon: IconName; es: string; what: st
     },
   };
 
-const gradeName = (grades: GradeGroup) =>
-  grades === 'K' ? 'Kindergarten' : grades.includes('-') ? `Grades ${grades}` : `Grade ${grades}`;
-
 export function PracticeArea({ route }: { route: string }) {
   const { skill, set } = readRoute(route);
-  const [grades, setGrades] = useState(loadGrades);
-  if (!set && !grades)
-    return (
-      <ChooseGrade
-        onChoose={(chosen) => {
-          saveGrades(chosen);
-          setGrades(chosen);
-        }}
-      />
-    );
-  if (!skill) return <SkillList grades={grades!} onChange={() => setGrades(null)} />;
-  if (!set) return <SetList skill={skill} grades={grades!} />;
+  const grades = groupOf(useProfile()?.grade ?? 4);
+  if (!skill) return <SkillList grades={grades} />;
+  if (!set) return <SetList skill={skill} grades={grades} />;
   const key = `${skill}:${set.id}`;
   switch (skill) {
     case 'speaking':
@@ -76,30 +64,7 @@ export function PracticeArea({ route }: { route: string }) {
   }
 }
 
-function ChooseGrade({ onChoose }: { onChoose: (grades: GradeGroup) => void }) {
-  return (
-    <div className="page">
-      <header>
-        <h1 className="row">
-          What grade are you in?
-          <Hear text="What grade are you in?" />
-        </h1>
-        <Help es="¿En qué grado estás?" />
-      </header>
-      <ul className="pa-grades">
-        {gradeGroups.map((grades) => (
-          <li key={grades}>
-            <button type="button" aria-label={gradeName(grades)} onClick={() => onChoose(grades)}>
-              {grades}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function SkillList({ grades, onChange }: { grades: GradeGroup; onChange: () => void }) {
+function SkillList({ grades }: { grades: GradeGroup }) {
   const results = loadResults();
   const sets = setsFor(grades);
   return (
@@ -111,11 +76,6 @@ function SkillList({ grades, onChange }: { grades: GradeGroup; onChange: () => v
           <Hear text="Try questions like the ones on the ACCESS test." />
         </p>
         <Help es="Prueba preguntas parecidas a las del examen ACCESS." />
-        <button type="button" className="btn quiet small pa-grade" onClick={onChange}>
-          {gradeName(grades)}
-          <Icon name="write" size={18} />
-          <span className="pa-hidden">Change grade</span>
-        </button>
       </header>
       <ul className="pa-skills">
         {skills.map((skill) => {

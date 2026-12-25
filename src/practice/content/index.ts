@@ -1,4 +1,5 @@
-import type { GradeGroup, PracticeSet } from '../types';
+import type { GradeGroup } from '../../lib/profiles';
+import type { PracticeSet } from '../types';
 import { grade1 } from './grade-1';
 import { grades2to3 } from './grades-2-3';
 import { grades4to5 } from './grades-4-5';
