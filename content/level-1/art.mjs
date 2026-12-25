@@ -17,6 +17,8 @@ const T = (x, y, size, t, c = '#1d2142') => {
   let at = -g.reduce((n, l) => n + l.w, 0) / 2;
   return `<g transform="translate(${x} ${y}) scale(${+k.toFixed(5)} ${+(-k).toFixed(5)})" fill="${c}">${g.map(l => { const p = l.d && `<path transform="translate(${at} 0)" d="${l.d}"/>`; at += l.w; return p; }).join('')}</g>`;
 };
+// Another level adds its own icons and letters here before it draws.
+export const extend = more => { Object.assign(icons, more.icons); Object.assign(font.glyphs, more.glyphs); };
 const G = (x, y, s, body, flip) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">${body}</g>`;
 const INK = '#1d2142', RED = '#e5383b', BLUE = '#2f6fde';
 
@@ -186,3 +188,6 @@ Object.assign(pics, {
   bigflower: em('tulip', 50, 22, 164) + P('sam', 36, 186, .5, { arms: UP.point }) + floor(),
   bigcloud: em('cloud', 40, 0, 160) + P('mei', 36, 186, .6, { arms: UP.point }) + floor(),
 });
+
+// For the other levels, so that everyone looks the same everywhere
+export { L, C, R, T, G, P, UP, SIT, INK, RED, BLUE, arrow, bubble, floor, seat, bookShape, glass, small, rows, cross };
