@@ -12,6 +12,11 @@ const subscribe = (cb: () => void) => {
 
 export const useRoute = () => useSyncExternalStore(subscribe, read);
 
+/** Swaps this page for another, so that Back does not return to it. */
+export function redirect(name: string) {
+  location.replace(`#${name}`);
+}
+
 export function go(name: string) {
   if (read() === name) return;
   location.hash = name;

@@ -235,6 +235,13 @@
   width: min(100%, 420px);
 }
 @media (max-width: 520px) {
+  .choices.text {
+    grid-template-columns: 1fr;
+  }
+  .choices.text button {
+    min-height: 56px;
+    padding: 6px;
+  }
   .word.long {
     font-size: 25px;
   }

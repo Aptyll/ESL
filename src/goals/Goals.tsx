@@ -1,11 +1,14 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import night from '../assets/scenes/night.svg';
 import rocket from '../assets/rocket.svg';
+import { useProfile } from '../lib/profiles';
 import { Icon, type IconName } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import {
-  SIZES,
   WEEK_TARGETS,
+  isDayComplete,
+  isYoung,
+  sizesFor,
   skillProgress,
   skillToTryNext,
   todayGoals,
@@ -67,7 +70,8 @@ function Heading({ line, hear }: { line: Line; hear: string }) {
 function Today({ state, now, onStart }: SectionProps & Props) {
   const goals = todayGoals(state, now);
   const done = goals.filter((g) => g.complete).length;
-  const next = goals.find((g) => !g.complete);
+  const finished = isDayComplete(state, now);
+  const next = finished ? undefined : goals.find((g) => !g.complete);
   const started = goals.some((g) => g.done > 0);
   const status = next ? goalsDone(done, goals.length) : TEXT.allDone;
   const button = !next ? TEXT.practiceMore : started ? TEXT.keepGoing : TEXT.start;
@@ -230,7 +234,7 @@ const PAIRS: Skill[][] = [
   ['reading', 'writing'],
 ];
 
-function MyGoals({ state: { plan, weekTarget } }: { state: GoalsState }) {
+function MyGoals({ state: { plan, weekTarget }, grade }: { state: GoalsState; grade: number }) {
   return (
     <section className="goals-card">
       <Heading line={TEXT.myGoals} hear={`${TEXT.pickSkills.en}. ${TEXT.pickSize.en} ${TEXT.pickDays.en}`} />
@@ -251,7 +255,7 @@ function MyGoals({ state: { plan, weekTarget } }: { state: GoalsState }) {
       />
       <Choice
         title={TEXT.pickSize}
-        options={SIZES.map((n) => ({ value: n, label: String(n), content: n }))}
+        options={sizesFor(grade).map((n) => ({ value: n, label: String(n), content: n }))}
         isPicked={(n) => n === plan.size}
         onPick={(size) => savePlan({ ...plan, size })}
       />
@@ -279,6 +283,7 @@ export function GoalsSummary({ onStart }: Props) {
 
 /** The full goals and progress screen. */
 export function GoalsPage({ onStart }: Props) {
+  const grade = useProfile()?.grade ?? 4;
   const state = useGoals();
   const now = useNow();
   return (
@@ -289,8 +294,9 @@ export function GoalsPage({ onStart }: Props) {
         <ThisWeek state={state} now={now} />
       </div>
       <div>
-        <MySkills state={state} now={now} onStart={onStart} />
-        <MyGoals state={state} />
+        {/* Bars and counts add reading without helping a child of five or six choose what to do. */}
+        {!isYoung(grade) && <MySkills state={state} now={now} onStart={onStart} />}
+        <MyGoals state={state} grade={grade} />
       </div>
     </div>
   );
@@ -300,7 +306,7 @@ export function GoalsPage({ onStart }: Props) {
 export function GoalsDone({ onClose }: { onClose: () => void }) {
   const state = useGoals();
   const week = weekSummary(state, useNow());
-  const message = week.complete ? TEXT.weekDone : TEXT.allThree;
+  const message = week.complete ? TEXT.weekDone : TEXT.dayDone;
   return (
     <div className="goals-done">
       <div className="goals-sky" style={{ backgroundImage: `url("${night}")` }}>

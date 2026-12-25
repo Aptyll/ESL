@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { recordActivity } from '../goals';
 import { Icon } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import { Finished, PracticeFrame } from './PracticeFrame';
 import { loadDraft, saveDraft, saveResult } from './progress';
+import { useGoals } from './useGoals';
 import type { PracticeSet } from './types';
 import { Words } from './Words';
 
@@ -14,6 +14,7 @@ const FEWEST_WORDS = 5;
 
 export function WritingPractice({ set }: { set: PracticeSet }) {
   const task = set.writing;
+  const goals = useGoals('writing');
   const [text, setText] = useState(() => loadDraft(task.id));
   const [step, setStep] = useState(0);
   const [checks, setChecks] = useState<string[]>([]);
@@ -27,7 +28,7 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
   }
   function finish() {
     saveResult('writing', set);
-    recordActivity({ skill: 'writing', items: onPaper ? Math.max(1, checks.length) : countSentences(text) });
+    goals.record(onPaper ? Math.max(1, checks.length) : countSentences(text));
     setStep(2);
   }
   return (
@@ -123,6 +124,7 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
       )}
       {step === 2 && (
         <Finished
+          goalsMet={goals.met}
           skill="writing"
           title="Great writing!"
           onAgain={() => {

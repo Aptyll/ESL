@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { recordActivity } from '../goals';
 import { onSoundChange, soundBroken, speak } from '../lib/speech';
 import { Icon } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import { Finished, PracticeFrame } from './PracticeFrame';
 import { saveResult } from './progress';
+import { useGoals } from './useGoals';
 import type { ChoiceQuestion, PracticeSet } from './types';
 
 function shuffle<T>(items: T[]): T[] {
@@ -18,6 +18,7 @@ function shuffle<T>(items: T[]): T[] {
 
 export function ChoicePractice({ skill, set }: { skill: 'listening' | 'reading'; set: PracticeSet }) {
   const questions = set[skill];
+  const goals = useGoals(skill);
   const [index, setIndex] = useState(0);
   const [right, setRight] = useState(0);
   const question = questions[index];
@@ -25,7 +26,7 @@ export function ChoicePractice({ skill, set }: { skill: 'listening' | 'reading';
   function next(wasRight: boolean) {
     const total = right + (wasRight ? 1 : 0);
     setRight(total);
-    recordActivity({ skill, items: 1 });
+    goals.record(1);
     setIndex(index + 1);
     if (index + 1 === questions.length) saveResult(skill, set, total);
   }
@@ -41,6 +42,7 @@ export function ChoicePractice({ skill, set }: { skill: 'listening' | 'reading';
         />
       ) : (
         <Finished
+          goalsMet={goals.met}
           skill={skill}
           title={right === 0 ? 'Good try! Do it again?' : `You got ${right} of ${questions.length} right!`}
           onAgain={() => {

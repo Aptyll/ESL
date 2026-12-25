@@ -25,14 +25,14 @@ export const TEXT = {
   today: { en: 'Today', es: 'Hoy' },
   allDone: { en: 'You did it! See you next time.', es: '¡Lo lograste! Hasta la próxima.' },
   youDidIt: { en: 'You did it!', es: '¡Lo lograste!' },
-  allThree: { en: 'All 3 goals are done today.', es: 'Las 3 metas de hoy están listas.' },
+  dayDone: { en: 'You finished today.', es: 'Terminaste por hoy.' },
   seeYou: { en: 'See you next time', es: 'Hasta la próxima' },
   start: { en: 'Start', es: 'Empezar' },
   keepGoing: { en: 'Keep going', es: 'Seguir' },
   practiceMore: { en: 'Practice more', es: 'Practicar más' },
   thisWeek: { en: 'This week', es: 'Esta semana' },
   weekDone: { en: 'Week goal done! Great work.', es: '¡Meta de la semana lista! Buen trabajo.' },
-  weekOpen: { en: 'Pick any days. Missing a day is OK.', es: 'Elige los días. Está bien faltar un día.' },
+  weekOpen: { en: 'Missing a day is OK.', es: 'Está bien faltar un día.' },
   weekNext: {
     en: 'Keep practicing. A new week starts Monday.',
     es: 'Sigue practicando. El lunes empieza otra semana.',
@@ -67,8 +67,6 @@ export const DAY_NAMES: Line[] = [
   { en: 'Wed', es: 'mié' },
   { en: 'Thu', es: 'jue' },
   { en: 'Fri', es: 'vie' },
-  { en: 'Sat', es: 'sáb' },
-  { en: 'Sun', es: 'dom' },
 ];
 
 export const DAY_STATUS = { done: 'done', some: 'started', none: 'not yet' } as const;

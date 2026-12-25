@@ -21,6 +21,7 @@ npm run build    # type check, then build to dist/
 | `src/shell/` | Header, tabs, icons, `Hear` and `Help` |
 | `src/lib/` | Students on this device, saved data, reading aloud, recording |
 | `src/screens/` | Welcome, path, lessons, words |
+| `src/session/` | What comes next in the day's 20 minutes (`#session`) |
 | `src/goals/` | Daily and weekly goals and progress |
 | `src/practice/` | Practice in the style of the ACCESS test |
 | `content/level-N/` | Source of a level's lessons and pictures |

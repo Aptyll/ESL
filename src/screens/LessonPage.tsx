@@ -1,15 +1,19 @@
 import { useMemo, useRef, useState } from 'react';
 import rocket from '../assets/rocket.svg';
 import { recordActivity } from '../goals';
+import { dateKey } from '../goals/logic';
 import { Picture, Player } from '../lesson/Player';
 import { type Level, type Skill, type Step, stepsFor, useLevel } from '../lesson/content';
-import { type Run, completeLesson, nextLesson, practiceSteps } from '../lesson/logic';
+import { type Run, type SavedRun, completeLesson, nextLesson, practiceSteps, resume, saveRun } from '../lesson/logic';
 import { useProgress } from '../lesson/useProgress';
-import { useProfile } from '../lib/profiles';
+import { loadFor, saveFor, useProfile } from '../lib/profiles';
 import { go } from '../lib/router';
 import { speak } from '../lib/speech';
 import { Icon } from '../shell/Icon';
 import { EmptyPage, Hear, Help } from '../shell/ui';
+
+/** The one unfinished lesson of the current student. */
+export const RUN_KEY = 'unfinished';
 
 export function LoadError({ retry }: { retry: () => void }) {
   return (
@@ -34,7 +38,6 @@ function useGoals() {
     },
     /** The last button of a lesson: shows the goals reward if it was just earned. */
     leave: (to: string) => go(met.current ? 'goals-done' : to),
-    met,
   };
 }
 
@@ -44,6 +47,8 @@ export function LessonPage({ id }: { id: string }) {
   const [progress, setProgress] = useProgress(1);
   const grade = useProfile()?.grade ?? 0;
   const [run, setRun] = useState<Run | null>(null);
+  // Read once: the player keeps its own place after that.
+  const [saved] = useState(() => loadFor<SavedRun | null>(RUN_KEY, null));
   const goals = useGoals();
   const lesson = level?.lessons.find((l) => l.id === id);
   const steps = useMemo(() => (lesson ? stepsFor(lesson.steps, grade) : []), [lesson, grade]);
@@ -66,14 +71,16 @@ export function LessonPage({ id }: { id: string }) {
         steps={steps}
         check={lesson.check}
         onItem={goals.record}
+        from={resume(saved, lesson.id, steps)}
+        onStep={(r) => saveFor(RUN_KEY, saveRun(lesson.id, steps, r))}
         onQuit={() => go('level-1')}
         onFinish={(r) => {
-          setProgress(completeLesson(progress, { ...lesson, steps }, r));
+          setProgress(completeLesson(progress, { ...lesson, steps }, r, dateKey(new Date())));
+          saveFor(RUN_KEY, null);
           setRun(r);
         }}
       />
     );
-  const next = nextLesson(level, progress);
   const right = Object.values(run.first).filter(Boolean).length;
   return (
     <Finish
@@ -82,7 +89,7 @@ export function LessonPage({ id }: { id: string }) {
       line={lesson.check ? 'You finished the check.' : 'You finished the lesson.'}
       es={lesson.check ? 'Terminaste la prueba.' : 'Terminaste la lección.'}
       words={steps.flatMap((s) => (s.type === 'learn' ? [s.id] : []))}
-      more={next ? { label: 'Next lesson', run: () => goals.leave(`lesson-${next.id}`) } : undefined}
+      onMore={() => goals.leave('session')}
       onGoals={() => goals.leave('today')}
     />
   );
@@ -94,12 +101,11 @@ export function SkillPage({ skill }: { skill: Skill }) {
   const [progress] = useProgress(1);
   const grade = useProfile()?.grade ?? 0;
   const goals = useGoals();
-  const [round, setRound] = useState(0);
   const [done, setDone] = useState(false);
-  // A new set each round, and the same set while the student works through it.
+  // The same set for as long as the student works through it.
   const steps = useMemo<Step[]>(
     () => (level ? practiceSteps(level, progress, skill, grade) : []),
-    [level, progress, skill, grade, round],
+    [level, progress, skill, grade],
   );
   if (failed) return <LoadError retry={retry} />;
   if (!level) return null;
@@ -107,7 +113,7 @@ export function SkillPage({ skill }: { skill: Skill }) {
   if (!steps.length) return <LessonPage id={(nextLesson(level, progress) ?? level.lessons[0]).id} />;
   if (!done)
     return (
-      <Player key={round} level={level} steps={steps} onItem={goals.record} onQuit={() => go('today')} onFinish={() => setDone(true)} />
+      <Player level={level} steps={steps} onItem={goals.record} onQuit={() => go('today')} onFinish={() => setDone(true)} />
     );
   return (
     <Finish
@@ -116,14 +122,7 @@ export function SkillPage({ skill }: { skill: Skill }) {
       line={`You practiced ${skill}.`}
       es="¡Buen trabajo!"
       words={[]}
-      more={{
-        label: 'Keep going',
-        run: () => {
-          if (goals.met.current) return goals.leave('today');
-          setRound(round + 1);
-          setDone(false);
-        },
-      }}
+      onMore={() => goals.leave('session')}
       onGoals={() => goals.leave('today')}
     />
   );
@@ -135,10 +134,10 @@ interface FinishProps {
   line: string;
   es: string;
   words: string[];
-  more?: { label: string; run: () => void };
+  onMore: () => void;
   onGoals: () => void;
 }
-function Finish({ level, title, line, es, words, more, onGoals }: FinishProps) {
+function Finish({ level, title, line, es, words, onMore, onGoals }: FinishProps) {
   return (
     <div className="finish">
       <div className="sky">
@@ -167,11 +166,9 @@ function Finish({ level, title, line, es, words, more, onGoals }: FinishProps) {
           <button type="button" className="btn quiet" onClick={onGoals}>
             See my goals
           </button>
-          {more && (
-            <button type="button" className="btn" onClick={more.run}>
-              {more.label} <Icon name="next" size={26} width={2.8} />
-            </button>
-          )}
+          <button type="button" className="btn" onClick={onMore}>
+            Keep going <Icon name="next" size={26} width={2.8} />
+          </button>
         </div>
       </main>
     </div>

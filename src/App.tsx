@@ -7,6 +7,7 @@ import { isPracticeRoute } from './practice/routes';
 import { LessonPage, SkillPage } from './screens/LessonPage';
 import { LevelPage } from './screens/LevelPage';
 import { PathPage } from './screens/PathPage';
+import { SessionPage } from './session/SessionPage';
 import { Welcome } from './screens/Welcome';
 import { WordsPage } from './screens/WordsPage';
 import { Shell } from './shell/Shell';
@@ -21,6 +22,8 @@ export function App() {
   if (lesson) return <LessonPage key={route} id={lesson} />;
   const skill = /^skill-(.+)$/.exec(route)?.[1] as Skill | undefined;
   if (skill && SKILLS.includes(skill)) return <SkillPage key={route} skill={skill} />;
+
+  if (route === 'session') return <SessionPage />;
 
   return (
     <Shell route={route} profile={profile}>

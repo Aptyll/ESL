@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { type Level, type Step, prepare, skillOf } from './content';
-import { advance, answerOf, completeLesson, finished, nextLesson, noProgress, practiceSteps, resultsOf, startRun, targetOf } from './logic';
+import { advance, answerOf, completeLesson, finished, nextLesson, noProgress, practiceSteps, resultsOf, resume, saveRun, startRun, targetOf } from './logic';
 
 const level = prepare(JSON.parse(readFileSync('public/levels/1/level.json', 'utf8')) as Level);
 const steps: Step[] = [
@@ -35,16 +35,32 @@ describe('a lesson run', () => {
   });
 });
 
+describe('an unfinished lesson', () => {
+  const run = advance(startRun(steps), true, false);
+  const saved = saveRun('one', steps, run);
+  it('goes on from the same step', () => {
+    expect(resume(JSON.parse(JSON.stringify(saved)), 'one', steps)).toEqual(run);
+  });
+  it('starts again when it is another lesson or its steps have changed', () => {
+    expect(resume(saved, 'two', steps)).toBeNull();
+    expect(resume(saved, 'one', steps.slice(1))).toBeNull();
+    expect(resume(null, 'one', steps)).toBeNull();
+  });
+});
+
 describe('level progress', () => {
   it('moves to the next lesson and keeps the best score', () => {
     const [first, second] = level.lessons;
     let run = startRun(first.steps);
     while (!finished(run)) run = advance(run, true, false);
-    const p = completeLesson(noProgress, first, run);
+    const p = completeLesson(noProgress, first, run, '2027-01-19');
     expect(p.done[first.id]).toBe(first.steps.length);
     expect(p.words).toHaveLength(4);
     expect(nextLesson(level, p)?.id).toBe(second.id);
-    expect(completeLesson(p, first, startRun(first.steps)).done[first.id]).toBe(first.steps.length);
+    expect(completeLesson(p, first, startRun(first.steps), '2027-01-20')).toMatchObject({
+      done: { [first.id]: first.steps.length },
+      lastNew: '2027-01-19',
+    });
   });
   it('practices one skill, only from finished lessons, with no repeats', () => {
     expect(practiceSteps(level, noProgress, 'listening')).toEqual([]);

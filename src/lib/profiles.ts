@@ -81,6 +81,8 @@ export const useProfile = () => useSyncExternalStore(subscribe, currentProfile);
 export function addProfile(p: Omit<Profile, 'id'>) {
   const id = Math.random().toString(36).slice(2, 10);
   commit({ profiles: [...state.profiles, { ...p, id }], current: id });
+  // Progress lives only here, so ask the browser not to clear it when space runs low.
+  void navigator.storage?.persist?.().catch(() => false);
 }
 export function updateProfile(change: Partial<Omit<Profile, 'id'>>, id = state.current) {
   commit({
