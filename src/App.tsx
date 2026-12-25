@@ -3,9 +3,9 @@ import { go, useRoute } from './lib/router';
 import { Shell } from './shell/Shell';
 import { EmptyPage } from './shell/ui';
 import { Welcome } from './screens/Welcome';
-import { GoalsPage } from './goals';
 import { PracticeArea } from './practice/PracticeArea';
 import { isPracticeRoute } from './practice/routes';
+import { GoalsDone, GoalsPage } from './goals';
 
 export function App() {
   const profile = useProfile();
@@ -23,6 +23,8 @@ function page(route: string) {
   switch (route) {
     case 'today':
       return <GoalsPage onStart={(skill) => go(`skill-${skill}`)} />;
+    case 'goals-done':
+      return <GoalsDone onClose={() => go('today')} />;
     case 'words':
       return <EmptyPage title="My words" />;
     default:

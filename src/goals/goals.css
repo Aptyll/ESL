@@ -20,11 +20,6 @@
     gap: 56px;
   }
 }
-.goals ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 .goals-heading {
   display: flex;
   gap: 14px;
@@ -108,13 +103,13 @@
 }
 
 /* This week. A day without practice stays plain: no red and no cross. */
-.goals-week {
+ol.goals-week {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
-}
-.goals .goals-week {
-  margin: 16px 0;
 }
 .goals-week li {
   font-size: 16px;
@@ -252,5 +247,49 @@
   .goals-skills li {
     grid-template-columns: 52px 5.2rem 1fr 1.8rem;
     gap: 8px;
+  }
+}
+
+/* The reward screen */
+.goals-done {
+  min-height: calc(100dvh - var(--topbar) - var(--tabbar));
+  display: grid;
+  grid-template-rows: minmax(290px, 1fr) auto;
+}
+.goals-sky {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: center bottom / cover no-repeat;
+}
+.goals-sky img {
+  height: 190px;
+  margin-bottom: 70px;
+  animation: goals-rise 1.6s ease-out;
+}
+@keyframes goals-rise {
+  from {
+    transform: translateY(260px);
+  }
+}
+.goals-reward {
+  position: relative;
+  width: min(100%, 640px);
+  margin: -28px auto 0;
+  padding: 26px clamp(20px, 5vw, 40px) 24px;
+  border-radius: 30px 30px 0 0;
+  background: var(--paper);
+}
+@media (min-width: 900px) {
+  .goals-done {
+    grid-template: 1fr / 1fr 1fr;
+  }
+  .goals-reward {
+    align-self: center;
+    margin: 0 auto;
+  }
+  .goals-sky img {
+    height: 260px;
+    margin-bottom: 160px;
   }
 }
