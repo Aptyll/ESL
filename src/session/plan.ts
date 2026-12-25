@@ -32,5 +32,5 @@ export function nextUp({ level, progress, unfinished, goals, grade, today }: Now
   if (open.length) return `skill-${open[0].skill}`;
   // Every goal is done and there is time left: any skill will do.
   if (ready.length) return `skill-${ready[Math.floor(random() * ready.length)].skill}`;
-  return lesson ? `lesson-${lesson.id}` : 'level-1';
+  return lesson ? `lesson-${lesson.id}` : `level-${level.level}`;
 }

@@ -4,6 +4,7 @@ import { recordActivity } from '../goals';
 import { dateKey } from '../goals/logic';
 import { Picture, Player } from '../lesson/Player';
 import { type Level, type Skill, type Step, stepsFor, useLevel } from '../lesson/content';
+import { levelAfterCheck, levelOfLesson, useCurrentLevel } from '../lesson/levels';
 import { type Run, type SavedRun, completeLesson, completeReview, nextLesson, practiceSteps, resume, saveRun } from '../lesson/logic';
 import { useProgress } from '../lesson/useProgress';
 import { loadFor, saveFor, useProfile } from '../lib/profiles';
@@ -43,8 +44,10 @@ function useGoals() {
 
 /** One lesson of a level, such as #lesson-hello-1, or the review after it, such as #review-hello-1. */
 export function LessonPage({ id, review = false }: { id: string; review?: boolean }) {
-  const { level, failed, retry } = useLevel(1);
-  const [progress, setProgress] = useProgress(1);
+  const n = levelOfLesson(id);
+  const { level, failed, retry } = useLevel(n);
+  const [progress, setProgress] = useProgress(n);
+  const [current, setCurrent] = useCurrentLevel();
   const grade = useProfile()?.grade ?? 0;
   const [run, setRun] = useState<Run | null>(null);
   // Read once: the player keeps its own place after that.
@@ -64,7 +67,7 @@ export function LessonPage({ id, review = false }: { id: string; review?: boolea
     return (
       <EmptyPage title="We can't find this lesson.">
         <div>
-          <a className="btn" href="#level-1">
+          <a className="btn" href={`#level-${current}`}>
             See all lessons
           </a>
         </div>
@@ -79,25 +82,30 @@ export function LessonPage({ id, review = false }: { id: string; review?: boolea
         onItem={goals.record}
         from={resume(saved, page, steps)}
         onStep={(r) => saveFor(RUN_KEY, saveRun(page, steps, r))}
-        onQuit={() => go('level-1')}
+        onQuit={() => go(`level-${n}`)}
         onFinish={(r) => {
           setProgress(
             review
               ? completeReview(progress, id)
               : completeLesson(progress, { ...lesson, steps }, r, dateKey(new Date())),
           );
+          if (lesson.check && n === current) {
+            const right = Object.values(r.first).filter(Boolean).length;
+            setCurrent(levelAfterCheck(n, right, steps.length));
+          }
           saveFor(RUN_KEY, null);
           setRun(r);
         }}
       />
     );
+  const up = lesson.check && current > n;
   const right = Object.values(run.first).filter(Boolean).length;
   return (
     <Finish
       level={level}
       title={lesson.check ? `${right} of ${steps.length}` : 'Great work!'}
-      line={lesson.check ? 'You finished the check.' : review ? 'You finished the review.' : 'You finished the lesson.'}
-      es={lesson.check ? 'Terminaste la prueba.' : review ? 'Terminaste el repaso.' : 'Terminaste la lección.'}
+      line={up ? `Now you are in Level ${current}!` : lesson.check ? 'You finished the check.' : review ? 'You finished the review.' : 'You finished the lesson.'}
+      es={up ? `¡Ahora estás en el nivel ${current}!` : lesson.check ? 'Terminaste la prueba.' : review ? 'Terminaste el repaso.' : 'Terminaste la lección.'}
       words={steps.flatMap((s) => (s.type === 'learn' ? [s.id] : []))}
       onMore={() => goals.leave('session')}
       onGoals={() => goals.leave('today')}
@@ -107,8 +115,9 @@ export function LessonPage({ id, review = false }: { id: string; review?: boolea
 
 /** A few items of one skill from lessons already done, such as #skill-speaking. */
 export function SkillPage({ skill }: { skill: Skill }) {
-  const { level, failed, retry } = useLevel(1);
-  const [progress] = useProgress(1);
+  const [current] = useCurrentLevel();
+  const { level, failed, retry } = useLevel(current);
+  const [progress] = useProgress(current);
   const grade = useProfile()?.grade ?? 0;
   const goals = useGoals();
   const [done, setDone] = useState(false);

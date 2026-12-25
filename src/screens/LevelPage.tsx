@@ -1,4 +1,5 @@
 import { useLevel, pictureUrl } from '../lesson/content';
+import { READY, useCurrentLevel } from '../lesson/levels';
 import { nextLesson } from '../lesson/logic';
 import { useProgress } from '../lesson/useProgress';
 import { Icon } from '../shell/Icon';
@@ -7,17 +8,18 @@ import { LoadError } from './LessonPage';
 import './path.css';
 
 export function LevelPage({ n }: { n: number }) {
-  if (n !== 1)
+  const [current] = useCurrentLevel();
+  if (!READY.includes(n))
     return (
       <EmptyPage title={`Level ${n}`}>
         <div className="row">
           <p>We are still making these lessons.</p>
-          <Hear text="We are still making these lessons. Go to level 1." />
+          <Hear text={`We are still making these lessons. Go to level ${current}.`} />
         </div>
         <Help es="Todavía estamos haciendo estas lecciones." />
         <div>
-          <a className="btn" href="#level-1">
-            Go to Level 1 <Icon name="next" size={26} />
+          <a className="btn" href={`#level-${current}`}>
+            Go to Level {current} <Icon name="next" size={26} />
           </a>
         </div>
       </EmptyPage>
@@ -28,6 +30,7 @@ export function LevelPage({ n }: { n: number }) {
 function Lessons({ n }: { n: number }) {
   const { level, failed, retry } = useLevel(n);
   const [progress] = useProgress(n);
+  const [current, setCurrent] = useCurrentLevel();
   if (failed) return <LoadError retry={retry} />;
   if (!level) return null;
   const next = nextLesson(level, progress);
@@ -55,6 +58,11 @@ function Lessons({ n }: { n: number }) {
         <h1>
           Level {n} {level.name}
         </h1>
+        {n !== current && (
+          <button type="button" className="btn" onClick={() => setCurrent(n)}>
+            Work in Level {n}
+          </button>
+        )}
       </div>
       <div className="units">
         {level.units.map((u) => (

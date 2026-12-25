@@ -122,5 +122,7 @@ export function useLevel(n: number): { level: Level | null; failed: boolean; ret
       live = false;
     };
   }, [n, attempt]);
-  return { ...state, retry: () => setAttempt((a) => a + 1) };
+  // While another level loads, the old one must not be shown as the new one.
+  const level = state.level?.level === n ? state.level : null;
+  return { level, failed: state.failed, retry: () => setAttempt((a) => a + 1) };
 }

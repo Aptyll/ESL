@@ -69,6 +69,11 @@
 .stop button:hover .dot {
   transform: scale(1.08);
 }
+.passed .dot {
+  background: #fff;
+  color: var(--pine);
+  border-color: var(--pine);
+}
 .current button {
   transform: translate(-50%, -42px);
 }

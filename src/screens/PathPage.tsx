@@ -1,32 +1,30 @@
 import { GoalsSummary } from '../goals';
 import { useLevel } from '../lesson/content';
+import { useCurrentLevel } from '../lesson/levels';
 import { useProgress } from '../lesson/useProgress';
 import { useProfile } from '../lib/profiles';
 import { go } from '../lib/router';
 import { Hear } from '../shell/ui';
-import { PathMap, placeOf, stops } from './PathMap';
-
-/** Only Level 1 has lessons so far, so every student starts there. */
-export const CURRENT = 1;
-export const currentStop = stops[CURRENT - 1];
+import { PathMap, placeOf } from './PathMap';
 
 export function PathPage() {
   const profile = useProfile();
-  const { level } = useLevel(CURRENT);
-  const [progress] = useProgress(CURRENT);
+  const [current] = useCurrentLevel();
+  const { level } = useLevel(current);
+  const [progress] = useProgress(current);
   const done = level?.lessons.filter((l) => l.id in progress.done).length ?? 0;
-  const line = `You are at the ${placeOf(CURRENT)}.`;
+  const line = `You are at the ${placeOf(current)}.`;
   return (
     <div className="path-page">
       <PathMap
-        current={CURRENT}
+        current={current}
         note={level ? `${done} of ${level.lessons.length} lessons` : undefined}
         onPick={(n) => go(`level-${n}`)}
       >
         <h1>Hi, {profile?.name}!</h1>
         <div className="row">
           <p>{line}</p>
-          <Hear text={`Hi, ${profile?.name}! ${line} Tap number ${CURRENT}.`} label="Hear this" />
+          <Hear text={`Hi, ${profile?.name}! ${line} Tap number ${current}.`} label="Hear this" />
         </div>
       </PathMap>
       <aside>

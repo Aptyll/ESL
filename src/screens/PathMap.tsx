@@ -2,6 +2,7 @@ import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
 import tall from '../assets/scenes/path-tall.svg';
 import wide from '../assets/scenes/path-wide.svg';
 import wider from '../assets/scenes/path-wider.svg';
+import { Icon } from '../shell/Icon';
 import './path.css';
 
 /** Where each level stands on the three drawings, in percent: wide, wider (short laptop windows), tall (phones). */
@@ -50,13 +51,13 @@ export function PathMap({ children, current, note, onPick }: Props) {
           } as CSSProperties;
           const on = s.n === current;
           return (
-            <li key={s.n} ref={on ? here : undefined} style={style} className={on ? 'stop current' : 'stop'}>
+            <li key={s.n} ref={on ? here : undefined} style={style} className={on ? 'stop current' : s.n < current ? 'stop passed' : 'stop'}>
               <button
                 type="button"
                 onClick={() => onPick(s.n)}
                 aria-label={`Level ${s.n}, ${s.name}, ${s.place}${on ? ', you are here' : ''}`}
               >
-                <span className="dot">{s.n}</span>
+                <span className="dot">{s.n < current ? <Icon name="check" size={28} width={3.2} /> : s.n}</span>
                 <span className="sign">
                   <strong>{s.name}</strong>
                   {(on && note) || s.place}
