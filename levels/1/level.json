@@ -1,0 +1,6027 @@
+{
+ "level": 1,
+ "name": "Entering",
+ "version": 1,
+ "spanish": "draft, not yet checked by a fluent speaker",
+ "items": {
+  "hello.hello": {
+   "text": "hello",
+   "pic": "hello",
+   "kind": "word",
+   "avoid": [
+    "friends"
+   ],
+   "es": "hola"
+  },
+  "hello.goodbye": {
+   "text": "goodbye",
+   "pic": "goodbye",
+   "kind": "word",
+   "avoid": [],
+   "es": "adiós"
+  },
+  "hello.yes": {
+   "text": "yes",
+   "pic": "yes",
+   "kind": "word",
+   "avoid": [],
+   "es": "sí"
+  },
+  "hello.no": {
+   "text": "no",
+   "pic": "no",
+   "kind": "word",
+   "avoid": [],
+   "es": "no"
+  },
+  "hello.name": {
+   "text": "name",
+   "pic": "name",
+   "kind": "word",
+   "avoid": [],
+   "es": "nombre"
+  },
+  "hello.teacher": {
+   "text": "teacher",
+   "pic": "teacher",
+   "kind": "word",
+   "avoid": [],
+   "es": "maestra o maestro"
+  },
+  "hello.friends": {
+   "text": "friends",
+   "pic": "friends",
+   "kind": "word",
+   "avoid": [],
+   "es": "amigos"
+  },
+  "hello.thankyou": {
+   "text": "thank you",
+   "pic": "thankyou",
+   "kind": "word",
+   "avoid": [],
+   "es": "gracias"
+  },
+  "hello.goodmorning": {
+   "text": "Good morning!",
+   "pic": "goodmorning",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "morning",
+   "wrong": [
+    "teacher",
+    "name"
+   ],
+   "es": "¡Buenos días!"
+  },
+  "hello.mynameis": {
+   "text": "My name is Ana.",
+   "pic": "mynameis",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "name",
+   "wrong": [
+    "yes",
+    "goodbye"
+   ],
+   "es": "Me llamo Ana."
+  },
+  "hello.student": {
+   "text": "I am a student.",
+   "pic": "student",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "student",
+   "wrong": [
+    "hello",
+    "no"
+   ],
+   "es": "Soy estudiante."
+  },
+  "hello.nicetomeet": {
+   "text": "Nice to meet you.",
+   "pic": "nicetomeet",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "meet",
+   "wrong": [
+    "name",
+    "yes"
+   ],
+   "es": "Mucho gusto en conocerte."
+  },
+  "classroom.book": {
+   "text": "book",
+   "pic": "book",
+   "kind": "word",
+   "avoid": [],
+   "es": "libro"
+  },
+  "classroom.pencil": {
+   "text": "pencil",
+   "pic": "pencil",
+   "kind": "word",
+   "avoid": [],
+   "es": "lápiz"
+  },
+  "classroom.paper": {
+   "text": "paper",
+   "pic": "paper",
+   "kind": "word",
+   "avoid": [],
+   "es": "papel"
+  },
+  "classroom.backpack": {
+   "text": "backpack",
+   "pic": "backpack",
+   "kind": "word",
+   "avoid": [],
+   "es": "mochila"
+  },
+  "classroom.chair": {
+   "text": "chair",
+   "pic": "chair",
+   "kind": "word",
+   "avoid": [],
+   "es": "silla"
+  },
+  "classroom.computer": {
+   "text": "computer",
+   "pic": "computer",
+   "kind": "word",
+   "avoid": [],
+   "es": "computadora"
+  },
+  "classroom.scissors": {
+   "text": "scissors",
+   "pic": "scissors",
+   "kind": "word",
+   "avoid": [],
+   "es": "tijeras"
+  },
+  "classroom.ruler": {
+   "text": "ruler",
+   "pic": "ruler",
+   "kind": "word",
+   "avoid": [],
+   "es": "regla"
+  },
+  "classroom.seepencil": {
+   "text": "I see a pencil.",
+   "pic": "seepencil",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "pencil",
+   "wrong": [
+    "chair",
+    "paper"
+   ],
+   "es": "Veo un lápiz."
+  },
+  "classroom.mybackpack": {
+   "text": "This is my backpack.",
+   "pic": "mybackpack",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "backpack",
+   "wrong": [
+    "ruler",
+    "computer"
+   ],
+   "es": "Esta es mi mochila."
+  },
+  "classroom.seecomputer": {
+   "text": "I see a computer.",
+   "pic": "seecomputer",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "computer",
+   "wrong": [
+    "pencil",
+    "book"
+   ],
+   "es": "Veo una computadora."
+  },
+  "classroom.mybook": {
+   "text": "This is my book.",
+   "pic": "mybook",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "book",
+   "wrong": [
+    "chair",
+    "scissors"
+   ],
+   "es": "Este es mi libro."
+  },
+  "directions.standup": {
+   "text": "stand up",
+   "pic": "standup",
+   "kind": "word",
+   "avoid": [],
+   "es": "ponte de pie"
+  },
+  "directions.sitdown": {
+   "text": "sit down",
+   "pic": "sitdown",
+   "kind": "word",
+   "avoid": [],
+   "es": "siéntate"
+  },
+  "directions.raisehand": {
+   "text": "raise your hand",
+   "pic": "raisehand",
+   "kind": "word",
+   "avoid": [],
+   "es": "levanta la mano"
+  },
+  "directions.lineup": {
+   "text": "line up",
+   "pic": "lineup",
+   "kind": "word",
+   "avoid": [],
+   "es": "haz fila"
+  },
+  "directions.listen": {
+   "text": "listen",
+   "pic": "listen",
+   "kind": "word",
+   "avoid": [],
+   "es": "escucha"
+  },
+  "directions.look": {
+   "text": "look",
+   "pic": "look",
+   "kind": "word",
+   "avoid": [],
+   "es": "mira"
+  },
+  "directions.reading": {
+   "text": "read",
+   "pic": "reading",
+   "kind": "word",
+   "avoid": [],
+   "say": "reed",
+   "es": "lee"
+  },
+  "directions.write": {
+   "text": "write",
+   "pic": "write",
+   "kind": "word",
+   "avoid": [],
+   "es": "escribe"
+  },
+  "directions.openbook": {
+   "text": "Open the book.",
+   "pic": "openbook",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "Open",
+   "wrong": [
+    "Write",
+    "Sit"
+   ],
+   "es": "Abre el libro."
+  },
+  "directions.closebook": {
+   "text": "Close the book.",
+   "pic": "closebook",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "Close",
+   "wrong": [
+    "Listen",
+    "Stand"
+   ],
+   "es": "Cierra el libro."
+  },
+  "directions.writename": {
+   "text": "Write your name.",
+   "pic": "writename",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "name",
+   "wrong": [
+    "hand",
+    "book"
+   ],
+   "es": "Escribe tu nombre."
+  },
+  "directions.lookboard": {
+   "text": "Look at the board.",
+   "pic": "lookboard",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "Look",
+   "wrong": [
+    "Sit",
+    "Line"
+   ],
+   "es": "Mira el pizarrón."
+  },
+  "numbers.one": {
+   "text": "one",
+   "pic": "one",
+   "kind": "word",
+   "avoid": [],
+   "es": "uno"
+  },
+  "numbers.two": {
+   "text": "two",
+   "pic": "two",
+   "kind": "word",
+   "avoid": [],
+   "es": "dos"
+  },
+  "numbers.three": {
+   "text": "three",
+   "pic": "three",
+   "kind": "word",
+   "avoid": [],
+   "es": "tres"
+  },
+  "numbers.four": {
+   "text": "four",
+   "pic": "four",
+   "kind": "word",
+   "avoid": [],
+   "es": "cuatro"
+  },
+  "numbers.five": {
+   "text": "five",
+   "pic": "five",
+   "kind": "word",
+   "avoid": [],
+   "es": "cinco"
+  },
+  "numbers.six": {
+   "text": "six",
+   "pic": "six",
+   "kind": "word",
+   "avoid": [],
+   "es": "seis"
+  },
+  "numbers.seven": {
+   "text": "seven",
+   "pic": "seven",
+   "kind": "word",
+   "avoid": [],
+   "es": "siete"
+  },
+  "numbers.eight": {
+   "text": "eight",
+   "pic": "eight",
+   "kind": "word",
+   "avoid": [],
+   "es": "ocho"
+  },
+  "numbers.nine": {
+   "text": "nine",
+   "pic": "nine",
+   "kind": "word",
+   "avoid": [],
+   "es": "nueve"
+  },
+  "numbers.ten": {
+   "text": "ten",
+   "pic": "ten",
+   "kind": "word",
+   "avoid": [],
+   "es": "diez"
+  },
+  "numbers.onebackpack": {
+   "text": "I have one backpack.",
+   "pic": "onebackpack",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "one",
+   "wrong": [
+    "four",
+    "ten"
+   ],
+   "es": "Tengo una mochila."
+  },
+  "numbers.twobooks": {
+   "text": "two books and one pencil",
+   "pic": "twobooks",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "two",
+   "wrong": [
+    "five",
+    "nine"
+   ],
+   "es": "dos libros y un lápiz"
+  },
+  "numbers.threepencils": {
+   "text": "I see three pencils.",
+   "pic": "threepencils",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "three",
+   "wrong": [
+    "one",
+    "eight"
+   ],
+   "es": "Veo tres lápices."
+  },
+  "numbers.fiveapples": {
+   "text": "We have five apples.",
+   "pic": "fiveapples",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "five",
+   "wrong": [
+    "two",
+    "seven"
+   ],
+   "es": "Tenemos cinco manzanas."
+  },
+  "colors.red": {
+   "text": "red",
+   "pic": "red",
+   "kind": "word",
+   "avoid": [
+    "green",
+    "orange",
+    "black"
+   ],
+   "es": "rojo"
+  },
+  "colors.blue": {
+   "text": "blue",
+   "pic": "blue",
+   "kind": "word",
+   "avoid": [
+    "purple"
+   ],
+   "es": "azul"
+  },
+  "colors.yellow": {
+   "text": "yellow",
+   "pic": "yellow",
+   "kind": "word",
+   "avoid": [
+    "orange",
+    "green",
+    "white"
+   ],
+   "es": "amarillo"
+  },
+  "colors.green": {
+   "text": "green",
+   "pic": "green",
+   "kind": "word",
+   "avoid": [
+    "red",
+    "orange",
+    "yellow"
+   ],
+   "es": "verde"
+  },
+  "colors.black": {
+   "text": "black",
+   "pic": "black",
+   "kind": "word",
+   "avoid": [
+    "red",
+    "purple"
+   ],
+   "es": "negro"
+  },
+  "colors.white": {
+   "text": "white",
+   "pic": "white",
+   "kind": "word",
+   "avoid": [
+    "yellow"
+   ],
+   "es": "blanco"
+  },
+  "colors.orange": {
+   "text": "orange",
+   "pic": "orange",
+   "kind": "word",
+   "avoid": [
+    "red",
+    "yellow",
+    "green"
+   ],
+   "es": "anaranjado"
+  },
+  "colors.purple": {
+   "text": "purple",
+   "pic": "purple",
+   "kind": "word",
+   "avoid": [
+    "blue",
+    "black"
+   ],
+   "es": "morado"
+  },
+  "colors.orangeball": {
+   "text": "It is an orange ball.",
+   "pic": "orangeball",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "orange",
+   "wrong": [
+    "blue",
+    "white"
+   ],
+   "es": "Es una pelota anaranjada."
+  },
+  "colors.yellowbus": {
+   "text": "The bus is yellow.",
+   "pic": "yellowbus",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "yellow",
+   "wrong": [
+    "purple",
+    "black"
+   ],
+   "es": "El autobús es amarillo."
+  },
+  "colors.greenfrog": {
+   "text": "The frog is green.",
+   "pic": "greenfrog",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "green",
+   "wrong": [
+    "white",
+    "purple"
+   ],
+   "es": "La rana es verde."
+  },
+  "colors.bluebooks": {
+   "text": "My books are blue.",
+   "pic": "bluebooks",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "blue",
+   "wrong": [
+    "yellow",
+    "white"
+   ],
+   "es": "Mis libros son azules."
+  },
+  "family.mother": {
+   "text": "mother",
+   "pic": "mother",
+   "kind": "word",
+   "avoid": [],
+   "es": "madre"
+  },
+  "family.father": {
+   "text": "father",
+   "pic": "father",
+   "kind": "word",
+   "avoid": [],
+   "es": "padre"
+  },
+  "family.sister": {
+   "text": "sister",
+   "pic": "sister",
+   "kind": "word",
+   "avoid": [],
+   "es": "hermana"
+  },
+  "family.brother": {
+   "text": "brother",
+   "pic": "brother",
+   "kind": "word",
+   "avoid": [],
+   "es": "hermano"
+  },
+  "family.grandmother": {
+   "text": "grandmother",
+   "pic": "grandmother",
+   "kind": "word",
+   "avoid": [],
+   "es": "abuela"
+  },
+  "family.grandfather": {
+   "text": "grandfather",
+   "pic": "grandfather",
+   "kind": "word",
+   "avoid": [],
+   "es": "abuelo"
+  },
+  "family.baby": {
+   "text": "baby",
+   "pic": "baby",
+   "kind": "word",
+   "avoid": [],
+   "es": "bebé"
+  },
+  "family.family": {
+   "text": "family",
+   "pic": "family",
+   "kind": "word",
+   "avoid": [],
+   "es": "familia"
+  },
+  "family.mymother": {
+   "text": "This is my mother.",
+   "pic": "mymother",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "mother",
+   "wrong": [
+    "father",
+    "baby"
+   ],
+   "es": "Esta es mi madre."
+  },
+  "family.hebrother": {
+   "text": "He is my brother.",
+   "pic": "hebrother",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "brother",
+   "wrong": [
+    "sister",
+    "grandmother"
+   ],
+   "es": "Él es mi hermano."
+  },
+  "family.shesister": {
+   "text": "She is my sister.",
+   "pic": "shesister",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "sister",
+   "wrong": [
+    "brother",
+    "father"
+   ],
+   "es": "Ella es mi hermana."
+  },
+  "family.lovefamily": {
+   "text": "I love my family.",
+   "pic": "lovefamily",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "family",
+   "wrong": [
+    "book",
+    "paper"
+   ],
+   "es": "Amo a mi familia."
+  },
+  "body.eye": {
+   "text": "eye",
+   "pic": "eye",
+   "kind": "word",
+   "avoid": [],
+   "es": "ojo"
+  },
+  "body.ear": {
+   "text": "ear",
+   "pic": "ear",
+   "kind": "word",
+   "avoid": [],
+   "es": "oreja"
+  },
+  "body.hand": {
+   "text": "hand",
+   "pic": "hand",
+   "kind": "word",
+   "avoid": [],
+   "es": "mano"
+  },
+  "body.foot": {
+   "text": "foot",
+   "pic": "foot",
+   "kind": "word",
+   "avoid": [],
+   "es": "pie"
+  },
+  "body.happy": {
+   "text": "happy",
+   "pic": "happy",
+   "kind": "word",
+   "avoid": [],
+   "es": "feliz"
+  },
+  "body.sad": {
+   "text": "sad",
+   "pic": "sad",
+   "kind": "word",
+   "avoid": [
+    "sick",
+    "tired"
+   ],
+   "es": "triste"
+  },
+  "body.sick": {
+   "text": "sick",
+   "pic": "sick",
+   "kind": "word",
+   "avoid": [
+    "sad",
+    "tired"
+   ],
+   "es": "enfermo o enferma"
+  },
+  "body.tired": {
+   "text": "tired",
+   "pic": "tired",
+   "kind": "word",
+   "avoid": [
+    "sick",
+    "sad"
+   ],
+   "es": "cansado o cansada"
+  },
+  "body.iamsick": {
+   "text": "I am sick.",
+   "pic": "iamsick",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "sick",
+   "wrong": [
+    "happy",
+    "hand"
+   ],
+   "es": "Estoy enfermo o enferma."
+  },
+  "body.foothurts": {
+   "text": "My foot hurts.",
+   "pic": "foothurts",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "foot",
+   "wrong": [
+    "eye",
+    "ear"
+   ],
+   "es": "Me duele el pie."
+  },
+  "body.helpme": {
+   "text": "Can you help me?",
+   "pic": "helpme",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "help",
+   "wrong": [
+    "hand",
+    "happy"
+   ],
+   "es": "¿Me puedes ayudar?"
+  },
+  "body.wehappy": {
+   "text": "We are happy.",
+   "pic": "wehappy",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "happy",
+   "wrong": [
+    "sad",
+    "sick"
+   ],
+   "es": "Estamos felices."
+  },
+  "food.apple": {
+   "text": "apple",
+   "pic": "apple",
+   "kind": "word",
+   "avoid": [],
+   "es": "manzana"
+  },
+  "food.banana": {
+   "text": "banana",
+   "pic": "banana",
+   "kind": "word",
+   "avoid": [],
+   "es": "plátano o banana"
+  },
+  "food.milk": {
+   "text": "milk",
+   "pic": "milk",
+   "kind": "word",
+   "avoid": [
+    "water"
+   ],
+   "es": "leche"
+  },
+  "food.water": {
+   "text": "water",
+   "pic": "water",
+   "kind": "word",
+   "avoid": [
+    "milk"
+   ],
+   "es": "agua"
+  },
+  "food.bread": {
+   "text": "bread",
+   "pic": "bread",
+   "kind": "word",
+   "avoid": [],
+   "es": "pan"
+  },
+  "food.rice": {
+   "text": "rice",
+   "pic": "rice",
+   "kind": "word",
+   "avoid": [],
+   "es": "arroz"
+  },
+  "food.chicken": {
+   "text": "chicken",
+   "pic": "chicken",
+   "kind": "word",
+   "avoid": [],
+   "es": "pollo"
+  },
+  "food.pizza": {
+   "text": "pizza",
+   "pic": "pizza",
+   "kind": "word",
+   "avoid": [],
+   "es": "pizza"
+  },
+  "food.likepizza": {
+   "text": "I like pizza.",
+   "pic": "likepizza",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "pizza",
+   "wrong": [
+    "rice",
+    "banana"
+   ],
+   "es": "Me gusta la pizza."
+  },
+  "food.wantwater": {
+   "text": "I want water, please.",
+   "pic": "wantwater",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "water",
+   "wrong": [
+    "bread",
+    "apple"
+   ],
+   "es": "Quiero agua, por favor."
+  },
+  "food.notmilk": {
+   "text": "I do not like milk.",
+   "pic": "notmilk",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "milk",
+   "wrong": [
+    "pizza",
+    "chicken"
+   ],
+   "es": "No me gusta la leche."
+  },
+  "food.wantapple": {
+   "text": "Do you want an apple?",
+   "pic": "wantapple",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "apple",
+   "wrong": [
+    "milk",
+    "bread"
+   ],
+   "es": "¿Quieres una manzana?"
+  },
+  "school.bathroom": {
+   "text": "bathroom",
+   "pic": "bathroom",
+   "kind": "word",
+   "avoid": [],
+   "es": "baño"
+  },
+  "school.nurse": {
+   "text": "nurse",
+   "pic": "nurse",
+   "kind": "word",
+   "avoid": [],
+   "es": "enfermera o enfermero"
+  },
+  "school.library": {
+   "text": "library",
+   "pic": "library",
+   "kind": "word",
+   "avoid": [],
+   "es": "biblioteca"
+  },
+  "school.cafeteria": {
+   "text": "cafeteria",
+   "pic": "cafeteria",
+   "kind": "word",
+   "avoid": [],
+   "es": "cafetería"
+  },
+  "school.gym": {
+   "text": "gym",
+   "pic": "gym",
+   "kind": "word",
+   "avoid": [],
+   "es": "gimnasio"
+  },
+  "school.bus": {
+   "text": "bus",
+   "pic": "bus",
+   "kind": "word",
+   "avoid": [],
+   "es": "autobús"
+  },
+  "school.exit": {
+   "text": "exit",
+   "pic": "exit",
+   "kind": "word",
+   "avoid": [],
+   "es": "salida"
+  },
+  "school.stop": {
+   "text": "stop",
+   "pic": "stop",
+   "kind": "word",
+   "avoid": [],
+   "es": "alto"
+  },
+  "school.gobathroom": {
+   "text": "Can I go to the bathroom?",
+   "pic": "gobathroom",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "bathroom",
+   "wrong": [
+    "bus",
+    "nurse"
+   ],
+   "es": "¿Puedo ir al baño?"
+  },
+  "school.wherelibrary": {
+   "text": "Where is the library?",
+   "pic": "wherelibrary",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "library",
+   "wrong": [
+    "gym",
+    "exit"
+   ],
+   "es": "¿Dónde está la biblioteca?"
+  },
+  "school.gonurse": {
+   "text": "Go to the nurse.",
+   "pic": "gonurse",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "nurse",
+   "wrong": [
+    "bus",
+    "cafeteria"
+   ],
+   "es": "Ve a la enfermería."
+  },
+  "school.bushere": {
+   "text": "The bus is here.",
+   "pic": "bushere",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "bus",
+   "wrong": [
+    "library",
+    "bathroom"
+   ],
+   "es": "El autobús ya llegó."
+  },
+  "weather.sun": {
+   "text": "sun",
+   "pic": "sun",
+   "kind": "word",
+   "avoid": [],
+   "es": "sol"
+  },
+  "weather.rain": {
+   "text": "rain",
+   "pic": "rain",
+   "kind": "word",
+   "avoid": [
+    "cloud"
+   ],
+   "es": "lluvia"
+  },
+  "weather.snow": {
+   "text": "snow",
+   "pic": "snow",
+   "kind": "word",
+   "avoid": [
+    "cold"
+   ],
+   "es": "nieve"
+  },
+  "weather.cloud": {
+   "text": "cloud",
+   "pic": "cloud",
+   "kind": "word",
+   "avoid": [
+    "rain"
+   ],
+   "es": "nube"
+  },
+  "weather.tree": {
+   "text": "tree",
+   "pic": "tree",
+   "kind": "word",
+   "avoid": [],
+   "es": "árbol"
+  },
+  "weather.flower": {
+   "text": "flower",
+   "pic": "flower",
+   "kind": "word",
+   "avoid": [],
+   "es": "flor"
+  },
+  "weather.hot": {
+   "text": "hot",
+   "pic": "hot",
+   "kind": "word",
+   "avoid": [
+    "sun"
+   ],
+   "es": "calor"
+  },
+  "weather.cold": {
+   "text": "cold",
+   "pic": "cold",
+   "kind": "word",
+   "avoid": [
+    "snow"
+   ],
+   "es": "frío"
+  },
+  "weather.itiscold": {
+   "text": "It is cold today.",
+   "pic": "itiscold",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "cold",
+   "wrong": [
+    "hot",
+    "tree"
+   ],
+   "es": "Hoy hace frío."
+  },
+  "weather.sunsky": {
+   "text": "The sun is in the sky.",
+   "pic": "sunsky",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "sun",
+   "wrong": [
+    "rain",
+    "flower"
+   ],
+   "es": "El sol está en el cielo."
+  },
+  "weather.bigtree": {
+   "text": "I see a big tree.",
+   "pic": "bigtree",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "tree",
+   "wrong": [
+    "cloud",
+    "sun"
+   ],
+   "es": "Veo un árbol grande."
+  },
+  "weather.littleflower": {
+   "text": "The flower is little.",
+   "pic": "littleflower",
+   "kind": "phrase",
+   "avoid": [],
+   "blank": "flower",
+   "wrong": [
+    "rain",
+    "snow"
+   ],
+   "es": "La flor es pequeña."
+  }
+ },
+ "sight": [
+  "my",
+  "is",
+  "you",
+  "I",
+  "see",
+  "a",
+  "the",
+  "at",
+  "your",
+  "have",
+  "and",
+  "we",
+  "it",
+  "an",
+  "are",
+  "this",
+  "he",
+  "she",
+  "am",
+  "me",
+  "help",
+  "like",
+  "want",
+  "do",
+  "can",
+  "go",
+  "where",
+  "big",
+  "little",
+  "in"
+ ],
+ "units": [
+  {
+   "id": "hello",
+   "title": "Hello",
+   "es": "Hola",
+   "color": "#ffc72c",
+   "area": "Social and instructional",
+   "words": [
+    "hello.hello",
+    "hello.goodbye",
+    "hello.yes",
+    "hello.no",
+    "hello.name",
+    "hello.teacher",
+    "hello.friends",
+    "hello.thankyou"
+   ],
+   "phrases": [
+    "hello.goodmorning",
+    "hello.mynameis",
+    "hello.student",
+    "hello.nicetomeet"
+   ],
+   "sight": [
+    "my",
+    "is",
+    "you"
+   ]
+  },
+  {
+   "id": "classroom",
+   "title": "My classroom",
+   "es": "Mi salón de clases",
+   "color": "#5ec8f2",
+   "area": "Social and instructional",
+   "words": [
+    "classroom.book",
+    "classroom.pencil",
+    "classroom.paper",
+    "classroom.backpack",
+    "classroom.chair",
+    "classroom.computer",
+    "classroom.scissors",
+    "classroom.ruler"
+   ],
+   "phrases": [
+    "classroom.seepencil",
+    "classroom.mybackpack",
+    "classroom.seecomputer",
+    "classroom.mybook"
+   ],
+   "sight": [
+    "I",
+    "see",
+    "a"
+   ]
+  },
+  {
+   "id": "directions",
+   "title": "Listen and do",
+   "es": "Escucha y hazlo",
+   "color": "#ff8a70",
+   "area": "Social and instructional",
+   "words": [
+    "directions.standup",
+    "directions.sitdown",
+    "directions.raisehand",
+    "directions.lineup",
+    "directions.listen",
+    "directions.look",
+    "directions.reading",
+    "directions.write"
+   ],
+   "phrases": [
+    "directions.openbook",
+    "directions.closebook",
+    "directions.writename",
+    "directions.lookboard"
+   ],
+   "sight": [
+    "the",
+    "at",
+    "your"
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Numbers",
+   "es": "Los números",
+   "color": "#8fd694",
+   "area": "Math",
+   "words": [
+    "numbers.one",
+    "numbers.two",
+    "numbers.three",
+    "numbers.four",
+    "numbers.five",
+    "numbers.six",
+    "numbers.seven",
+    "numbers.eight",
+    "numbers.nine",
+    "numbers.ten"
+   ],
+   "phrases": [
+    "numbers.onebackpack",
+    "numbers.twobooks",
+    "numbers.threepencils",
+    "numbers.fiveapples"
+   ],
+   "sight": [
+    "have",
+    "and",
+    "we"
+   ]
+  },
+  {
+   "id": "colors",
+   "title": "Colors",
+   "es": "Los colores",
+   "color": "#c9a7f5",
+   "area": "Language arts",
+   "words": [
+    "colors.red",
+    "colors.blue",
+    "colors.yellow",
+    "colors.green",
+    "colors.black",
+    "colors.white",
+    "colors.orange",
+    "colors.purple"
+   ],
+   "phrases": [
+    "colors.orangeball",
+    "colors.yellowbus",
+    "colors.greenfrog",
+    "colors.bluebooks"
+   ],
+   "sight": [
+    "it",
+    "an",
+    "are"
+   ]
+  },
+  {
+   "id": "family",
+   "title": "My family",
+   "es": "Mi familia",
+   "color": "#ff9fc0",
+   "area": "Social and instructional",
+   "words": [
+    "family.mother",
+    "family.father",
+    "family.sister",
+    "family.brother",
+    "family.grandmother",
+    "family.grandfather",
+    "family.baby",
+    "family.family"
+   ],
+   "phrases": [
+    "family.mymother",
+    "family.hebrother",
+    "family.shesister",
+    "family.lovefamily"
+   ],
+   "sight": [
+    "this",
+    "he",
+    "she"
+   ]
+  },
+  {
+   "id": "body",
+   "title": "Body and feelings",
+   "es": "El cuerpo y los sentimientos",
+   "color": "#ffb35c",
+   "area": "Science and health",
+   "words": [
+    "body.eye",
+    "body.ear",
+    "body.hand",
+    "body.foot",
+    "body.happy",
+    "body.sad",
+    "body.sick",
+    "body.tired"
+   ],
+   "phrases": [
+    "body.iamsick",
+    "body.foothurts",
+    "body.helpme",
+    "body.wehappy"
+   ],
+   "sight": [
+    "am",
+    "me",
+    "help"
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Lunch time",
+   "es": "La hora del almuerzo",
+   "color": "#a4dd5a",
+   "area": "Social and instructional",
+   "words": [
+    "food.apple",
+    "food.banana",
+    "food.milk",
+    "food.water",
+    "food.bread",
+    "food.rice",
+    "food.chicken",
+    "food.pizza"
+   ],
+   "phrases": [
+    "food.likepizza",
+    "food.wantwater",
+    "food.notmilk",
+    "food.wantapple"
+   ],
+   "sight": [
+    "like",
+    "want",
+    "do"
+   ]
+  },
+  {
+   "id": "school",
+   "title": "At school",
+   "es": "En la escuela",
+   "color": "#6fd8cf",
+   "area": "Social studies",
+   "words": [
+    "school.bathroom",
+    "school.nurse",
+    "school.library",
+    "school.cafeteria",
+    "school.gym",
+    "school.bus",
+    "school.exit",
+    "school.stop"
+   ],
+   "phrases": [
+    "school.gobathroom",
+    "school.wherelibrary",
+    "school.gonurse",
+    "school.bushere"
+   ],
+   "sight": [
+    "can",
+    "go",
+    "where"
+   ]
+  },
+  {
+   "id": "weather",
+   "title": "Outside",
+   "es": "Afuera",
+   "color": "#8ab6ff",
+   "area": "Science",
+   "words": [
+    "weather.sun",
+    "weather.rain",
+    "weather.snow",
+    "weather.cloud",
+    "weather.tree",
+    "weather.flower",
+    "weather.hot",
+    "weather.cold"
+   ],
+   "phrases": [
+    "weather.itiscold",
+    "weather.sunsky",
+    "weather.bigtree",
+    "weather.littleflower"
+   ],
+   "sight": [
+    "big",
+    "little",
+    "in"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "hello-1",
+   "unit": "hello",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "hello.hello"
+    },
+    {
+     "type": "learn",
+     "id": "hello.goodbye"
+    },
+    {
+     "type": "learn",
+     "id": "hello.yes"
+    },
+    {
+     "type": "learn",
+     "id": "hello.no"
+    },
+    {
+     "type": "listen",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.hello",
+      "hello.yes",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.hello",
+     "choices": [
+      "hello.hello",
+      "hello.yes",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.no",
+     "choices": [
+      "hello.goodbye",
+      "hello.no",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.yes",
+     "choices": [
+      "hello.hello",
+      "hello.no",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.goodbye",
+      "hello.no",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.no",
+     "choices": [
+      "hello.yes",
+      "hello.goodbye",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.yes",
+     "choices": [
+      "hello.yes",
+      "hello.goodbye",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "hello.goodbye",
+     "copy": true,
+     "tiles": [
+      "d",
+      "o",
+      "y",
+      "b",
+      "g",
+      "e",
+      "o"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "hello.no",
+     "copy": true,
+     "tiles": [
+      "o",
+      "n"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.hello"
+    },
+    {
+     "type": "say",
+     "id": "hello.goodbye"
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "hello-2",
+   "unit": "hello",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "hello.name"
+    },
+    {
+     "type": "learn",
+     "id": "hello.teacher"
+    },
+    {
+     "type": "learn",
+     "id": "hello.friends"
+    },
+    {
+     "type": "learn",
+     "id": "hello.thankyou"
+    },
+    {
+     "type": "listen",
+     "id": "hello.friends",
+     "choices": [
+      "hello.friends",
+      "hello.teacher",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.thankyou",
+      "hello.yes",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.hello",
+      "hello.teacher",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.name",
+     "choices": [
+      "hello.yes",
+      "hello.name",
+      "hello.friends"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.friends",
+     "choices": [
+      "hello.teacher",
+      "hello.yes",
+      "hello.friends"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.name",
+     "choices": [
+      "hello.name",
+      "hello.teacher",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.teacher",
+      "hello.goodbye",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "hello.friends",
+     "copy": true,
+     "tiles": [
+      "n",
+      "e",
+      "s",
+      "i",
+      "f",
+      "d",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "hello.name",
+     "copy": true,
+     "tiles": [
+      "a",
+      "n",
+      "e",
+      "m"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.thankyou"
+    },
+    {
+     "type": "say",
+     "id": "hello.friends"
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "hello-3",
+   "unit": "hello",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "hello.goodmorning"
+    },
+    {
+     "type": "learn",
+     "id": "hello.mynameis"
+    },
+    {
+     "type": "learn",
+     "id": "hello.student"
+    },
+    {
+     "type": "learn",
+     "id": "hello.nicetomeet"
+    },
+    {
+     "type": "listen",
+     "id": "hello.mynameis",
+     "choices": [
+      "hello.goodmorning",
+      "hello.nicetomeet",
+      "hello.mynameis"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.nicetomeet",
+     "choices": [
+      "hello.mynameis",
+      "hello.nicetomeet",
+      "hello.goodmorning"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.student",
+     "choices": [
+      "hello.student",
+      "hello.goodmorning",
+      "hello.mynameis"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "my",
+     "choices": [
+      "in",
+      "my",
+      "see"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "is",
+     "choices": [
+      "the",
+      "see",
+      "is"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "you",
+     "choices": [
+      "he",
+      "I",
+      "you"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "hello.goodmorning",
+     "blank": "morning",
+     "choices": [
+      "teacher",
+      "name",
+      "morning"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "hello.mynameis",
+     "blank": "name",
+     "choices": [
+      "goodbye",
+      "name",
+      "yes"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "hello.nicetomeet",
+     "choices": [
+      "hello.mynameis",
+      "hello.goodmorning",
+      "hello.nicetomeet"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "hello.student",
+     "tiles": [
+      "student.",
+      "a",
+      "am",
+      "I"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "hello.mynameis"
+    },
+    {
+     "type": "say",
+     "id": "hello.goodmorning"
+    },
+    {
+     "type": "listen",
+     "id": "hello.hello",
+     "choices": [
+      "hello.goodbye",
+      "hello.hello",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.name",
+     "choices": [
+      "hello.teacher",
+      "hello.yes",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "hello.hello",
+     "copy": false,
+     "tiles": [
+      "o",
+      "h",
+      "e",
+      "l",
+      "l"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "classroom-1",
+   "unit": "classroom",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "classroom.book"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.pencil"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.paper"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.backpack"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.book",
+      "classroom.paper",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.paper",
+     "choices": [
+      "classroom.paper",
+      "classroom.backpack",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.book",
+      "classroom.pencil",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.pencil",
+      "classroom.book",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.pencil",
+      "classroom.book",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.pencil",
+      "classroom.book",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.pencil",
+      "classroom.paper",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "classroom.book",
+     "copy": true,
+     "tiles": [
+      "o",
+      "b",
+      "o",
+      "k"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "classroom.pencil",
+     "copy": true,
+     "tiles": [
+      "i",
+      "n",
+      "p",
+      "l",
+      "c",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "classroom.paper"
+    },
+    {
+     "type": "say",
+     "id": "classroom.book"
+    },
+    {
+     "type": "listen",
+     "id": "hello.goodbye",
+     "review": true,
+     "choices": [
+      "hello.goodbye",
+      "hello.thankyou",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.friends",
+     "review": true,
+     "choices": [
+      "hello.goodbye",
+      "hello.yes",
+      "hello.friends"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "classroom-2",
+   "unit": "classroom",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "classroom.chair"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.computer"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.scissors"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.ruler"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.pencil",
+      "classroom.paper",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.chair",
+     "choices": [
+      "classroom.scissors",
+      "classroom.chair",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.scissors",
+      "classroom.ruler",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.scissors",
+      "classroom.chair",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.book",
+      "classroom.computer",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.book",
+      "classroom.ruler",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.scissors",
+      "classroom.book",
+      "classroom.chair"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "classroom.computer",
+     "copy": true,
+     "tiles": [
+      "r",
+      "t",
+      "e",
+      "m",
+      "p",
+      "o",
+      "c",
+      "u"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "classroom.ruler",
+     "copy": true,
+     "tiles": [
+      "e",
+      "u",
+      "l",
+      "r",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "classroom.chair"
+    },
+    {
+     "type": "say",
+     "id": "classroom.computer"
+    },
+    {
+     "type": "listen",
+     "id": "hello.friends",
+     "review": true,
+     "choices": [
+      "hello.goodbye",
+      "hello.friends",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.no",
+     "review": true,
+     "choices": [
+      "hello.friends",
+      "hello.no",
+      "hello.yes"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "classroom-3",
+   "unit": "classroom",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "classroom.seepencil"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.mybackpack"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.seecomputer"
+    },
+    {
+     "type": "learn",
+     "id": "classroom.mybook"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.seepencil",
+     "choices": [
+      "classroom.seepencil",
+      "classroom.mybackpack",
+      "classroom.mybook"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.seecomputer",
+     "choices": [
+      "classroom.seecomputer",
+      "classroom.mybackpack",
+      "classroom.mybook"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.mybackpack",
+     "choices": [
+      "classroom.seecomputer",
+      "classroom.seepencil",
+      "classroom.mybackpack"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "I",
+     "choices": [
+      "want",
+      "like",
+      "I"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "see",
+     "choices": [
+      "big",
+      "in",
+      "see"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "a",
+     "choices": [
+      "little",
+      "a",
+      "is"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "classroom.mybook",
+     "blank": "book",
+     "choices": [
+      "chair",
+      "book",
+      "scissors"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "classroom.seepencil",
+     "blank": "pencil",
+     "choices": [
+      "chair",
+      "pencil",
+      "paper"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "classroom.seecomputer",
+     "choices": [
+      "classroom.seecomputer",
+      "classroom.mybackpack",
+      "classroom.seepencil"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "classroom.mybackpack",
+     "tiles": [
+      "is",
+      "my",
+      "This",
+      "backpack."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "classroom.seepencil"
+    },
+    {
+     "type": "say",
+     "id": "classroom.mybook"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.scissors",
+      "classroom.pencil",
+      "classroom.ruler"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.pencil",
+      "classroom.book",
+      "classroom.ruler"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "classroom.pencil",
+     "copy": false,
+     "tiles": [
+      "n",
+      "l",
+      "p",
+      "e",
+      "c",
+      "i"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "directions-1",
+   "unit": "directions",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "directions.standup"
+    },
+    {
+     "type": "learn",
+     "id": "directions.sitdown"
+    },
+    {
+     "type": "learn",
+     "id": "directions.raisehand"
+    },
+    {
+     "type": "learn",
+     "id": "directions.lineup"
+    },
+    {
+     "type": "listen",
+     "id": "directions.sitdown",
+     "choices": [
+      "directions.sitdown",
+      "directions.standup",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.standup",
+     "choices": [
+      "directions.standup",
+      "directions.raisehand",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.lineup",
+     "choices": [
+      "directions.standup",
+      "directions.raisehand",
+      "directions.lineup"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.raisehand",
+      "directions.sitdown",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.sitdown",
+     "choices": [
+      "directions.sitdown",
+      "directions.lineup",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.standup",
+     "choices": [
+      "directions.raisehand",
+      "directions.standup",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.sitdown",
+      "directions.raisehand",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "directions.sitdown",
+     "tiles": [
+      "down",
+      "sit"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "do",
+     "id": "directions.lineup"
+    },
+    {
+     "type": "do",
+     "id": "directions.standup"
+    },
+    {
+     "type": "do",
+     "id": "directions.sitdown"
+    },
+    {
+     "type": "say",
+     "id": "directions.sitdown"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.ruler",
+     "review": true,
+     "choices": [
+      "classroom.scissors",
+      "classroom.ruler",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.chair",
+     "review": true,
+     "choices": [
+      "classroom.paper",
+      "classroom.scissors",
+      "classroom.chair"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "directions-2",
+   "unit": "directions",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "directions.listen"
+    },
+    {
+     "type": "learn",
+     "id": "directions.look"
+    },
+    {
+     "type": "learn",
+     "id": "directions.reading"
+    },
+    {
+     "type": "learn",
+     "id": "directions.write"
+    },
+    {
+     "type": "listen",
+     "id": "directions.listen",
+     "choices": [
+      "directions.listen",
+      "directions.write",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.write",
+     "choices": [
+      "directions.standup",
+      "directions.write",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.look",
+     "choices": [
+      "directions.write",
+      "directions.look",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.reading",
+     "choices": [
+      "directions.standup",
+      "directions.reading",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.write",
+     "choices": [
+      "directions.raisehand",
+      "directions.reading",
+      "directions.write"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.listen",
+     "choices": [
+      "directions.sitdown",
+      "directions.standup",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.reading",
+     "choices": [
+      "directions.raisehand",
+      "directions.reading",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "directions.write",
+     "copy": true,
+     "tiles": [
+      "e",
+      "i",
+      "w",
+      "r",
+      "t"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "directions.listen",
+     "copy": true,
+     "tiles": [
+      "n",
+      "l",
+      "t",
+      "i",
+      "e",
+      "s"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "do",
+     "id": "directions.write"
+    },
+    {
+     "type": "do",
+     "id": "directions.reading"
+    },
+    {
+     "type": "do",
+     "id": "directions.look"
+    },
+    {
+     "type": "say",
+     "id": "directions.write"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.ruler",
+     "review": true,
+     "choices": [
+      "classroom.ruler",
+      "classroom.book",
+      "classroom.chair"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.scissors",
+     "review": true,
+     "choices": [
+      "classroom.scissors",
+      "classroom.ruler",
+      "classroom.book"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "directions-3",
+   "unit": "directions",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "directions.openbook"
+    },
+    {
+     "type": "learn",
+     "id": "directions.closebook"
+    },
+    {
+     "type": "learn",
+     "id": "directions.writename"
+    },
+    {
+     "type": "learn",
+     "id": "directions.lookboard"
+    },
+    {
+     "type": "listen",
+     "id": "directions.closebook",
+     "choices": [
+      "directions.closebook",
+      "directions.writename",
+      "directions.openbook"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.openbook",
+     "choices": [
+      "directions.closebook",
+      "directions.openbook",
+      "directions.lookboard"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.writename",
+     "choices": [
+      "directions.lookboard",
+      "directions.openbook",
+      "directions.writename"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "the",
+     "choices": [
+      "do",
+      "in",
+      "the"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "at",
+     "choices": [
+      "help",
+      "at",
+      "big"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "your",
+     "choices": [
+      "this",
+      "your",
+      "see"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "directions.lookboard",
+     "blank": "Look",
+     "choices": [
+      "Sit",
+      "Line",
+      "Look"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "directions.closebook",
+     "blank": "Close",
+     "choices": [
+      "Stand",
+      "Listen",
+      "Close"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "directions.openbook",
+     "choices": [
+      "directions.lookboard",
+      "directions.closebook",
+      "directions.openbook"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "directions.writename",
+     "tiles": [
+      "name.",
+      "Write",
+      "your"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "do",
+     "id": "directions.openbook"
+    },
+    {
+     "type": "do",
+     "id": "directions.writename"
+    },
+    {
+     "type": "do",
+     "id": "directions.lookboard"
+    },
+    {
+     "type": "say",
+     "id": "directions.lookboard"
+    },
+    {
+     "type": "listen",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.standup",
+      "directions.look",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.look",
+     "choices": [
+      "directions.look",
+      "directions.write",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "directions.look",
+     "copy": false,
+     "tiles": [
+      "k",
+      "l",
+      "o",
+      "o"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "numbers-1",
+   "unit": "numbers",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "numbers.one"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.two"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.three"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.four"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.five"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.three",
+      "numbers.one",
+      "numbers.four"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.five",
+     "choices": [
+      "numbers.five",
+      "numbers.two",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.two",
+     "choices": [
+      "numbers.two",
+      "numbers.one",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.four",
+     "choices": [
+      "numbers.three",
+      "numbers.two",
+      "numbers.four"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.one",
+     "choices": [
+      "numbers.four",
+      "numbers.five",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.four",
+     "choices": [
+      "numbers.three",
+      "numbers.four",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.five",
+     "choices": [
+      "numbers.three",
+      "numbers.one",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.three",
+      "numbers.four",
+      "numbers.two"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.four",
+     "copy": true,
+     "tiles": [
+      "o",
+      "u",
+      "r",
+      "f"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.five",
+     "copy": true,
+     "tiles": [
+      "e",
+      "i",
+      "v",
+      "f"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.two"
+    },
+    {
+     "type": "say",
+     "id": "numbers.four"
+    },
+    {
+     "type": "listen",
+     "id": "directions.lineup",
+     "review": true,
+     "choices": [
+      "directions.lineup",
+      "directions.write",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.raisehand",
+     "review": true,
+     "choices": [
+      "directions.reading",
+      "directions.write",
+      "directions.raisehand"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "numbers-2",
+   "unit": "numbers",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "numbers.six"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.seven"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.eight"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.nine"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.ten"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.eight",
+     "choices": [
+      "numbers.five",
+      "numbers.eight",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.nine",
+     "choices": [
+      "numbers.ten",
+      "numbers.one",
+      "numbers.nine"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.ten",
+     "choices": [
+      "numbers.two",
+      "numbers.seven",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.six",
+     "choices": [
+      "numbers.ten",
+      "numbers.six",
+      "numbers.four"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.seven",
+     "choices": [
+      "numbers.one",
+      "numbers.seven",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.ten",
+     "choices": [
+      "numbers.one",
+      "numbers.eight",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.nine",
+     "choices": [
+      "numbers.one",
+      "numbers.nine",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.eight",
+     "choices": [
+      "numbers.nine",
+      "numbers.eight",
+      "numbers.seven"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.ten",
+     "copy": true,
+     "tiles": [
+      "t",
+      "e",
+      "n"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.nine",
+     "copy": true,
+     "tiles": [
+      "i",
+      "n",
+      "n",
+      "e"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.six"
+    },
+    {
+     "type": "say",
+     "id": "numbers.ten"
+    },
+    {
+     "type": "listen",
+     "id": "directions.listen",
+     "review": true,
+     "choices": [
+      "directions.raisehand",
+      "directions.listen",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.look",
+     "review": true,
+     "choices": [
+      "directions.sitdown",
+      "directions.look",
+      "directions.lineup"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "numbers-3",
+   "unit": "numbers",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "numbers.onebackpack"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.twobooks"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.threepencils"
+    },
+    {
+     "type": "learn",
+     "id": "numbers.fiveapples"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.threepencils",
+     "choices": [
+      "numbers.threepencils",
+      "numbers.fiveapples",
+      "numbers.twobooks"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.twobooks",
+     "choices": [
+      "numbers.threepencils",
+      "numbers.twobooks",
+      "numbers.onebackpack"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.onebackpack",
+     "choices": [
+      "numbers.twobooks",
+      "numbers.fiveapples",
+      "numbers.onebackpack"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "have",
+     "choices": [
+      "are",
+      "me",
+      "have"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "and",
+     "choices": [
+      "and",
+      "want",
+      "where"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "we",
+     "choices": [
+      "an",
+      "a",
+      "we"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "numbers.fiveapples",
+     "blank": "five",
+     "choices": [
+      "seven",
+      "five",
+      "two"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "numbers.threepencils",
+     "blank": "three",
+     "choices": [
+      "three",
+      "eight",
+      "one"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "numbers.twobooks",
+     "choices": [
+      "numbers.twobooks",
+      "numbers.threepencils",
+      "numbers.fiveapples"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "numbers.onebackpack",
+     "tiles": [
+      "one",
+      "I",
+      "have",
+      "backpack."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "numbers.threepencils"
+    },
+    {
+     "type": "say",
+     "id": "numbers.fiveapples"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.one",
+     "choices": [
+      "numbers.five",
+      "numbers.three",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.four",
+     "choices": [
+      "numbers.three",
+      "numbers.ten",
+      "numbers.four"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.one",
+     "copy": false,
+     "tiles": [
+      "o",
+      "e",
+      "n"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "colors-1",
+   "unit": "colors",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "colors.red"
+    },
+    {
+     "type": "learn",
+     "id": "colors.blue"
+    },
+    {
+     "type": "learn",
+     "id": "colors.yellow"
+    },
+    {
+     "type": "learn",
+     "id": "colors.green"
+    },
+    {
+     "type": "listen",
+     "id": "colors.red",
+     "choices": [
+      "colors.blue",
+      "colors.red",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.blue",
+      "colors.red",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.blue",
+     "choices": [
+      "colors.blue",
+      "colors.yellow",
+      "colors.red"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.green",
+     "choices": [
+      "colors.blue",
+      "colors.green",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.red",
+     "choices": [
+      "colors.yellow",
+      "colors.red",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.green",
+     "choices": [
+      "colors.blue",
+      "colors.black",
+      "colors.green"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.yellow",
+      "colors.blue",
+      "colors.red"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "colors.red",
+     "copy": true,
+     "tiles": [
+      "e",
+      "r",
+      "d"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "colors.green",
+     "copy": true,
+     "tiles": [
+      "e",
+      "e",
+      "g",
+      "n",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "colors.blue"
+    },
+    {
+     "type": "say",
+     "id": "colors.red"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.seven",
+     "review": true,
+     "choices": [
+      "numbers.nine",
+      "numbers.four",
+      "numbers.seven"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.eight",
+     "review": true,
+     "choices": [
+      "numbers.eight",
+      "numbers.ten",
+      "numbers.six"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "colors-2",
+   "unit": "colors",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "colors.black"
+    },
+    {
+     "type": "learn",
+     "id": "colors.white"
+    },
+    {
+     "type": "learn",
+     "id": "colors.orange"
+    },
+    {
+     "type": "learn",
+     "id": "colors.purple"
+    },
+    {
+     "type": "listen",
+     "id": "colors.purple",
+     "choices": [
+      "colors.yellow",
+      "colors.red",
+      "colors.purple"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.white",
+     "choices": [
+      "colors.green",
+      "colors.white",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.orange",
+     "choices": [
+      "colors.white",
+      "colors.orange",
+      "colors.purple"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.black",
+     "choices": [
+      "colors.blue",
+      "colors.black",
+      "colors.green"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.black",
+     "choices": [
+      "colors.blue",
+      "colors.black",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.orange",
+     "choices": [
+      "colors.orange",
+      "colors.purple",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.white",
+     "choices": [
+      "colors.white",
+      "colors.green",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "colors.black",
+     "copy": true,
+     "tiles": [
+      "k",
+      "b",
+      "a",
+      "c",
+      "l"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "colors.orange",
+     "copy": true,
+     "tiles": [
+      "o",
+      "r",
+      "n",
+      "e",
+      "g",
+      "a"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "colors.purple"
+    },
+    {
+     "type": "say",
+     "id": "colors.black"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.five",
+     "review": true,
+     "choices": [
+      "numbers.five",
+      "numbers.six",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.seven",
+     "review": true,
+     "choices": [
+      "numbers.three",
+      "numbers.seven",
+      "numbers.eight"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "colors-3",
+   "unit": "colors",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "colors.orangeball"
+    },
+    {
+     "type": "learn",
+     "id": "colors.yellowbus"
+    },
+    {
+     "type": "learn",
+     "id": "colors.greenfrog"
+    },
+    {
+     "type": "learn",
+     "id": "colors.bluebooks"
+    },
+    {
+     "type": "listen",
+     "id": "colors.greenfrog",
+     "choices": [
+      "colors.yellowbus",
+      "colors.bluebooks",
+      "colors.greenfrog"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.bluebooks",
+     "choices": [
+      "colors.bluebooks",
+      "colors.yellowbus",
+      "colors.orangeball"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.orangeball",
+     "choices": [
+      "colors.orangeball",
+      "colors.greenfrog",
+      "colors.bluebooks"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "it",
+     "choices": [
+      "it",
+      "me",
+      "the"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "an",
+     "choices": [
+      "like",
+      "your",
+      "an"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "are",
+     "choices": [
+      "little",
+      "go",
+      "are"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "colors.yellowbus",
+     "blank": "yellow",
+     "choices": [
+      "purple",
+      "black",
+      "yellow"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "colors.greenfrog",
+     "blank": "green",
+     "choices": [
+      "white",
+      "green",
+      "purple"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "colors.bluebooks",
+     "choices": [
+      "colors.bluebooks",
+      "colors.greenfrog",
+      "colors.yellowbus"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "colors.orangeball",
+     "tiles": [
+      "ball.",
+      "an",
+      "is",
+      "It",
+      "orange"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "colors.greenfrog"
+    },
+    {
+     "type": "say",
+     "id": "colors.yellowbus"
+    },
+    {
+     "type": "listen",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.yellow",
+      "colors.blue",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.green",
+     "choices": [
+      "colors.white",
+      "colors.green",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "colors.yellow",
+     "copy": false,
+     "tiles": [
+      "y",
+      "l",
+      "l",
+      "w",
+      "e",
+      "o"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "family-1",
+   "unit": "family",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "family.mother"
+    },
+    {
+     "type": "learn",
+     "id": "family.father"
+    },
+    {
+     "type": "learn",
+     "id": "family.sister"
+    },
+    {
+     "type": "learn",
+     "id": "family.brother"
+    },
+    {
+     "type": "listen",
+     "id": "family.mother",
+     "choices": [
+      "family.brother",
+      "family.sister",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.father",
+     "choices": [
+      "family.sister",
+      "family.brother",
+      "family.father"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.sister",
+     "choices": [
+      "family.mother",
+      "family.sister",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.brother",
+     "choices": [
+      "family.brother",
+      "family.sister",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.brother",
+     "choices": [
+      "family.mother",
+      "family.father",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.mother",
+     "choices": [
+      "family.mother",
+      "family.father",
+      "family.sister"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.sister",
+     "choices": [
+      "family.mother",
+      "family.sister",
+      "family.father"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "family.brother",
+     "copy": true,
+     "tiles": [
+      "r",
+      "r",
+      "h",
+      "e",
+      "o",
+      "b",
+      "t"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "family.mother",
+     "copy": true,
+     "tiles": [
+      "o",
+      "r",
+      "t",
+      "m",
+      "h",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "family.father"
+    },
+    {
+     "type": "say",
+     "id": "family.brother"
+    },
+    {
+     "type": "listen",
+     "id": "colors.white",
+     "review": true,
+     "choices": [
+      "colors.blue",
+      "colors.red",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.yellow",
+     "review": true,
+     "choices": [
+      "colors.black",
+      "colors.yellow",
+      "colors.blue"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "family-2",
+   "unit": "family",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "family.grandmother"
+    },
+    {
+     "type": "learn",
+     "id": "family.grandfather"
+    },
+    {
+     "type": "learn",
+     "id": "family.baby"
+    },
+    {
+     "type": "learn",
+     "id": "family.family"
+    },
+    {
+     "type": "listen",
+     "id": "family.baby",
+     "choices": [
+      "family.baby",
+      "family.mother",
+      "family.father"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.grandfather",
+     "choices": [
+      "family.grandfather",
+      "family.baby",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.family",
+     "choices": [
+      "family.sister",
+      "family.baby",
+      "family.family"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.grandmother",
+     "choices": [
+      "family.brother",
+      "family.family",
+      "family.grandmother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.baby",
+     "choices": [
+      "family.grandmother",
+      "family.baby",
+      "family.grandfather"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.grandmother",
+     "choices": [
+      "family.grandmother",
+      "family.grandfather",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.family",
+     "choices": [
+      "family.father",
+      "family.family",
+      "family.grandmother"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "family.baby",
+     "copy": true,
+     "tiles": [
+      "y",
+      "b",
+      "b",
+      "a"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "family.family",
+     "copy": true,
+     "tiles": [
+      "m",
+      "f",
+      "a",
+      "l",
+      "y",
+      "i"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "family.grandfather"
+    },
+    {
+     "type": "say",
+     "id": "family.baby"
+    },
+    {
+     "type": "listen",
+     "id": "colors.red",
+     "review": true,
+     "choices": [
+      "colors.purple",
+      "colors.red",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.yellow",
+     "review": true,
+     "choices": [
+      "colors.purple",
+      "colors.red",
+      "colors.yellow"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "family-3",
+   "unit": "family",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "family.mymother"
+    },
+    {
+     "type": "learn",
+     "id": "family.hebrother"
+    },
+    {
+     "type": "learn",
+     "id": "family.shesister"
+    },
+    {
+     "type": "learn",
+     "id": "family.lovefamily"
+    },
+    {
+     "type": "listen",
+     "id": "family.hebrother",
+     "choices": [
+      "family.hebrother",
+      "family.mymother",
+      "family.shesister"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.lovefamily",
+     "choices": [
+      "family.shesister",
+      "family.lovefamily",
+      "family.hebrother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.mymother",
+     "choices": [
+      "family.hebrother",
+      "family.mymother",
+      "family.lovefamily"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "this",
+     "choices": [
+      "this",
+      "have",
+      "go"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "he",
+     "choices": [
+      "he",
+      "me",
+      "see"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "she",
+     "choices": [
+      "she",
+      "in",
+      "at"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "family.shesister",
+     "blank": "sister",
+     "choices": [
+      "sister",
+      "father",
+      "brother"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "family.hebrother",
+     "blank": "brother",
+     "choices": [
+      "grandmother",
+      "brother",
+      "sister"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "family.lovefamily",
+     "choices": [
+      "family.lovefamily",
+      "family.hebrother",
+      "family.mymother"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "family.mymother",
+     "tiles": [
+      "my",
+      "mother.",
+      "This",
+      "is"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "family.hebrother"
+    },
+    {
+     "type": "say",
+     "id": "family.shesister"
+    },
+    {
+     "type": "listen",
+     "id": "family.family",
+     "choices": [
+      "family.baby",
+      "family.family",
+      "family.father"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.mother",
+     "choices": [
+      "family.mother",
+      "family.baby",
+      "family.family"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "family.family",
+     "copy": false,
+     "tiles": [
+      "m",
+      "a",
+      "y",
+      "l",
+      "f",
+      "i"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "body-1",
+   "unit": "body",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "body.eye"
+    },
+    {
+     "type": "learn",
+     "id": "body.ear"
+    },
+    {
+     "type": "learn",
+     "id": "body.hand"
+    },
+    {
+     "type": "learn",
+     "id": "body.foot"
+    },
+    {
+     "type": "listen",
+     "id": "body.foot",
+     "choices": [
+      "body.ear",
+      "body.hand",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.eye",
+     "choices": [
+      "body.ear",
+      "body.eye",
+      "body.hand"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.hand",
+     "choices": [
+      "body.hand",
+      "body.eye",
+      "body.ear"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.ear",
+     "choices": [
+      "body.hand",
+      "body.eye",
+      "body.ear"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.foot",
+     "choices": [
+      "body.eye",
+      "body.ear",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.hand",
+     "choices": [
+      "body.ear",
+      "body.hand",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.ear",
+     "choices": [
+      "body.ear",
+      "body.eye",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "body.foot",
+     "copy": true,
+     "tiles": [
+      "f",
+      "o",
+      "t",
+      "o"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "body.hand",
+     "copy": true,
+     "tiles": [
+      "d",
+      "h",
+      "a",
+      "n"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.eye"
+    },
+    {
+     "type": "say",
+     "id": "body.foot"
+    },
+    {
+     "type": "listen",
+     "id": "family.sister",
+     "review": true,
+     "choices": [
+      "family.mother",
+      "family.sister",
+      "family.father"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.grandmother",
+     "review": true,
+     "choices": [
+      "family.baby",
+      "family.grandmother",
+      "family.brother"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "body-2",
+   "unit": "body",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "body.happy"
+    },
+    {
+     "type": "learn",
+     "id": "body.sad"
+    },
+    {
+     "type": "learn",
+     "id": "body.sick"
+    },
+    {
+     "type": "learn",
+     "id": "body.tired"
+    },
+    {
+     "type": "listen",
+     "id": "body.tired",
+     "choices": [
+      "body.happy",
+      "body.hand",
+      "body.tired"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.sad",
+     "choices": [
+      "body.hand",
+      "body.sad",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.happy",
+     "choices": [
+      "body.hand",
+      "body.happy",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.sick",
+     "choices": [
+      "body.sick",
+      "body.ear",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.happy",
+     "choices": [
+      "body.hand",
+      "body.sad",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.tired",
+     "choices": [
+      "body.ear",
+      "body.foot",
+      "body.tired"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.sick",
+     "choices": [
+      "body.happy",
+      "body.sick",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "body.happy",
+     "copy": true,
+     "tiles": [
+      "h",
+      "p",
+      "p",
+      "a",
+      "y"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "body.tired",
+     "copy": true,
+     "tiles": [
+      "i",
+      "t",
+      "r",
+      "d",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "body.sad"
+    },
+    {
+     "type": "say",
+     "id": "body.happy"
+    },
+    {
+     "type": "listen",
+     "id": "family.baby",
+     "review": true,
+     "choices": [
+      "family.father",
+      "family.baby",
+      "family.grandmother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.grandfather",
+     "review": true,
+     "choices": [
+      "family.family",
+      "family.mother",
+      "family.grandfather"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "body-3",
+   "unit": "body",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "body.iamsick"
+    },
+    {
+     "type": "learn",
+     "id": "body.foothurts"
+    },
+    {
+     "type": "learn",
+     "id": "body.helpme"
+    },
+    {
+     "type": "learn",
+     "id": "body.wehappy"
+    },
+    {
+     "type": "listen",
+     "id": "body.foothurts",
+     "choices": [
+      "body.wehappy",
+      "body.foothurts",
+      "body.helpme"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.iamsick",
+     "choices": [
+      "body.helpme",
+      "body.wehappy",
+      "body.iamsick"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.wehappy",
+     "choices": [
+      "body.wehappy",
+      "body.iamsick",
+      "body.helpme"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "am",
+     "choices": [
+      "like",
+      "it",
+      "am"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "me",
+     "choices": [
+      "this",
+      "where",
+      "me"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "help",
+     "choices": [
+      "help",
+      "want",
+      "where"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "body.helpme",
+     "blank": "help",
+     "choices": [
+      "hand",
+      "happy",
+      "help"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "body.foothurts",
+     "blank": "foot",
+     "choices": [
+      "eye",
+      "ear",
+      "foot"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "body.iamsick",
+     "choices": [
+      "body.iamsick",
+      "body.wehappy",
+      "body.foothurts"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "body.wehappy",
+     "tiles": [
+      "are",
+      "happy.",
+      "We"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "body.foothurts"
+    },
+    {
+     "type": "say",
+     "id": "body.helpme"
+    },
+    {
+     "type": "listen",
+     "id": "body.hand",
+     "choices": [
+      "body.hand",
+      "body.ear",
+      "body.sick"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.sick",
+     "choices": [
+      "body.sick",
+      "body.eye",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "body.hand",
+     "copy": false,
+     "tiles": [
+      "a",
+      "h",
+      "n",
+      "d"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "food-1",
+   "unit": "food",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "food.apple"
+    },
+    {
+     "type": "learn",
+     "id": "food.banana"
+    },
+    {
+     "type": "learn",
+     "id": "food.milk"
+    },
+    {
+     "type": "learn",
+     "id": "food.water"
+    },
+    {
+     "type": "listen",
+     "id": "food.banana",
+     "choices": [
+      "food.banana",
+      "food.apple",
+      "food.water"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.water",
+     "choices": [
+      "food.water",
+      "food.banana",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.milk",
+     "choices": [
+      "food.milk",
+      "food.banana",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.apple",
+     "choices": [
+      "food.apple",
+      "food.banana",
+      "food.milk"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.water",
+     "choices": [
+      "food.apple",
+      "food.banana",
+      "food.water"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.milk",
+     "choices": [
+      "food.milk",
+      "food.banana",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.banana",
+     "choices": [
+      "food.banana",
+      "food.milk",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "food.water",
+     "copy": true,
+     "tiles": [
+      "e",
+      "t",
+      "a",
+      "r",
+      "w"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "food.milk",
+     "copy": true,
+     "tiles": [
+      "m",
+      "i",
+      "k",
+      "l"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.apple"
+    },
+    {
+     "type": "say",
+     "id": "food.water"
+    },
+    {
+     "type": "listen",
+     "id": "body.eye",
+     "review": true,
+     "choices": [
+      "body.sick",
+      "body.foot",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.hand",
+     "review": true,
+     "choices": [
+      "body.hand",
+      "body.happy",
+      "body.tired"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "food-2",
+   "unit": "food",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "food.bread"
+    },
+    {
+     "type": "learn",
+     "id": "food.rice"
+    },
+    {
+     "type": "learn",
+     "id": "food.chicken"
+    },
+    {
+     "type": "learn",
+     "id": "food.pizza"
+    },
+    {
+     "type": "listen",
+     "id": "food.rice",
+     "choices": [
+      "food.banana",
+      "food.water",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.chicken",
+     "choices": [
+      "food.water",
+      "food.rice",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.pizza",
+     "choices": [
+      "food.pizza",
+      "food.banana",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.bread",
+     "choices": [
+      "food.milk",
+      "food.banana",
+      "food.bread"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.chicken",
+     "choices": [
+      "food.chicken",
+      "food.pizza",
+      "food.water"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.rice",
+     "choices": [
+      "food.rice",
+      "food.apple",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.pizza",
+     "choices": [
+      "food.chicken",
+      "food.rice",
+      "food.pizza"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "food.chicken",
+     "copy": true,
+     "tiles": [
+      "n",
+      "c",
+      "e",
+      "k",
+      "i",
+      "h",
+      "c"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "food.rice",
+     "copy": true,
+     "tiles": [
+      "e",
+      "i",
+      "r",
+      "c"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.bread"
+    },
+    {
+     "type": "say",
+     "id": "food.chicken"
+    },
+    {
+     "type": "listen",
+     "id": "body.foot",
+     "review": true,
+     "choices": [
+      "body.eye",
+      "body.foot",
+      "body.tired"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.ear",
+     "review": true,
+     "choices": [
+      "body.eye",
+      "body.ear",
+      "body.foot"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "food-3",
+   "unit": "food",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "food.likepizza"
+    },
+    {
+     "type": "learn",
+     "id": "food.wantwater"
+    },
+    {
+     "type": "learn",
+     "id": "food.notmilk"
+    },
+    {
+     "type": "learn",
+     "id": "food.wantapple"
+    },
+    {
+     "type": "listen",
+     "id": "food.likepizza",
+     "choices": [
+      "food.wantwater",
+      "food.wantapple",
+      "food.likepizza"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.wantapple",
+     "choices": [
+      "food.likepizza",
+      "food.wantwater",
+      "food.wantapple"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.notmilk",
+     "choices": [
+      "food.wantwater",
+      "food.notmilk",
+      "food.wantapple"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "like",
+     "choices": [
+      "like",
+      "this",
+      "am"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "want",
+     "choices": [
+      "want",
+      "go",
+      "help"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "do",
+     "choices": [
+      "big",
+      "do",
+      "can"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "food.wantwater",
+     "blank": "water",
+     "choices": [
+      "water",
+      "bread",
+      "apple"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "food.likepizza",
+     "blank": "pizza",
+     "choices": [
+      "rice",
+      "pizza",
+      "banana"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "food.wantapple",
+     "choices": [
+      "food.likepizza",
+      "food.wantapple",
+      "food.wantwater"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "food.notmilk",
+     "tiles": [
+      "do",
+      "I",
+      "not",
+      "like",
+      "milk."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "food.likepizza"
+    },
+    {
+     "type": "say",
+     "id": "food.wantwater"
+    },
+    {
+     "type": "listen",
+     "id": "food.rice",
+     "choices": [
+      "food.pizza",
+      "food.rice",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.banana",
+     "choices": [
+      "food.rice",
+      "food.banana",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "food.rice",
+     "copy": false,
+     "tiles": [
+      "i",
+      "c",
+      "e",
+      "r"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "school-1",
+   "unit": "school",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "school.bathroom"
+    },
+    {
+     "type": "learn",
+     "id": "school.nurse"
+    },
+    {
+     "type": "learn",
+     "id": "school.library"
+    },
+    {
+     "type": "learn",
+     "id": "school.cafeteria"
+    },
+    {
+     "type": "listen",
+     "id": "school.cafeteria",
+     "choices": [
+      "school.bathroom",
+      "school.cafeteria",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.bathroom",
+     "choices": [
+      "school.library",
+      "school.bathroom",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.nurse",
+     "choices": [
+      "school.bathroom",
+      "school.cafeteria",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.library",
+     "choices": [
+      "school.nurse",
+      "school.cafeteria",
+      "school.library"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.cafeteria",
+     "choices": [
+      "school.library",
+      "school.bathroom",
+      "school.cafeteria"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.bathroom",
+     "choices": [
+      "school.cafeteria",
+      "school.nurse",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.nurse",
+     "choices": [
+      "school.cafeteria",
+      "school.nurse",
+      "school.library"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "school.bathroom",
+     "copy": true,
+     "tiles": [
+      "o",
+      "m",
+      "h",
+      "t",
+      "a",
+      "b",
+      "o",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "school.nurse",
+     "copy": true,
+     "tiles": [
+      "s",
+      "e",
+      "u",
+      "n",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "school.library"
+    },
+    {
+     "type": "say",
+     "id": "school.cafeteria"
+    },
+    {
+     "type": "listen",
+     "id": "food.pizza",
+     "review": true,
+     "choices": [
+      "food.apple",
+      "food.pizza",
+      "food.water"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.rice",
+     "review": true,
+     "choices": [
+      "food.rice",
+      "food.water",
+      "food.chicken"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "school-2",
+   "unit": "school",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "school.gym"
+    },
+    {
+     "type": "learn",
+     "id": "school.bus"
+    },
+    {
+     "type": "learn",
+     "id": "school.exit"
+    },
+    {
+     "type": "learn",
+     "id": "school.stop"
+    },
+    {
+     "type": "listen",
+     "id": "school.bus",
+     "choices": [
+      "school.bus",
+      "school.library",
+      "school.exit"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.exit",
+     "choices": [
+      "school.stop",
+      "school.bathroom",
+      "school.exit"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.stop",
+     "choices": [
+      "school.bus",
+      "school.stop",
+      "school.cafeteria"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.gym",
+     "choices": [
+      "school.nurse",
+      "school.gym",
+      "school.exit"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.stop",
+     "choices": [
+      "school.exit",
+      "school.stop",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.bus",
+     "choices": [
+      "school.bus",
+      "school.stop",
+      "school.cafeteria"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.exit",
+     "choices": [
+      "school.cafeteria",
+      "school.bathroom",
+      "school.exit"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "school.stop",
+     "copy": true,
+     "tiles": [
+      "t",
+      "s",
+      "o",
+      "p"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "school.bus",
+     "copy": true,
+     "tiles": [
+      "b",
+      "s",
+      "u"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.gym"
+    },
+    {
+     "type": "say",
+     "id": "school.stop"
+    },
+    {
+     "type": "listen",
+     "id": "food.milk",
+     "review": true,
+     "choices": [
+      "food.banana",
+      "food.rice",
+      "food.milk"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.banana",
+     "review": true,
+     "choices": [
+      "food.banana",
+      "food.pizza",
+      "food.bread"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "school-3",
+   "unit": "school",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "school.gobathroom"
+    },
+    {
+     "type": "learn",
+     "id": "school.wherelibrary"
+    },
+    {
+     "type": "learn",
+     "id": "school.gonurse"
+    },
+    {
+     "type": "learn",
+     "id": "school.bushere"
+    },
+    {
+     "type": "listen",
+     "id": "school.gonurse",
+     "choices": [
+      "school.gonurse",
+      "school.gobathroom",
+      "school.wherelibrary"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.bushere",
+     "choices": [
+      "school.bushere",
+      "school.wherelibrary",
+      "school.gonurse"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.wherelibrary",
+     "choices": [
+      "school.gonurse",
+      "school.bushere",
+      "school.wherelibrary"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "can",
+     "choices": [
+      "at",
+      "he",
+      "can"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "go",
+     "choices": [
+      "he",
+      "go",
+      "big"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "where",
+     "choices": [
+      "where",
+      "in",
+      "this"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "school.gobathroom",
+     "blank": "bathroom",
+     "choices": [
+      "bathroom",
+      "nurse",
+      "bus"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "school.gonurse",
+     "blank": "nurse",
+     "choices": [
+      "nurse",
+      "cafeteria",
+      "bus"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "school.bushere",
+     "choices": [
+      "school.gobathroom",
+      "school.bushere",
+      "school.gonurse"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "school.wherelibrary",
+     "tiles": [
+      "is",
+      "library?",
+      "the",
+      "Where"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "school.gonurse"
+    },
+    {
+     "type": "say",
+     "id": "school.gobathroom"
+    },
+    {
+     "type": "listen",
+     "id": "school.bus",
+     "choices": [
+      "school.library",
+      "school.bathroom",
+      "school.bus"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.bathroom",
+     "choices": [
+      "school.bus",
+      "school.stop",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "school.bus",
+     "copy": false,
+     "tiles": [
+      "b",
+      "s",
+      "u"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "weather-1",
+   "unit": "weather",
+   "day": 1,
+   "title": "Words 1",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "weather.sun"
+    },
+    {
+     "type": "learn",
+     "id": "weather.rain"
+    },
+    {
+     "type": "learn",
+     "id": "weather.snow"
+    },
+    {
+     "type": "learn",
+     "id": "weather.cloud"
+    },
+    {
+     "type": "listen",
+     "id": "weather.cloud",
+     "choices": [
+      "weather.snow",
+      "weather.sun",
+      "weather.cloud"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.rain",
+     "choices": [
+      "weather.rain",
+      "weather.sun",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.snow",
+     "choices": [
+      "weather.rain",
+      "weather.snow",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.sun",
+     "choices": [
+      "weather.sun",
+      "weather.snow",
+      "weather.rain"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.sun",
+     "choices": [
+      "weather.snow",
+      "weather.rain",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.rain",
+     "choices": [
+      "weather.snow",
+      "weather.rain",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "weather.snow",
+     "choices": [
+      "weather.cloud",
+      "weather.snow",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "weather.sun",
+     "copy": true,
+     "tiles": [
+      "s",
+      "u",
+      "n"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "weather.rain",
+     "copy": true,
+     "tiles": [
+      "n",
+      "i",
+      "a",
+      "r"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "weather.cloud"
+    },
+    {
+     "type": "say",
+     "id": "weather.sun"
+    },
+    {
+     "type": "listen",
+     "id": "school.gym",
+     "review": true,
+     "choices": [
+      "school.nurse",
+      "school.bathroom",
+      "school.gym"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.cafeteria",
+     "review": true,
+     "choices": [
+      "school.gym",
+      "school.cafeteria",
+      "school.nurse"
+     ]
+    }
+   ],
+   "es": "Palabras 1"
+  },
+  {
+   "id": "weather-2",
+   "unit": "weather",
+   "day": 2,
+   "title": "Words 2",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "weather.tree"
+    },
+    {
+     "type": "learn",
+     "id": "weather.flower"
+    },
+    {
+     "type": "learn",
+     "id": "weather.hot"
+    },
+    {
+     "type": "learn",
+     "id": "weather.cold"
+    },
+    {
+     "type": "listen",
+     "id": "weather.tree",
+     "choices": [
+      "weather.tree",
+      "weather.flower",
+      "weather.cloud"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.cold",
+     "choices": [
+      "weather.flower",
+      "weather.cold",
+      "weather.rain"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.hot",
+     "choices": [
+      "weather.flower",
+      "weather.hot",
+      "weather.rain"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.flower",
+     "choices": [
+      "weather.hot",
+      "weather.flower",
+      "weather.cloud"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.flower",
+     "choices": [
+      "weather.flower",
+      "weather.cold",
+      "weather.hot"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.hot",
+     "choices": [
+      "weather.cloud",
+      "weather.hot",
+      "weather.flower"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "weather.tree",
+     "choices": [
+      "weather.snow",
+      "weather.sun",
+      "weather.tree"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "weather.flower",
+     "copy": true,
+     "tiles": [
+      "r",
+      "o",
+      "f",
+      "w",
+      "e",
+      "l"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "spell",
+     "id": "weather.hot",
+     "copy": true,
+     "tiles": [
+      "h",
+      "t",
+      "o"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "weather.cold"
+    },
+    {
+     "type": "say",
+     "id": "weather.flower"
+    },
+    {
+     "type": "listen",
+     "id": "school.cafeteria",
+     "review": true,
+     "choices": [
+      "school.bus",
+      "school.stop",
+      "school.cafeteria"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.exit",
+     "review": true,
+     "choices": [
+      "school.bus",
+      "school.exit",
+      "school.nurse"
+     ]
+    }
+   ],
+   "es": "Palabras 2"
+  },
+  {
+   "id": "weather-3",
+   "unit": "weather",
+   "day": 3,
+   "title": "Sentences",
+   "steps": [
+    {
+     "type": "learn",
+     "id": "weather.itiscold"
+    },
+    {
+     "type": "learn",
+     "id": "weather.sunsky"
+    },
+    {
+     "type": "learn",
+     "id": "weather.bigtree"
+    },
+    {
+     "type": "learn",
+     "id": "weather.littleflower"
+    },
+    {
+     "type": "listen",
+     "id": "weather.sunsky",
+     "choices": [
+      "weather.itiscold",
+      "weather.bigtree",
+      "weather.sunsky"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.bigtree",
+     "choices": [
+      "weather.sunsky",
+      "weather.bigtree",
+      "weather.itiscold"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.itiscold",
+     "choices": [
+      "weather.bigtree",
+      "weather.sunsky",
+      "weather.itiscold"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "big",
+     "choices": [
+      "big",
+      "I",
+      "do"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "little",
+     "choices": [
+      "and",
+      "where",
+      "little"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "in",
+     "choices": [
+      "like",
+      "where",
+      "in"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "weather.littleflower",
+     "blank": "flower",
+     "choices": [
+      "snow",
+      "rain",
+      "flower"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "cloze",
+     "id": "weather.sunsky",
+     "blank": "sun",
+     "choices": [
+      "rain",
+      "flower",
+      "sun"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "weather.bigtree",
+     "choices": [
+      "weather.bigtree",
+      "weather.sunsky",
+      "weather.littleflower"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "weather.itiscold",
+     "tiles": [
+      "It",
+      "cold",
+      "today.",
+      "is"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "weather.sunsky"
+    },
+    {
+     "type": "say",
+     "id": "weather.littleflower"
+    },
+    {
+     "type": "listen",
+     "id": "weather.rain",
+     "choices": [
+      "weather.sun",
+      "weather.rain",
+      "weather.tree"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "weather.flower",
+     "choices": [
+      "weather.snow",
+      "weather.cloud",
+      "weather.flower"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "weather.rain",
+     "copy": false,
+     "tiles": [
+      "i",
+      "r",
+      "n",
+      "a"
+     ],
+     "minGrade": 1
+    }
+   ],
+   "es": "Oraciones"
+  },
+  {
+   "id": "check",
+   "unit": "check",
+   "day": 1,
+   "title": "Level 1 check",
+   "check": true,
+   "steps": [
+    {
+     "type": "listen",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.thankyou",
+      "hello.no",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.friends",
+      "hello.goodbye",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.ruler",
+      "classroom.scissors",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.pencil",
+      "classroom.scissors",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.lineup",
+     "choices": [
+      "directions.lineup",
+      "directions.look",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.look",
+     "choices": [
+      "directions.write",
+      "directions.look",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.ten",
+     "choices": [
+      "numbers.ten",
+      "numbers.two",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.nine",
+      "numbers.three",
+      "numbers.two"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.white",
+     "choices": [
+      "colors.orange",
+      "colors.white",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.red",
+      "colors.blue",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.sister",
+     "choices": [
+      "family.brother",
+      "family.grandfather",
+      "family.sister"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.brother",
+     "choices": [
+      "family.baby",
+      "family.brother",
+      "family.family"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.sick",
+     "choices": [
+      "body.foot",
+      "body.eye",
+      "body.sick"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.sad",
+     "choices": [
+      "body.sad",
+      "body.happy",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.chicken",
+     "choices": [
+      "food.pizza",
+      "food.chicken",
+      "food.bread"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.milk",
+     "choices": [
+      "food.milk",
+      "food.apple",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.exit",
+     "choices": [
+      "school.exit",
+      "school.stop",
+      "school.gym"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.stop",
+     "choices": [
+      "school.bus",
+      "school.library",
+      "school.stop"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.hot",
+     "choices": [
+      "weather.snow",
+      "weather.cloud",
+      "weather.hot"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.flower",
+     "choices": [
+      "weather.flower",
+      "weather.sun",
+      "weather.cold"
+     ]
+    }
+   ],
+   "es": "Repaso del nivel 1"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+import { useLevel, pictureUrl } from '../lesson/content';
+import { nextLesson } from '../lesson/logic';
+import { useProgress } from '../lesson/useProgress';
+import { Icon } from '../shell/Icon';
+import { EmptyPage, Hear, Help } from '../shell/ui';
+import { LoadError } from './LessonPage';
+import './path.css';
+
+export function LevelPage({ n }: { n: number }) {
+  if (n !== 1)
+    return (
+      <EmptyPage title={`Level ${n}`}>
+        <div className="row">
+          <p>We are still making these lessons.</p>
+          <Hear text="We are still making these lessons. Go to level 1." />
+        </div>
+        <Help es="Todavía estamos haciendo estas lecciones." />
+        <div>
+          <a className="btn" href="#level-1">
+            Go to Level 1 <Icon name="next" size={26} />
+          </a>
+        </div>
+      </EmptyPage>
+    );
+  return <Lessons n={n} />;
+}
+
+function Lessons({ n }: { n: number }) {
+  const { level, failed, retry } = useLevel(n);
+  const [progress] = useProgress(n);
+  if (failed) return <LoadError retry={retry} />;
+  if (!level) return null;
+  const next = nextLesson(level, progress);
+  const checks = level.lessons.filter((l) => l.check);
+  const link = (l: (typeof level.lessons)[number], label: string) => (
+    <a key={l.id} href={`#lesson-${l.id}`} className={l.id === next?.id ? 'next' : undefined}>
+      <span>{label}</span>
+      {l.id in progress.done ? (
+        <span className="row" style={{ gap: 6 }}>
+          {l.check && `Best ${progress.done[l.id]} of ${l.steps.length}`}
+          <Icon name="check" width={3.2} />
+          <span className="unseen-label">Done</span>
+        </span>
+      ) : (
+        <Icon name="next" width={2.6} />
+      )}
+    </a>
+  );
+  return (
+    <div className="page">
+      <div className="row">
+        <a className="hear" href="#path" aria-label="Back to my path">
+          <Icon name="back" />
+        </a>
+        <h1>
+          Level {n} {level.name}
+        </h1>
+      </div>
+      <div className="units">
+        {level.units.map((u) => (
+          <section key={u.id} className="unit" style={{ background: u.color }}>
+            <div className="row">
+              <div>
+                <h2>{u.title}</h2>
+                <Help es={u.es} />
+              </div>
+              <Hear text={u.title} />
+            </div>
+            <div className="trio">
+              {u.words.slice(0, 3).map((id) => (
+                <img key={id} src={pictureUrl(n, level.items[id].pic)} alt="" loading="lazy" />
+              ))}
+            </div>
+            <div className="lessons">
+              {level.lessons.filter((l) => l.unit === u.id).map((l) => link(l, `${l.day}. ${l.title}`))}
+            </div>
+          </section>
+        ))}
+        {checks.map((l) => (
+          <section key={l.id} className="unit" style={{ background: 'var(--line)' }}>
+            <h2>{l.title}</h2>
+            <p>What do you know now?</p>
+            <div className="lessons">{link(l, 'Listening and reading')}</div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

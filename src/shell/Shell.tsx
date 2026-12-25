@@ -23,7 +23,7 @@ export function Shell({ route, profile, children }: { route: string; profile: Pr
         </a>
         <nav className="tabs" aria-label="Main">
           {tabs.map((t) => (
-            <a key={t.route} href={`#${t.route}`} aria-current={route === t.route ? 'page' : undefined}>
+            <a key={t.route} href={`#${t.route}`} aria-current={route === t.route || route.startsWith(`${t.route}-`) ? 'page' : undefined}>
               <span className="tab-icon">
                 <Icon name={t.icon} />
               </span>

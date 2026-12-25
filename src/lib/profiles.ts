@@ -6,12 +6,25 @@ import { useSyncExternalStore } from 'react';
  */
 export type Lang = 'en' | 'es';
 export type Avatar = 'rocket' | 'heron' | 'tree' | 'sun' | 'flower' | 'mountain';
+/** 0 is kindergarten. */
+export type Grade = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export const GRADES: Grade[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+/** WIDA's grade groups. Use these, not your own ranges, to choose content by age. */
+export type GradeGroup = 'K' | '1' | '2-3' | '4-5' | '6-8' | '9-12';
+export function groupOf(grade: Grade): GradeGroup {
+  if (grade === 0) return 'K';
+  if (grade === 1) return '1';
+  if (grade <= 3) return '2-3';
+  if (grade <= 5) return '4-5';
+  return grade <= 8 ? '6-8' : '9-12';
+}
 export interface Profile {
   id: string;
   name: string;
   avatar: Avatar;
   /** Home language for help lines. The lessons themselves are always in English. */
   lang: Lang;
+  grade: Grade;
 }
 interface Saved {
   profiles: Profile[];
@@ -69,10 +82,10 @@ export function addProfile(p: Omit<Profile, 'id'>) {
   const id = Math.random().toString(36).slice(2, 10);
   commit({ profiles: [...state.profiles, { ...p, id }], current: id });
 }
-export function updateProfile(change: Partial<Omit<Profile, 'id'>>) {
+export function updateProfile(change: Partial<Omit<Profile, 'id'>>, id = state.current) {
   commit({
     ...state,
-    profiles: state.profiles.map((p) => (p.id === state.current ? { ...p, ...change } : p)),
+    profiles: state.profiles.map((p) => (p.id === id ? { ...p, ...change } : p)),
   });
 }
 export const choosePerson = (id: string) => commit({ ...state, current: id });
