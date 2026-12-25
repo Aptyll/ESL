@@ -38,6 +38,18 @@ article.long-text {
   font-size: 20px;
   line-height: 1.55;
 }
+/* The lines of a poem, and the paragraphs of a long example. */
+.long-text p,
+.long-source p,
+.long-step .pa-source p {
+  white-space: pre-line;
+}
+.long-text h3,
+.long-source h3 {
+  margin-top: 6px;
+  font-size: 1em;
+  font-weight: 700;
+}
 article.long-text .picture {
   background: var(--paper);
 }
@@ -94,6 +106,12 @@ article.long-text .hear {
   .long-split {
     grid-template-columns: 1.1fr 1fr;
     gap: 30px;
+  }
+  /* The question stays in view while the student scrolls a long text. */
+  .long-answer {
+    position: sticky;
+    top: 16px;
+    align-self: start;
   }
 }
 .learn-mean {

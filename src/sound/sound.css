@@ -46,6 +46,9 @@
 .sound-card-extra[aria-pressed='true'] {
   border-color: var(--sun);
 }
+.sound-card-words p {
+  white-space: pre-line;
+}
 .sound-card-words {
   display: grid;
   gap: 4px;

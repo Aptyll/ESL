@@ -13,9 +13,10 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
  * textPics      pictures beside the texts, by topic and version: [listening, reading]. A text's own `pic` comes first
  * finalTexts    the texts of the check, by version
  * alike         groups of pictures too alike to be a wrong answer for each other
+ * matchPictures false when most words are too abstract for a picture. Only the pictureBands then match words with pictures
  * loose         quoted words in an explanation that name a word rather than quote the text
  */
-export function buildLevel({ level, name, seed, bands, pictureBands = ['a'], units, pics, textPics, finalTexts, alike = [], loose = [] }) {
+export function buildLevel({ level, name, seed, bands, pictureBands = ['a'], units, pics, textPics, finalTexts, alike = [], loose = [], matchPictures = true }) {
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const shuffle = x => { x = [...x]; for (let i = x.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [x[i], x[j]] = [x[j], x[i]]; } return x; };
   const fail = m => { throw new Error(m); };
@@ -42,6 +43,8 @@ export function buildLevel({ level, name, seed, bands, pictureBands = ['a'], uni
   const say = id => ({ type: 'say', id });
   const cloze = id => { const i = items[sentence(id)]; return { type: 'cloze', id: sentence(id), blank: i.blank, choices: shuffle([i.blank, ...i.wrong]), minGrade: 1 }; };
   const match = ids => ({ type: 'match', ids: shuffle(ids).slice(0, 4) });
+  /** The start of a review: words to match with pictures, or questions about two words where pictures would only be a guess. */
+  const recap = (g, toMatch, toAsk) => (matchPictures || pictureBands.includes(g) ? [match(toMatch)] : toAsk.slice(0, 2).map((id, i) => ask(g, id, toAsk, i)));
   const clash = (x, y) => alike.some(g => g.includes(items[x].pic) && g.includes(items[y].pic));
   const others = (id, near, far, ok = () => true) => {
     const out = [];
@@ -102,7 +105,7 @@ export function buildLevel({ level, name, seed, bands, pictureBands = ['a'], uni
           ...ids.slice(3).map(word), ...shuffle(ids.slice(3)).map((id, i) => ask(g, id, ids, i + 1)),
           ...s.slice(0, 3).map(cloze), say(sentence(s[3])), say(sentence(s[4])),
         ],
-        review: [match(ids), ...before(g, 4).map((id, i) => ask(g, id, known(g), i)), ...s.slice(3).map(cloze), say(sentence(s[0])), say(sentence(s[5])), ...before(g, 2).map(id => say(sentence(id)))],
+        review: [...recap(g, ids, s), ...before(g, 4).map((id, i) => ask(g, id, known(g), i)), ...s.slice(3).map(cloze), say(sentence(s[0])), say(sentence(s[5])), ...before(g, 2).map(id => say(sentence(id)))],
       };
     });
     add(u.id, 2, 'Listen and read', 'Escuchar y leer', (g, t) => {
@@ -110,7 +113,7 @@ export function buildLevel({ level, name, seed, bands, pictureBands = ['a'], uni
       return {
         warmup: warmup(g, s.slice(0, 3)),
         steps: [...text('talk', key(g, 'talk'), x.talk, pic(g, 0)), ...text('passage', key(g, 'read'), x.read, pic(g, 1)), order(key(g, 'join1'), x.order[0]), say(key(g, 'join1'))],
-        review: [match([...s.slice(2, 5), known(g).at(-1) ?? s[0]]), ...s.slice(3).map((id, i) => ask(g, id, u.by[g], i)), ...before(g, 4).map(cloze), ...before(g, 2).map(id => say(sentence(id)))],
+        review: [...recap(g, [...s.slice(2, 5), known(g).at(-1) ?? s[0]], s), ...s.slice(3).map((id, i) => ask(g, id, u.by[g], i)), ...before(g, 4).map(cloze), ...before(g, 2).map(id => say(sentence(id)))],
       };
     });
     add(u.id, 3, 'Speak and write', 'Hablar y escribir', (g, t) => {

@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { loadFor, saveFor, useProfile } from '../../lib/profiles';
 import { onSoundChange, soundBroken, speak } from '../../lib/speech';
 import { Words } from '../../practice/Words';
@@ -29,6 +29,9 @@ export function LongStepView({ step, ...rest }: Props) {
   if (step.type === 'compose') return <Compose step={step} {...rest} />;
   return <Text step={step} {...rest} />;
 }
+
+/** A talk of more characters than this, about 30 seconds, is not played again by itself for its other questions. */
+const LONG_TALK = 400;
 
 /** Kindergarten and grade 1 hear everything. */
 const useYoung = () => (useProfile()?.grade ?? 0) <= 1;
@@ -116,7 +119,7 @@ function Text({ level, step, check, onDone }: Of<'passage' | 'talk'>) {
           {talk ? (
             <div className="long-text">
               {step.pic && <Picture level={level} pic={step.pic} />}
-              <SoundCard lines={paragraphs} hideWords reveal={solved} />
+              <SoundCard lines={paragraphs} hideWords reveal={solved} wait={step.part > 0 && step.text.length > LONG_TALK} />
             </div>
           ) : (
             <article className="long-text">
@@ -125,9 +128,7 @@ function Text({ level, step, check, onDone }: Of<'passage' | 'talk'>) {
                 <h2>{step.title}</h2>
                 {(young || solved) && <Hear text={`${step.title}. ${step.text}`} label="Hear the text" />}
               </div>
-              {paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
+              <Paragraphs text={step.text} />
             </article>
           )}
           <div className="long-answer">
@@ -244,6 +245,18 @@ function Tell({ level, step, onDone }: Of<'tell'>) {
   );
 }
 
+/** A text can hold two sources or poems. The first line of each, such as "Source 1: ...", is its heading. */
+const Paragraphs = ({ text }: { text: string }) =>
+  text.split('\n\n').map((p) => {
+    const heading = /^(?:Source|Poem) \d: .*(?=\n)/.exec(p)?.[0];
+    return (
+      <Fragment key={p}>
+        {heading && <h3>{heading}</h3>}
+        <p>{heading ? p.slice(heading.length + 1) : p}</p>
+      </Fragment>
+    );
+  });
+
 /** The text the task is about, closed at first so that the question stays in view. */
 const SourceText = ({ title, text }: Source) => (
   <details className="long-source">
@@ -251,9 +264,7 @@ const SourceText = ({ title, text }: Source) => (
       Read "{title}" again
       <Help es="Lee el texto otra vez" />
     </summary>
-    {text.split('\n\n').map((p) => (
-      <p key={p}>{p}</p>
-    ))}
+    <Paragraphs text={text} />
   </details>
 );
 

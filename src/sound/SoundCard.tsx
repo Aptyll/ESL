@@ -15,10 +15,12 @@ interface Props {
   intro?: string;
   /** Shows the words for good, such as after the question is answered. */
   reveal?: boolean;
+  /** Waits for a tap, for a clip the student has just heard. */
+  wait?: boolean;
 }
 
 /** The dark card for listening: play, slow, and the words for a student who needs them. */
-export function SoundCard({ lines, say, hideWords = false, intro, reveal = false }: Props) {
+export function SoundCard({ lines, say, hideWords = false, intro, reveal = false, wait = false }: Props) {
   const text = say ?? lines.join(' ');
   const [at, setAt] = useState(0);
   const [asked, setAsked] = useState(false);
@@ -42,6 +44,7 @@ export function SoundCard({ lines, say, hideWords = false, intro, reveal = false
   }
 
   useEffect(() => {
+    if (wait) return;
     let live = true;
     const before = turn.current;
     void (async () => {
