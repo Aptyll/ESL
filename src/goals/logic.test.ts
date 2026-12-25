@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ENOUGH_SECONDS,
+  isDayComplete,
   choosePlan,
   dateKey,
   emptyState,
@@ -31,12 +33,13 @@ describe('dates', () => {
   it('uses the local date late in the evening', () => {
     expect(dateKey(day(1, 23))).toBe('2027-01-18');
   });
-  it('runs Monday to Sunday, also when today is Sunday', () => {
+  it('runs Monday to Friday, and a weekend belongs to the week before it', () => {
     expect(weekDates(SUN).map(dateKey)).toEqual(weekDates(MON).map(dateKey));
     expect(dateKey(weekDates(SUN)[0])).toBe('2027-01-18');
+    expect(dateKey(weekDates(SUN)[4])).toBe('2027-01-22');
   });
-  it('keeps seven different dates across the clock change', () => {
-    expect(new Set(weekDates(new Date(2027, 2, 14, 12)).map(dateKey)).size).toBe(7);
+  it('keeps five different dates across the clock change', () => {
+    expect(new Set(weekDates(new Date(2027, 2, 14, 12)).map(dateKey)).size).toBe(5);
   });
 });
 
@@ -61,20 +64,27 @@ describe('daily goals', () => {
     state = finishDay(state, MON);
     expect(weekSummary(state, MON).days[0].status).toBe('done');
   });
+  it('counts a day of slow, steady work even when goals are left', () => {
+    let state = record(emptyState(), { skill: 'writing', items: 1, seconds: ENOUGH_SECONDS - 60 }, MON);
+    expect(isDayComplete(state, MON)).toBe(false);
+    state = record(state, { skill: 'writing', items: 1, seconds: 60 }, MON);
+    expect(isDayComplete(state, MON)).toBe(true);
+    expect(todayGoals(state, MON).every((g) => !g.complete)).toBe(true);
+  });
   it('caps the shown count and ignores negative amounts', () => {
     let state = record(emptyState(), { skill: 'speaking', items: 50 }, MON);
     state = record(state, { skill: 'speaking', items: -40 }, MON);
     expect(todayGoals(state, MON).find((g) => g.skill === 'speaking')?.done).toBe(5);
   });
   it('keeps a finished day finished after picking bigger goals', () => {
-    const state = choosePlan(finishDay(emptyState(), MON), { skills: ['reading', 'writing'], size: 15 }, MON);
+    const state = choosePlan(finishDay(emptyState(), MON), { skills: ['reading', 'writing'], size: 8 }, MON);
     expect(weekSummary(state, MON).done).toBe(1);
   });
   it('does not change past days when the plan changes', () => {
     let state = record(emptyState(), { skill: 'speaking', items: 1 }, MON);
-    state = choosePlan(state, { skills: ['reading', 'writing'], size: 15 }, WED);
+    state = choosePlan(state, { skills: ['reading', 'writing'], size: 8 }, WED);
     expect(state.days['2027-01-18'].plan.size).toBe(5);
-    expect(todayGoals(state, WED)[0].target).toBe(15);
+    expect(todayGoals(state, WED)[0].target).toBe(8);
   });
   it('starts fresh the next day', () => {
     const state = finishDay(emptyState(), MON);
@@ -83,18 +93,19 @@ describe('daily goals', () => {
 });
 
 describe('weekly goal', () => {
-  it('forgives missed days', () => {
-    const state = [MON, WED, FRI].reduce(finishDay, emptyState());
-    expect(weekSummary(state, FRI)).toMatchObject({ done: 3, complete: true });
+  it('starts at four days, so one absence costs nothing', () => {
+    const state = [MON, day(2), WED, FRI].reduce(finishDay, emptyState());
+    expect(weekSummary(state, FRI)).toMatchObject({ done: 4, complete: true });
   });
-  it('counts weekend practice', () => {
+  it('is only the five school days', () => {
     const state = [WED, SAT, SUN].reduce(finishDay, emptyState());
-    expect(weekSummary(state, SUN).complete).toBe(true);
+    expect(weekSummary(state, SUN)).toMatchObject({ done: 1, complete: false });
   });
   it('knows when the target is out of reach, counting today as still open', () => {
-    expect(weekSummary(emptyState(), FRI).reachable).toBe(true);
-    expect(weekSummary(emptyState(), SAT).reachable).toBe(false);
-    expect(weekSummary(finishDay(emptyState(), MON), SAT).reachable).toBe(true);
+    const three = [MON, day(2), WED].reduce(finishDay, emptyState());
+    expect(weekSummary(three, FRI).reachable).toBe(true);
+    expect(weekSummary(three, SAT).reachable).toBe(false);
+    expect(weekSummary(emptyState(), WED).reachable).toBe(false);
   });
   it('starts again on Monday', () => {
     const state = [MON, WED, FRI].reduce(finishDay, emptyState());
@@ -135,7 +146,7 @@ describe('saved data', () => {
       days: { bad: {}, '2027-01-18': { items: { reading: 'a' } } },
     };
     const state = readState(damaged);
-    expect(state.weekTarget).toBe(3);
+    expect(state.weekTarget).toBe(4);
     expect(state.plan).toEqual(emptyState().plan);
     expect(Object.keys(state.days)).toEqual(['2027-01-18']);
     expect(state.days['2027-01-18'].items.reading).toBe(0);

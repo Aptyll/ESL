@@ -6,6 +6,7 @@ import { Icon, type IconName } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import {
   WEEK_TARGETS,
+  isDayComplete,
   isYoung,
   sizesFor,
   skillProgress,
@@ -69,7 +70,8 @@ function Heading({ line, hear }: { line: Line; hear: string }) {
 function Today({ state, now, onStart }: SectionProps & Props) {
   const goals = todayGoals(state, now);
   const done = goals.filter((g) => g.complete).length;
-  const next = goals.find((g) => !g.complete);
+  const finished = isDayComplete(state, now);
+  const next = finished ? undefined : goals.find((g) => !g.complete);
   const started = goals.some((g) => g.done > 0);
   const status = next ? goalsDone(done, goals.length) : TEXT.allDone;
   const button = !next ? TEXT.practiceMore : started ? TEXT.keepGoing : TEXT.start;
@@ -304,7 +306,7 @@ export function GoalsPage({ onStart }: Props) {
 export function GoalsDone({ onClose }: { onClose: () => void }) {
   const state = useGoals();
   const week = weekSummary(state, useNow());
-  const message = week.complete ? TEXT.weekDone : TEXT.allThree;
+  const message = week.complete ? TEXT.weekDone : TEXT.dayDone;
   return (
     <div className="goals-done">
       <div className="goals-sky" style={{ backgroundImage: `url("${night}")` }}>
