@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import night from '../assets/scenes/night.svg';
 import rocket from '../assets/rocket.svg';
 import { useProfile } from '../lib/profiles';
+import { go } from '../lib/router';
 import { Icon, type IconName } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import {
@@ -22,7 +23,7 @@ import { DAY_NAMES, DAY_STATUS, SKILL_NAMES, TEXT, daysDone, goalLine, goalsDone
 import './goals.css';
 
 interface Props {
-  /** Opens practice for a skill. */
+  /** Opens practice for one skill. The big button opens the day's session (#session), which picks what comes next. */
   onStart: (skill: Skill) => void;
 }
 interface SectionProps {
@@ -115,7 +116,7 @@ function Today({ state, now, onStart }: SectionProps & Props) {
           </li>
         ))}
       </ul>
-      <button type="button" className="btn goals-start" onClick={() => onStart(next?.skill ?? 'speaking')}>
+      <button type="button" className="btn goals-start" onClick={() => go('session')}>
         <Words line={button} />
         <Icon name="next" size={26} width={2.8} />
       </button>
