@@ -226,3 +226,16 @@
 .lessons .next:hover {
   background: #22365c;
 }
+
+@media (max-width: 640px) {
+  /* The button goes under the title */
+  .level-head {
+    flex-wrap: wrap;
+  }
+  .level-head h1 {
+    flex: 1;
+  }
+  .level-head .btn {
+    width: 100%;
+  }
+}

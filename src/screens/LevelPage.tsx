@@ -53,7 +53,7 @@ function Lessons({ n }: { n: number }) {
   );
   return (
     <div className="page">
-      <div className="row">
+      <div className="row level-head">
         <a className="hear" href="#path" aria-label="Back to my path">
           <Icon name="back" />
         </a>
