@@ -6,6 +6,7 @@ import { useProfile } from '../lib/profiles';
 import { Hear, Help } from '../shell/ui';
 import { type Item, type Level, type Skill, type Step, idsOf, pictureUrl, skillOf } from './content';
 import { type ChoiceStep, type Run, type TileStep, advance, answerOf, finished, shuffle, startRun, targetOf } from './logic';
+import { Level2Step, opening } from './steps/level2';
 import './lesson.css';
 
 interface Props {
@@ -34,9 +35,12 @@ const asks: Record<Step['type'], [string, string]> = {
   say: ['Listen. Then you say it.', 'Escucha. Luego dilo tú.'],
   match: ['Match. Tap a picture, then its word.', 'Une cada dibujo con su palabra.'],
   do: ['Listen. Do it!', 'Escucha. ¡Hazlo!'],
+  story: ['Read and listen.', 'Lee y escucha.'],
+  question: ['Tap the answer.', 'Toca la respuesta.'],
+  sequence: ['Tap the pictures in order.', 'Toca los dibujos en orden.'],
 };
 /** In these the words are what the student must work out, so nothing is read aloud first. */
-const silent: Step['type'][] = ['read', 'label', 'cloze', 'match'];
+const silent: Step['type'][] = ['read', 'label', 'cloze', 'match', 'story', 'question', 'sequence'];
 const itemOf = (level: Level, s: Step): Item =>
   s.type === 'sight' ? { text: s.text, pic: '', kind: 'word' } : level.items[idsOf(s)[0]];
 const hear = (i: Item, rate?: number) => void speak(i.say ?? i.text, rate);
@@ -114,6 +118,8 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
     void (async () => {
       if (readAsk) await speak(ask);
       if (live && !silent.includes(step.type)) hear(item);
+      const first = opening(level, step);
+      if (live && first) void speak(first);
     })();
     return () => {
       live = false;
@@ -193,6 +199,7 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
             )}
           </>
         )}
+        <Level2Step level={level} step={step} check={check} onWrong={() => setMissed(true)} onDone={() => setReady(true)} />
         {step.type === 'match' && <Match level={level} ids={step.ids} onWrong={() => setMissed(true)} onDone={solve} />}
         {'choices' in step && (
           <>

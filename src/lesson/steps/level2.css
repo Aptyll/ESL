@@ -1,0 +1,112 @@
+.stage-story h2,
+.stage-question h2 {
+  font-size: clamp(22px, 3.4vw, 30px);
+}
+.stage-story > .picture {
+  width: min(320px, 64vw, 32vh);
+}
+.stage-question > .picture {
+  width: min(210px, 44vw, 23vh);
+}
+.story-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.story-turn .btn:disabled {
+  visibility: hidden;
+}
+.question-line {
+  justify-content: center;
+}
+.question-line p {
+  font-size: clamp(20px, 3vw, 26px);
+}
+.options {
+  width: min(100%, 560px);
+  display: grid;
+  gap: 10px;
+}
+.options > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.options > div > button:first-child {
+  min-height: 56px;
+  padding: 6px 18px;
+  border-radius: 18px;
+  background: var(--pale);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: clamp(20px, 3vw, 25px);
+  font-weight: 700;
+  text-align: left;
+}
+.options > div > button:first-child:hover:enabled {
+  background: var(--sun-soft);
+}
+.options .right > button:first-child {
+  background: #dff3e6;
+  outline: 4px solid var(--pine);
+}
+.options .wrong > button:first-child {
+  background: none;
+  outline: 3px dashed var(--edge);
+  color: var(--muted);
+}
+.sequence {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 1.6vw, 16px);
+}
+.sequence button {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 0 8px 10px;
+  border-radius: 20px;
+  background: var(--pale);
+  font-size: clamp(16px, 2.2vw, 20px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sequence .picture {
+  width: 100%;
+  max-height: 30vh;
+  object-fit: contain;
+  background: none;
+}
+.sequence button:hover:enabled {
+  background: var(--sun-soft);
+}
+.sequence .done {
+  background: #dff3e6;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .sequence {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sequence .picture {
+    max-height: 19vh;
+  }
+}
+/* Short laptop screens: answers side by side, so that nothing needs scrolling */
+@media (min-width: 820px) and (max-height: 800px) {
+  .options {
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .stage-story,
+  .stage-question {
+    gap: 10px;
+  }
+}

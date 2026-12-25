@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { QuestionStep, SequenceStep, StoryStep } from './steps/level2';
 
 /** The lesson format. content/level-1/README.md describes it from the author's side. */
 export interface Item {
@@ -22,7 +23,10 @@ type StepKind =
   | { type: 'cloze'; id: string; blank: string; choices: string[] }
   | { type: 'spell'; id: string; copy?: boolean; tiles: string[] }
   | { type: 'order'; id: string; tiles: string[] }
-  | { type: 'match'; ids: string[] };
+  | { type: 'match'; ids: string[] }
+  | StoryStep
+  | QuestionStep
+  | SequenceStep;
 export interface Unit {
   id: string;
   title: string;
@@ -68,8 +72,11 @@ const skills: Record<Step['type'], Skill | null> = {
   cloze: 'writing',
   spell: 'writing',
   order: 'writing',
+  story: null,
+  question: 'reading',
+  sequence: 'reading',
 };
-export const skillOf = (s: Step) => skills[s.type];
+export const skillOf = (s: Step) => (s.type === 'question' && s.heard ? 'listening' : skills[s.type]);
 
 /** Lessons can gain new kinds of steps before the site learns to show them. Those are left out. */
 export function prepare(level: Level): Level {
@@ -90,7 +97,8 @@ export const fits = (s: Step, grade: number) => (s.minGrade ?? 0) <= grade && gr
 export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => fits(s, grade));
 
 /** The items a step is about. A sight word is not an item. */
-export const idsOf = (s: Step): string[] => (s.type === 'match' ? s.ids : s.type === 'sight' ? [] : [s.id]);
+export const idsOf = (s: Step): string[] =>
+  s.type === 'match' || s.type === 'sequence' ? s.ids : s.type === 'story' ? s.pages : s.type === 'sight' ? [] : [s.id];
 
 export const pictureUrl = (level: number, pic: string) => `./levels/${level}/pictures/${pic}.svg`;
 
