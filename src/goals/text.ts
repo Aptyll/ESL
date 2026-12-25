@@ -24,6 +24,9 @@ export const goalLine = (skill: Skill, n: number): Line =>
 export const TEXT = {
   today: { en: 'Today', es: 'Hoy' },
   allDone: { en: 'You did it! See you next time.', es: '¡Lo lograste! Hasta la próxima.' },
+  youDidIt: { en: 'You did it!', es: '¡Lo lograste!' },
+  allThree: { en: 'All 3 goals are done today.', es: 'Las 3 metas de hoy están listas.' },
+  seeYou: { en: 'See you next time', es: 'Hasta la próxima' },
   start: { en: 'Start', es: 'Empezar' },
   keepGoing: { en: 'Keep going', es: 'Seguir' },
   practiceMore: { en: 'Practice more', es: 'Practicar más' },
