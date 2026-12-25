@@ -7,7 +7,8 @@ import { Hear } from '../shell/ui';
 import { PathMap, placeOf } from './PathMap';
 
 /** Only Level 1 has lessons so far, so every student starts there. */
-const CURRENT = 1;
+export const CURRENT = 1;
+export const currentStop = stops[CURRENT - 1];
 
 export function PathPage() {
   const profile = useProfile();

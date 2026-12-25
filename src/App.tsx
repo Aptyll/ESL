@@ -6,7 +6,7 @@ import { PracticeArea } from './practice/PracticeArea';
 import { isPracticeRoute } from './practice/routes';
 import { LessonPage, SkillPage } from './screens/LessonPage';
 import { LevelPage } from './screens/LevelPage';
-import { PathPage } from './screens/PathPage';
+import { PathPage, currentStop } from './screens/PathPage';
 import { SessionPage } from './session/SessionPage';
 import { Welcome } from './screens/Welcome';
 import { WordsPage } from './screens/WordsPage';
@@ -27,6 +27,8 @@ export function App() {
 
   if (route === 'session') return <SessionPage />;
 
+  if (route === 'goals-done') return <GoalsDone level={currentStop.n} onClose={() => go('today')} />;
+
   return (
     <Shell route={route} profile={profile} lang={profile.lang} onLang={(lang) => updateProfile({ lang })}>
       {page(route)}
@@ -38,8 +40,7 @@ function page(route: string) {
   const level = /^level-([1-6])$/.exec(route)?.[1];
   if (level) return <LevelPage n={Number(level)} />;
   if (isPracticeRoute(route)) return <PracticeArea route={route} />;
-  if (route === 'today') return <GoalsPage onStart={(skill) => go(`skill-${skill}`)} />;
-  if (route === 'goals-done') return <GoalsDone onClose={() => go('today')} />;
+  if (route === 'today') return <GoalsPage stop={currentStop} onStart={(skill) => go(`skill-${skill}`)} />;
   if (route === 'words') return <WordsPage />;
   return <PathPage />;
 }
