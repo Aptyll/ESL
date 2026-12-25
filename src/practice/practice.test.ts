@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { practiceSets } from './content';
+import { GRADES, groupOf } from '../lib/profiles';
+import { practiceSets, setsFor } from './content';
 import { practiceRoute, readRoute, skills } from './routes';
+import type { ChoiceQuestion } from './types';
 
 const questions = practiceSets.flatMap((set) => [...set.listening, ...set.reading]);
 
@@ -14,10 +16,15 @@ describe('practice content', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it.each(questions)('$id has three or four different choices', (q) => {
-    const choices = [q.answer, ...q.distractors];
-    expect(new Set(choices).size).toBe(choices.length);
-    expect([3, 4]).toContain(choices.length);
+  it.each(practiceSets)('$id has the number of choices the test uses', (set) => {
+    const older = ['4-5', '6-8', '9-12'].includes(set.grades);
+    const count = (q: ChoiceQuestion) => new Set([q.answer, ...q.distractors]).size;
+    expect(set.listening.map(count)).toEqual([3, 3, 3]);
+    expect(set.reading.map(count)).toEqual(older ? [3, 4, 4] : [3, 3, 3]);
+  });
+
+  it('has sets for every grade', () => {
+    for (const grade of GRADES) expect(setsFor(groupOf(grade)).length, `grade ${grade}`).toBeGreaterThanOrEqual(3);
   });
 
   it.each(questions)('$id only quotes words that are in its text', (q) => {

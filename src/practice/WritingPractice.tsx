@@ -18,6 +18,8 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
   const [step, setStep] = useState(0);
   const [checks, setChecks] = useState<string[]>([]);
   const words = countWords(text);
+  // Grades 1 to 3 write by hand on the test, and the youngest students cannot type yet.
+  const onPaper = ['K', '1', '2-3'].includes(set.grades);
 
   function change(value: string) {
     setText(value);
@@ -25,7 +27,7 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
   }
   function finish() {
     saveResult('writing', set);
-    recordActivity({ skill: 'writing', items: countSentences(text) });
+    recordActivity({ skill: 'writing', items: onPaper ? Math.max(1, checks.length) : countSentences(text) });
     setStep(2);
   }
   return (
@@ -43,23 +45,39 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
             <span className="pa-label">You can start with</span>
             {task.starter}
           </p>
-          <div>
-            <textarea
-              className="pa-paper"
-              aria-labelledby={task.id}
-              rows={7}
-              value={text}
-              spellCheck={false}
-              onChange={(e) => change(e.target.value)}
-            />
-            <p className="note">
-              {words} {words === 1 ? 'word' : 'words'}
-            </p>
-          </div>
+          {onPaper ? (
+            <div className="row pa-get-paper">
+              <Icon name="write" size={34} />
+              <div>
+                <strong>Get paper and a pencil.</strong>
+                <Help es="Busca papel y un lápiz." />
+              </div>
+              <Hear text="Get paper and a pencil." />
+            </div>
+          ) : (
+            <div>
+              <textarea
+                className="pa-paper"
+                aria-labelledby={task.id}
+                rows={7}
+                value={text}
+                spellCheck={false}
+                onChange={(e) => change(e.target.value)}
+              />
+              <p className="note">
+                {words} {words === 1 ? 'word' : 'words'}
+              </p>
+            </div>
+          )}
           <Words words={task.words} />
           <div className="pa-actions">
-            <button type="button" className="btn" disabled={words < FEWEST_WORDS} onClick={() => setStep(1)}>
-              Check my writing
+            <button
+              type="button"
+              className="btn"
+              disabled={!onPaper && words < FEWEST_WORDS}
+              onClick={() => setStep(1)}
+            >
+              {onPaper ? 'I wrote it' : 'Check my writing'}
               <Icon name="next" />
             </button>
           </div>
@@ -71,10 +89,12 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
             <h2>Read your writing. What did you do?</h2>
             <Help es="Lee lo que escribiste y marca lo que hiciste." />
           </div>
-          <div className="pa-source">
-            <p>{text}</p>
-            <Hear text={text} label="Hear my writing" />
-          </div>
+          {!onPaper && (
+            <div className="pa-source">
+              <p>{text}</p>
+              <Hear text={text} label="Hear my writing" />
+            </div>
+          )}
           <div className="pa-options">
             {task.checklist.map((item) => (
               <label key={item} className="pa-option">
@@ -86,6 +106,7 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
                   }
                 />
                 <span>{item}</span>
+                {onPaper && <Hear text={item} />}
               </label>
             ))}
           </div>

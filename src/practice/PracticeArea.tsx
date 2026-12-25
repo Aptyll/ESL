@@ -1,8 +1,9 @@
+import { type GradeGroup, groupOf, useProfile } from '../lib/profiles';
 import { go } from '../lib/router';
 import { Icon, type IconName } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import { ChoicePractice } from './ChoicePractice';
-import { practiceSets } from './content';
+import { setsFor } from './content';
 import { loadResults, resultOf } from './progress';
 import { practiceRoute, readRoute, skills } from './routes';
 import { Scene } from './Scene';
@@ -49,8 +50,9 @@ const about: Record<Skill, { title: string; icon: IconName; es: string; what: st
 
 export function PracticeArea({ route }: { route: string }) {
   const { skill, set } = readRoute(route);
-  if (!skill) return <SkillList />;
-  if (!set) return <SetList skill={skill} />;
+  const grades = groupOf(useProfile()?.grade ?? 4);
+  if (!skill) return <SkillList grades={grades} />;
+  if (!set) return <SetList skill={skill} grades={grades} />;
   const key = `${skill}:${set.id}`;
   switch (skill) {
     case 'speaking':
@@ -62,8 +64,9 @@ export function PracticeArea({ route }: { route: string }) {
   }
 }
 
-function SkillList() {
+function SkillList({ grades }: { grades: GradeGroup }) {
   const results = loadResults();
+  const sets = setsFor(grades);
   return (
     <div className="page">
       <header>
@@ -77,7 +80,7 @@ function SkillList() {
       <ul className="pa-skills">
         {skills.map((skill) => {
           const { title, icon, es, what, whatEs } = about[skill];
-          const done = practiceSets.filter((set) => resultOf(results, skill, set)).length;
+          const done = sets.filter((set) => resultOf(results, skill, set)).length;
           return (
             <li key={skill}>
               <button type="button" className={`pa-skill pa-${skill}`} onClick={() => go(practiceRoute(skill))}>
@@ -91,7 +94,7 @@ function SkillList() {
                   <Help es={whatEs} />
                 </span>
                 <span className="pa-count">
-                  {done} of {practiceSets.length} done
+                  {done} of {sets.length} done
                 </span>
               </button>
             </li>
@@ -102,7 +105,7 @@ function SkillList() {
   );
 }
 
-function SetList({ skill }: { skill: Skill }) {
+function SetList({ skill, grades }: { skill: Skill; grades: GradeGroup }) {
   const results = loadResults();
   const { title, es, test } = about[skill];
   return (
@@ -120,7 +123,7 @@ function SetList({ skill }: { skill: Skill }) {
         </p>
       </header>
       <ul className="pa-sets">
-        {practiceSets.map((set) => (
+        {setsFor(grades).map((set) => (
           <li key={set.id}>
             <SetCard skill={skill} set={set} result={resultOf(results, skill, set)} />
           </li>

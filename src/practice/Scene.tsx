@@ -313,7 +313,300 @@ function Town() {
   );
 }
 
-const scenes = { hallway: Hallway, garden: Garden, river: River, store: Store, town: Town };
+function Cup({ x, label, wrapped }: { x: number; label: string; wrapped?: boolean }) {
+  const ice: [number, number][] = wrapped
+    ? [
+        [-34, 214],
+        [0, 210],
+        [32, 216],
+        [-20, 184],
+        [14, 180],
+      ]
+    : [[-6, 232]];
+  return (
+    <g>
+      <path d={`M${x - 62} 160h124l-14 178h-96z`} fill="#fff" opacity=".75" />
+      <path d={wrapped ? `M${x - 52} 300h104l-4 38h-96z` : `M${x - 56} 238h112l-8 100h-96z`} fill={foam} />
+      {ice.map(([dx, y]) => (
+        <rect
+          key={dx}
+          x={x + dx - 14}
+          y={y}
+          width="30"
+          height="30"
+          rx="6"
+          fill="#e8fbff"
+          stroke={water}
+          strokeWidth="3"
+        />
+      ))}
+      {wrapped && (
+        <>
+          <path d={`M${x - 58} 252h116l-10 88h-96z`} fill={coral} />
+          <path d={`M${x - 55} 280h110M${x - 53} 308h106`} stroke="#fff" strokeWidth="6" />
+        </>
+      )}
+      <Sign x={x} y={382} w={92}>
+        {label}
+      </Sign>
+    </g>
+  );
+}
+
+function Lab() {
+  return (
+    <>
+      <rect width="640" height="480" fill={sky} />
+      <rect x="410" y="40" width="190" height="120" rx="10" fill={green} stroke={wood} strokeWidth="8" />
+      <text x="505" y="94" textAnchor="middle" fontSize="24" fontWeight="700" fill="#fff">
+        After
+      </text>
+      <text x="505" y="126" textAnchor="middle" fontSize="24" fontWeight="700" fill="#fff">
+        30 minutes
+      </text>
+      <Person x={540} y={226} shirt="#fff" skin="#8d5a3b" hair={navy} long>
+        <rect x="-26" y="-6" width="52" height="20" rx="9" fill={sky} stroke={navy} strokeWidth="4" />
+        <circle cx="-10" cy="5" r="3" fill={navy} />
+        <circle cx="10" cy="5" r="3" fill={navy} />
+      </Person>
+      <rect y="338" width="640" height="142" fill={wood} />
+      <rect y="334" width="640" height="16" fill="#b56a45" />
+      <Cup x={150} label="Cup A" wrapped />
+      <Cup x={350} label="Cup B" />
+    </>
+  );
+}
+
+const recycled: [string, number][] = [
+  ['Sept', 20],
+  ['Oct', 35],
+  ['Nov', 30],
+  ['Dec', 50],
+];
+
+function Chart() {
+  const y = (pounds: number) => 410 - pounds * 5.4;
+  return (
+    <>
+      <rect width="640" height="480" fill={cream} />
+      <text x="320" y="56" textAnchor="middle" fontSize="28" fontWeight="800" fill={navy}>
+        Paper recycled (pounds)
+      </text>
+      {[0, 10, 20, 30, 40, 50].map((n) => (
+        <g key={n}>
+          <path d={`M84 ${y(n)}h520`} stroke={n ? '#e3c9a0' : navy} strokeWidth={n ? 2 : 4} />
+          <text x="70" y={y(n) + 7} textAnchor="end" fontSize="20" fill={navy}>
+            {n}
+          </text>
+        </g>
+      ))}
+      {recycled.map(([month, pounds], i) => (
+        <g key={month}>
+          <rect x={116 + i * 124} y={y(pounds)} width="80" height={410 - y(pounds)} rx="6" fill={leaf} />
+          <text x={156 + i * 124} y={y(pounds) - 10} textAnchor="middle" fontSize="24" fontWeight="800" fill={navy}>
+            {pounds}
+          </text>
+          <text x={156 + i * 124} y="444" textAnchor="middle" fontSize="24" fontWeight="700" fill={navy}>
+            {month}
+          </text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+function Bus() {
+  return (
+    <>
+      <rect width="640" height="480" fill={sky} />
+      <rect x="0" y="60" width="190" height="180" fill={brick} />
+      <rect x="190" y="96" width="170" height="144" fill="#e3c9a0" />
+      <rect x="360" y="40" width="280" height="200" fill="#b56a45" />
+      <g fill={cream}>
+        {[24, 80, 136, 390, 450, 510, 570].map((x) => (
+          <rect key={x} x={x} y="84" width="30" height="42" />
+        ))}
+        {[212, 262, 312].map((x) => (
+          <rect key={x} x={x} y="116" width="30" height="42" />
+        ))}
+      </g>
+      <rect y="240" width="640" height="130" fill="#6b7480" />
+      <path d="M0 352h640" stroke={cream} strokeWidth="5" strokeDasharray="34 26" />
+      <rect x="80" y="140" width="410" height="170" rx="24" fill={leaf} />
+      <path d="M104 140h362a24 24 0 0 1 24 24v16H80v-16a24 24 0 0 1 24-24z" fill="#fff" />
+      <g fill={sky}>
+        {[104, 172, 240, 308].map((x) => (
+          <rect key={x} x={x} y="190" width="54" height="50" rx="6" />
+        ))}
+        <rect x="446" y="190" width="44" height="60" rx="6" />
+      </g>
+      <g fill={wood}>
+        {[122, 190, 258, 326].map((x) => (
+          <rect key={x} x={x} y="216" width="24" height="24" rx="5" />
+        ))}
+      </g>
+      <rect x="382" y="190" width="50" height="112" rx="5" fill={navy} />
+      <circle cx="160" cy="312" r="28" fill={navy} />
+      <circle cx="160" cy="312" r="11" fill="#fff" />
+      <circle cx="410" cy="312" r="28" fill={navy} />
+      <circle cx="410" cy="312" r="11" fill="#fff" />
+      <rect y="370" width="640" height="110" fill="#e3c9a0" />
+      <Person x={250} y={312} shirt={purple} skin="#8d5a3b" hair={navy}>
+        <rect x="-32" y="-22" width="64" height="8" rx="4" fill={navy} />
+      </Person>
+      <Person x={380} y={318} shirt={yellow} skin="#6f4329" hair={navy} long />
+      <Person x={510} y={312} shirt={coral} skin="#8d5a3b" hair="#3b2417" />
+    </>
+  );
+}
+
+function Job() {
+  const books = [purple, coral, yellow, leaf, water, brick];
+  return (
+    <>
+      <rect width="640" height="480" fill={cream} />
+      {[0, 1].map((row) => (
+        <g key={row}>
+          {Array.from({ length: 12 }, (_, i) => (
+            <rect
+              key={i}
+              x={36 + i * 24}
+              y={52 + row * 104 + (i % 3) * 6}
+              width="20"
+              height={76 - (i % 3) * 6}
+              rx="3"
+              fill={books[(i + row * 2) % 6]}
+            />
+          ))}
+          <rect x="24" y={128 + row * 104} width="308" height="12" fill={wood} />
+        </g>
+      ))}
+      <rect x="396" y="50" width="208" height="86" rx="12" fill={yellow} stroke={navy} strokeWidth="5" />
+      <text x="500" y="102" textAnchor="middle" fontSize="28" fontWeight="800" fill={navy}>
+        Help wanted
+      </text>
+      <rect y="420" width="640" height="60" fill="#e3c9a0" />
+      <Person x={170} y={236} shirt={purple} skin="#c98d63" hair="#3b2417" long>
+        <Arm d="M22 62l40 22" color={purple} hand={[70, 88, '#c98d63']} />
+        <rect x="58" y="44" width="46" height="58" rx="4" fill="#fff" stroke={navy} strokeWidth="3" />
+        <path d="M66 58h30M66 70h30M66 82h20" stroke="#6b7480" strokeWidth="4" />
+      </Person>
+      <rect x="90" y="332" width="270" height="22" rx="8" fill="#b56a45" />
+      <rect x="106" y="354" width="238" height="86" fill={wood} />
+      <path d="M520 316v116M430 432v-60h90" fill="none" stroke={navy} strokeWidth="12" strokeLinejoin="round" />
+      <g transform="translate(474 236)">
+        <path d="M-4 118h-46v66" fill="none" stroke={navy} strokeWidth="24" strokeLinejoin="round" />
+        <rect x="-7" y="22" width="14" height="22" fill="#8d5a3b" />
+        <path d="M-26 128V60a24 24 0 0 1 24-24h4a24 24 0 0 1 24 24v68z" fill={water} />
+        <circle r="27" fill="#8d5a3b" />
+        <path d="M-29 0a29 29 0 0 1 58 0c-10-2-16-8-19-14C2-6-14-2-29 0z" fill={navy} />
+        <circle cx="-14" cy="5" r="3" fill={navy} />
+        <circle cx="4" cy="5" r="3" fill={navy} />
+        <path d="M-13 13q8 8 16 0" fill="none" stroke={navy} strokeWidth="3" strokeLinecap="round" />
+        <Arm d="M-20 64l-34 26" color={water} hand={[-60, 94, '#8d5a3b']} />
+      </g>
+    </>
+  );
+}
+
+function Wetland() {
+  return (
+    <>
+      <rect width="640" height="480" fill={sky} />
+      <circle cx="560" cy="70" r="40" fill={yellow} />
+      <path d="M190 300h450v180H190z" fill={water} />
+      <path d="M0 210h150q50 10 80 90t180 120 230 34v26H0z" fill={wood} />
+      <path d="M0 200h150q36 6 60 60l-16 10q-20-40-50-42H0z" fill={lime} />
+      {[24, 62, 100, 138].map((x) => (
+        <g key={x} transform={`translate(${x} 202)`}>
+          <Leaves x={0} y={0} s={0.42} />
+          <circle cy="-20" r="7" fill={yellow} />
+        </g>
+      ))}
+      <g stroke={green} strokeWidth="7" strokeLinecap="round">
+        {[232, 252, 272, 296, 318, 380, 402, 424].map((x, i) => (
+          <path key={x} d={`M${x} ${340 + i * 8}q-4-60 ${i % 2 ? 10 : -8}-${120 + (i % 3) * 14 + i * 6}`} fill="none" />
+        ))}
+      </g>
+      <g transform="translate(348 236)">
+        <path d="M-6 60v96M8 60v96" stroke={navy} strokeWidth="5" />
+        <path d="M-34 52q2-36 36-36 20-22 8-52-10-24 10-30 18-4 20 12-14 4-12 18 18 44-10 86-26 14-52 2z" fill="#fff" />
+        <path d="M34-58l34 6-34 6z" fill={yellow} />
+        <circle cx="26" cy="-56" r="3" fill={navy} />
+      </g>
+      {[
+        [520, 370, coral],
+        [590, 410, yellow],
+      ].map(([x, y, color]) => (
+        <g key={x} transform={`translate(${x} ${y})`} fill={color as string}>
+          <ellipse rx="26" ry="13" />
+          <path d="M20 0l22-13v26z" />
+          <circle cx="-14" cy="-3" r="3" fill={navy} />
+        </g>
+      ))}
+      <Sign x={78} y={122} w={100}>
+        Farm
+      </Sign>
+      <Sign x={318} y={122} w={120}>
+        Wetland
+      </Sign>
+      <Sign x={552} y={262} w={84}>
+        Bay
+      </Sign>
+    </>
+  );
+}
+
+function Solar() {
+  return (
+    <>
+      <rect width="640" height="480" fill={sky} />
+      <circle cx="540" cy="76" r="50" fill={yellow} />
+      <path d="M0 380q320-40 640 0v100H0z" fill={lime} />
+      <rect x="70" y="210" width="380" height="190" fill={cream} />
+      <path d="M50 214l60-104h300l60 104z" fill={brick} />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(${124 + i * 72} 126)`}>
+          <path d="M6 0h54l6 68H-4z" fill="#21507a" stroke="#fff" strokeWidth="4" />
+          <path d="M1 34h62M33 0l-2 68" stroke="#fff" strokeWidth="3" />
+        </g>
+      ))}
+      <rect x="230" y="310" width="60" height="90" fill={navy} />
+      <g fill={water}>
+        {[96, 160, 312, 376].map((x) => (
+          <rect key={x} x={x} y="246" width="48" height="44" rx="4" />
+        ))}
+      </g>
+      <rect x="540" y="370" width="14" height="80" fill={wood} />
+      <rect x="454" y="262" width="176" height="116" rx="10" fill="#fff" stroke={navy} strokeWidth="5" />
+      <g fontSize="21" fontWeight="700" fill={navy} textAnchor="middle">
+        <text x="542" y="298">
+          Cost: $60,000
+        </text>
+        <text x="542" y="332">
+          Saves: $10,000
+        </text>
+        <text x="542" y="358">
+          each year
+        </text>
+      </g>
+    </>
+  );
+}
+
+const scenes = {
+  hallway: Hallway,
+  garden: Garden,
+  river: River,
+  store: Store,
+  town: Town,
+  lab: Lab,
+  chart: Chart,
+  bus: Bus,
+  job: Job,
+  wetland: Wetland,
+  solar: Solar,
+};
 
 export function Scene({ id, alt }: { id: SceneId; alt: string }) {
   const Picture = scenes[id];

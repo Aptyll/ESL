@@ -1,6 +1,9 @@
+import type { GradeGroup } from '../lib/profiles';
+
 export type Skill = 'listening' | 'reading' | 'speaking' | 'writing';
 
-export type SceneId = 'hallway' | 'garden' | 'river' | 'store' | 'town';
+export type SceneId =
+  'hallway' | 'garden' | 'river' | 'store' | 'town' | 'lab' | 'chart' | 'bus' | 'job' | 'wetland' | 'solar';
 
 export interface ChoiceQuestion {
   id: string;
@@ -35,6 +38,7 @@ export interface WritingTask {
 
 export interface PracticeSet {
   id: string;
+  grades: GradeGroup;
   title: string;
   subject: string;
   scene: SceneId;
