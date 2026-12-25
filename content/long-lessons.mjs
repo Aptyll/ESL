@@ -128,7 +128,8 @@ export function buildLevel({ level, name, seed, bands, pictureBands = ['a'], uni
           ...x.tell.map((task, i) => ({ type: 'tell', key: key(g, `tell-${i + 1}`), question: task.q, starter: task.starter ?? '', words: task.words, model: task.model, ...source(task) })),
           { type: 'compose', key: key(g, 'write'), prompt, starter, words, checklist: check, example, ...source(x.write) },
         ],
-        review: [...s.slice(0, 3).map(cloze), ...before(g, 5).map((id, i) => ask(g, id, known(g), i)), ...before(g, 3).map(id => say(sentence(id)))],
+        // The first topic has no earlier words to bring back, so its own sentences are said again.
+        review: [...s.slice(0, 3).map(cloze), ...(n ? [] : s.slice(3).map(id => say(sentence(id)))), ...before(g, 5).map((id, i) => ask(g, id, known(g), i)), ...before(g, 3).map(id => say(sentence(id)))],
       };
     });
     // Every sentence starter must be how the example begins, so that students can follow it.
@@ -161,6 +162,8 @@ export function buildLevel({ level, name, seed, bands, pictureBands = ['a'], uni
     if (s.answer) { questions++; if (s.options.every(o => o === s.answer || o.length < s.answer.length)) longest++; }
     if (s.pic && !pics[s.pic]) fail(`no picture ${s.pic}`);
   }
+  for (const l of lessons) for (const part of ['steps', 'review']) for (let grade = 0; l[part] && grade <= 12; grade++)
+    if (!l[part].some(x => (x.minGrade ?? 0) <= grade && (x.maxGrade ?? 12) >= grade)) fail(`${l.id} has no ${part} for grade ${grade}`);
   for (const i of Object.values(items)) if (i.pic && !pics[i.pic]) fail(`no picture ${i.pic}`);
   if (/[\u2014\u2013]/.test(JSON.stringify([items, lessons]))) fail('long dash in the text');
   if (longest / questions > 0.45) fail(`The right answer is the longest one in ${longest} of ${questions} questions`);

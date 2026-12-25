@@ -6919,6 +6919,24 @@
      "maxGrade": 1
     },
     {
+     "type": "say",
+     "id": "brain.remember.use",
+     "minGrade": 0,
+     "maxGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "brain.brain.use",
+     "minGrade": 0,
+     "maxGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "brain.question.use",
+     "minGrade": 0,
+     "maxGrade": 1
+    },
+    {
      "type": "cloze",
      "id": "brain.skill.use",
      "blank": "skill",
@@ -6951,6 +6969,24 @@
       "erase",
       "connect"
      ],
+     "minGrade": 2,
+     "maxGrade": 3
+    },
+    {
+     "type": "say",
+     "id": "brain.improve.use",
+     "minGrade": 2,
+     "maxGrade": 3
+    },
+    {
+     "type": "say",
+     "id": "brain.effort.use",
+     "minGrade": 2,
+     "maxGrade": 3
+    },
+    {
+     "type": "say",
+     "id": "brain.memory.use",
      "minGrade": 2,
      "maxGrade": 3
     },
@@ -6991,6 +7027,24 @@
      "maxGrade": 5
     },
     {
+     "type": "say",
+     "id": "brain.connect.use",
+     "minGrade": 4,
+     "maxGrade": 5
+    },
+    {
+     "type": "say",
+     "id": "brain.memory.use",
+     "minGrade": 4,
+     "maxGrade": 5
+    },
+    {
+     "type": "say",
+     "id": "brain.challenge.use",
+     "minGrade": 4,
+     "maxGrade": 5
+    },
+    {
      "type": "cloze",
      "id": "brain.distraction.use",
      "blank": "distraction",
@@ -7027,6 +7081,24 @@
      "maxGrade": 8
     },
     {
+     "type": "say",
+     "id": "brain.assume.use",
+     "minGrade": 6,
+     "maxGrade": 8
+    },
+    {
+     "type": "say",
+     "id": "brain.reflect.use",
+     "minGrade": 6,
+     "maxGrade": 8
+    },
+    {
+     "type": "say",
+     "id": "brain.retain.use",
+     "minGrade": 6,
+     "maxGrade": 8
+    },
+    {
      "type": "cloze",
      "id": "brain.cognitive.use",
      "blank": "cognitive",
@@ -7059,6 +7131,24 @@
       "persistent",
       "careless"
      ],
+     "minGrade": 9,
+     "maxGrade": 12
+    },
+    {
+     "type": "say",
+     "id": "brain.effective.use",
+     "minGrade": 9,
+     "maxGrade": 12
+    },
+    {
+     "type": "say",
+     "id": "brain.retain.use",
+     "minGrade": 9,
+     "maxGrade": 12
+    },
+    {
+     "type": "say",
+     "id": "brain.reinforce.use",
      "minGrade": 9,
      "maxGrade": 12
     }

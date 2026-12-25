@@ -4011,6 +4011,24 @@
      "maxGrade": 1
     },
     {
+     "type": "say",
+     "id": "teamwork.idea.use",
+     "minGrade": 0,
+     "maxGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "teamwork.agree.use",
+     "minGrade": 0,
+     "maxGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "teamwork.problem.use",
+     "minGrade": 0,
+     "maxGrade": 1
+    },
+    {
      "type": "cloze",
      "id": "teamwork.idea.use",
      "blank": "idea",
@@ -4047,6 +4065,24 @@
      "maxGrade": 5
     },
     {
+     "type": "say",
+     "id": "teamwork.solve.use",
+     "minGrade": 2,
+     "maxGrade": 5
+    },
+    {
+     "type": "say",
+     "id": "teamwork.suggest.use",
+     "minGrade": 2,
+     "maxGrade": 5
+    },
+    {
+     "type": "say",
+     "id": "teamwork.problem.use",
+     "minGrade": 2,
+     "maxGrade": 5
+    },
+    {
      "type": "cloze",
      "id": "teamwork.responsible.use",
      "blank": "responsible",
@@ -4079,6 +4115,24 @@
       "compromise",
       "mistake"
      ],
+     "minGrade": 6,
+     "maxGrade": 12
+    },
+    {
+     "type": "say",
+     "id": "teamwork.solution.use",
+     "minGrade": 6,
+     "maxGrade": 12
+    },
+    {
+     "type": "say",
+     "id": "teamwork.discuss.use",
+     "minGrade": 6,
+     "maxGrade": 12
+    },
+    {
+     "type": "say",
+     "id": "teamwork.suggest.use",
      "minGrade": 6,
      "maxGrade": 12
     }

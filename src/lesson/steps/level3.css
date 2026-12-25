@@ -107,8 +107,8 @@ article.long-text .hear {
     grid-template-columns: 1.1fr 1fr;
     gap: 30px;
   }
-  /* The question stays in view while the student scrolls a long text. */
-  .long-answer {
+  /* The question stays in view while a long text scrolls. */
+  .long-split .long-answer {
     position: sticky;
     top: 16px;
     align-self: start;
