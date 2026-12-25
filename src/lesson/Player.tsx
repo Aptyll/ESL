@@ -14,6 +14,10 @@ interface Props {
   check?: boolean;
   /** Called as each item of a skill is finished, with the time it took. */
   onItem: (skill: Skill, seconds: number) => void;
+  /** Where to go on from, when the student stopped partway. */
+  from?: Run | null;
+  /** Called after each step, so that the place can be saved. */
+  onStep?: (run: Run) => void;
   onFinish: (run: Run) => void;
   onQuit: () => void;
 }
@@ -36,8 +40,8 @@ const itemOf = (level: Level, s: Step): Item =>
   s.type === 'sight' ? { text: s.text, pic: '', kind: 'word' } : level.items[s.id];
 const hear = (i: Item, rate?: number) => void speak(i.say ?? i.text, rate);
 
-export function Player({ level, steps, check = false, onItem, onFinish, onQuit }: Props) {
-  const [run, setRun] = useState(() => startRun(steps));
+export function Player({ level, steps, check = false, onItem, from, onStep, onFinish, onQuit }: Props) {
+  const [run, setRun] = useState(() => from ?? startRun(steps));
   const step = steps[run.queue[Math.min(run.at, run.queue.length - 1)]];
   const before = run.at ? steps[run.queue[run.at - 1]].type : null;
   const opened = useRef(Date.now());
@@ -52,6 +56,7 @@ export function Player({ level, steps, check = false, onItem, onFinish, onQuit }
       onFinish(r);
     } else {
       setRun(r);
+      onStep?.(r);
       scrollTo(0, 0);
     }
   };

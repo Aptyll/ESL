@@ -32,6 +32,18 @@ export function advance(run: Run, clean: boolean, check: boolean): Run {
 }
 export const finished = (run: Run) => run.at >= run.queue.length;
 
+/** An unfinished lesson, kept so that a student can go on after the bell. */
+export interface SavedRun {
+  lesson: string;
+  /** Which steps the run was for. They change with the student's grade and with new content. */
+  steps: string;
+  run: Run;
+}
+const signature = (steps: Step[]) => steps.map((s) => `${s.type}:${s.type === 'sight' ? s.text : s.id}`).join(' ');
+export const saveRun = (lesson: string, steps: Step[], run: Run): SavedRun => ({ lesson, steps: signature(steps), run });
+export const resume = (saved: SavedRun | null, lesson: string, steps: Step[]): Run | null =>
+  saved?.lesson === lesson && saved.steps === signature(steps) && !finished(saved.run) ? saved.run : null;
+
 export interface SkillResult {
   skill: Skill;
   correct: number;
@@ -59,13 +71,16 @@ export interface LevelProgress {
   done: Record<string, number>;
   /** Item ids the student has met, oldest first. */
   words: string[];
+  /** The day the student last finished a lesson for the first time, such as 2027-01-19. */
+  lastNew?: string;
 }
 export const noProgress: LevelProgress = { done: {}, words: [] };
 
-export function completeLesson(p: LevelProgress, lesson: Lesson, run: Run): LevelProgress {
+export function completeLesson(p: LevelProgress, lesson: Lesson, run: Run, today: string): LevelProgress {
   const score = Object.values(run.first).filter(Boolean).length;
   const met = lesson.steps.flatMap((s) => (s.type === 'learn' ? [s.id] : []));
   return {
+    lastNew: lesson.id in p.done ? p.lastNew : today,
     done: { ...p.done, [lesson.id]: Math.max(score, p.done[lesson.id] ?? 0) },
     words: [...new Set([...p.words, ...met])],
   };
@@ -75,10 +90,15 @@ export const nextLesson = (level: Level, p: LevelProgress) => level.lessons.find
 
 /** A short set for one skill, from finished lessons. Empty when there is not enough to practice yet. */
 export function practiceSteps(level: Level, p: LevelProgress, skill: Skill, grade = 12, size = 6, random = Math.random): Step[] {
-  const pool = level.lessons
+  const fromLessons = level.lessons
     .filter((l) => !l.check && l.id in p.done)
     .flatMap((l) => l.steps)
     .filter((s) => skillOf(s) === skill && (s.minGrade ?? 0) <= grade);
+  // Speaking needs no wrong answers, so every word the student has met will do.
+  const pool: Step[] =
+    skill === 'speaking'
+      ? p.words.filter((id) => id in level.items).map((id) => ({ type: 'say', id }))
+      : fromLessons;
   const seen = new Set<string>();
   const unique = shuffle(pool, random).filter((s) => {
     const key = s.type === 'sight' ? `sight ${s.text}` : s.id;
