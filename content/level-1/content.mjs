@@ -1,0 +1,48 @@
+// Level 1 "Entering": the source of all words, phrases and lessons.
+// words: [text, picture, options]. avoid = pictures too alike to offer as wrong answers.
+// act = students act the words out ("do" steps)
+// say = what a computer voice should be given when the spelling can be read two ways
+// phrases: [sentence, picture, the word to leave out, two wrong words]
+export const units = [
+  { id: 'hello', title: 'Hello', color: '#ffc72c', area: 'Social and instructional',
+    words: [['hello', 'hello', { avoid: ['friends'] }], ['goodbye'], ['yes'], ['no'], ['name'], ['teacher'], ['friends'], ['thank you', 'thankyou']],
+    phrases: [['Good morning!', 'goodmorning', 'morning', ['teacher', 'name']], ['My name is Ana.', 'mynameis', 'name', ['yes', 'goodbye']], ['I am a student.', 'student', 'student', ['hello', 'no']], ['Nice to meet you.', 'nicetomeet', 'meet', ['name', 'yes']]],
+    sight: ['my', 'is', 'you'] },
+  { id: 'classroom', title: 'My classroom', color: '#5ec8f2', area: 'Social and instructional',
+    words: [['book'], ['pencil'], ['paper'], ['backpack'], ['chair'], ['computer'], ['scissors'], ['ruler']],
+    phrases: [['I see a pencil.', 'seepencil', 'pencil', ['chair', 'paper']], ['This is my backpack.', 'mybackpack', 'backpack', ['ruler', 'computer']], ['I see a computer.', 'seecomputer', 'computer', ['pencil', 'book']], ['This is my book.', 'mybook', 'book', ['chair', 'scissors']]],
+    sight: ['I', 'see', 'a'] },
+  { id: 'directions', title: 'Listen and do', act: true, color: '#ff8a70', area: 'Social and instructional',
+    words: [['stand up', 'standup'], ['sit down', 'sitdown'], ['raise your hand', 'raisehand'], ['line up', 'lineup'], ['listen'], ['look'], ['read', 'reading', { say: 'reed' }], ['write']],
+    phrases: [['Open the book.', 'openbook', 'Open', ['Write', 'Sit']], ['Close the book.', 'closebook', 'Close', ['Listen', 'Stand']], ['Write your name.', 'writename', 'name', ['hand', 'book']], ['Look at the board.', 'lookboard', 'Look', ['Sit', 'Line']]],
+    sight: ['the', 'at', 'your'] },
+  { id: 'numbers', title: 'Numbers', color: '#8fd694', area: 'Math',
+    words: 'one two three four five six seven eight nine ten'.split(' ').map(w => [w]),
+    phrases: [['I have one backpack.', 'onebackpack', 'one', ['four', 'ten']], ['two books and one pencil', 'twobooks', 'two', ['five', 'nine']], ['I see three pencils.', 'threepencils', 'three', ['one', 'eight']], ['We have five apples.', 'fiveapples', 'five', ['two', 'seven']]],
+    sight: ['have', 'and', 'we'] },
+  { id: 'colors', title: 'Colors', color: '#c9a7f5', area: 'Language arts',
+    // red/green, blue/purple and similar pairs are kept apart for color-blind students
+    words: [['red', 'red', { avoid: ['green', 'orange', 'black'] }], ['blue', 'blue', { avoid: ['purple'] }], ['yellow', 'yellow', { avoid: ['orange', 'green', 'white'] }], ['green', 'green', { avoid: ['red', 'orange', 'yellow'] }], ['black', 'black', { avoid: ['red', 'purple'] }], ['white', 'white', { avoid: ['yellow'] }], ['orange', 'orange', { avoid: ['red', 'yellow', 'green'] }], ['purple', 'purple', { avoid: ['blue', 'black'] }]],
+    phrases: [['It is an orange ball.', 'orangeball', 'orange', ['blue', 'white']], ['The bus is yellow.', 'yellowbus', 'yellow', ['purple', 'black']], ['The frog is green.', 'greenfrog', 'green', ['white', 'purple']], ['My books are blue.', 'bluebooks', 'blue', ['yellow', 'white']]],
+    sight: ['it', 'an', 'are'] },
+  { id: 'family', title: 'My family', color: '#ff9fc0', area: 'Social and instructional',
+    words: [['mother'], ['father'], ['sister'], ['brother'], ['grandmother'], ['grandfather'], ['baby'], ['family']],
+    phrases: [['This is my mother.', 'mymother', 'mother', ['father', 'baby']], ['He is my brother.', 'hebrother', 'brother', ['sister', 'grandmother']], ['She is my sister.', 'shesister', 'sister', ['brother', 'father']], ['I love my family.', 'lovefamily', 'family', ['book', 'paper']]],
+    sight: ['this', 'he', 'she'] },
+  { id: 'body', title: 'Body and feelings', color: '#ffb35c', area: 'Science and health',
+    words: [['eye'], ['ear'], ['hand'], ['foot'], ['happy'], ['sad', 'sad', { avoid: ['sick', 'tired'] }], ['sick', 'sick', { avoid: ['sad', 'tired'] }], ['tired', 'tired', { avoid: ['sick', 'sad'] }]],
+    phrases: [['I am sick.', 'iamsick', 'sick', ['happy', 'hand']], ['My foot hurts.', 'foothurts', 'foot', ['eye', 'ear']], ['Can you help me?', 'helpme', 'help', ['hand', 'happy']], ['We are happy.', 'wehappy', 'happy', ['sad', 'sick']]],
+    sight: ['am', 'me', 'help'] },
+  { id: 'food', title: 'Lunch time', color: '#a4dd5a', area: 'Social and instructional',
+    words: [['apple'], ['banana'], ['milk', 'milk', { avoid: ['water'] }], ['water', 'water', { avoid: ['milk'] }], ['bread'], ['rice'], ['chicken'], ['pizza']],
+    phrases: [['I like pizza.', 'likepizza', 'pizza', ['rice', 'banana']], ['I want water, please.', 'wantwater', 'water', ['bread', 'apple']], ['I do not like milk.', 'notmilk', 'milk', ['pizza', 'chicken']], ['Do you want an apple?', 'wantapple', 'apple', ['milk', 'bread']]],
+    sight: ['like', 'want', 'do'] },
+  { id: 'school', title: 'At school', color: '#6fd8cf', area: 'Social studies',
+    words: [['bathroom'], ['nurse'], ['library'], ['cafeteria'], ['gym'], ['bus'], ['exit'], ['stop']],
+    phrases: [['Can I go to the bathroom?', 'gobathroom', 'bathroom', ['bus', 'nurse']], ['Where is the library?', 'wherelibrary', 'library', ['gym', 'exit']], ['Go to the nurse.', 'gonurse', 'nurse', ['bus', 'cafeteria']], ['The bus is here.', 'bushere', 'bus', ['library', 'bathroom']]],
+    sight: ['can', 'go', 'where'] },
+  { id: 'weather', title: 'Outside', color: '#8ab6ff', area: 'Science',
+    words: [['sun'], ['rain', 'rain', { avoid: ['cloud'] }], ['snow', 'snow', { avoid: ['cold'] }], ['cloud', 'cloud', { avoid: ['rain'] }], ['tree'], ['flower'], ['hot', 'hot', { avoid: ['sun'] }], ['cold', 'cold', { avoid: ['snow'] }]],
+    phrases: [['It is cold today.', 'itiscold', 'cold', ['hot', 'tree']], ['The sun is in the sky.', 'sunsky', 'sun', ['rain', 'flower']], ['I see a big tree.', 'bigtree', 'tree', ['cloud', 'sun']], ['The flower is little.', 'littleflower', 'flower', ['rain', 'snow']]],
+    sight: ['big', 'little', 'in'] },
+];
