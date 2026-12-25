@@ -32,7 +32,13 @@ export function ChoicePractice({ skill, set }: { skill: 'listening' | 'reading';
   return (
     <PracticeFrame skill={skill} set={set} step={index} steps={questions.length}>
       {question ? (
-        <Question key={question.id} skill={skill} question={question} onNext={next} />
+        <Question
+          key={question.id}
+          skill={skill}
+          question={question}
+          readChoices={set.grades === 'K' || set.grades === '1'}
+          onNext={next}
+        />
       ) : (
         <Finished
           skill={skill}
@@ -50,9 +56,11 @@ export function ChoicePractice({ skill, set }: { skill: 'listening' | 'reading';
 function Question(props: {
   skill: 'listening' | 'reading';
   question: ChoiceQuestion;
+  /** The youngest students can hear every choice. */
+  readChoices: boolean;
   onNext: (wasRight: boolean) => void;
 }) {
-  const { skill, question, onNext } = props;
+  const { skill, question, readChoices, onNext } = props;
   const options = useMemo(() => shuffle([question.answer, ...question.distractors]), [question]);
   const [picked, setPicked] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
@@ -82,22 +90,25 @@ function Question(props: {
       )}
       <div className="row">
         <h2 id={question.id}>{question.question}</h2>
-        {(skill === 'listening' || checked) && <Hear text={question.question} />}
+        {(skill === 'listening' || readChoices || checked) && <Hear text={question.question} />}
       </div>
       <div className="pa-options" role="radiogroup" aria-labelledby={question.id}>
         {options.map((option) => (
-          <label key={option} className={`pa-option ${checked ? mark(option, picked, question.answer) : ''}`}>
-            <input
-              type="radio"
-              name={question.id}
-              checked={picked === option}
-              disabled={checked}
-              onChange={() => setPicked(option)}
-            />
-            <span>{option}</span>
-            {checked && option === question.answer && <Icon name="check" width={3} />}
-            {checked && option === picked && !wasRight && <Icon name="close" width={3} />}
-          </label>
+          <div key={option} className="pa-choice">
+            <label className={`pa-option ${checked ? mark(option, picked, question.answer) : ''}`}>
+              <input
+                type="radio"
+                name={question.id}
+                checked={picked === option}
+                disabled={checked}
+                onChange={() => setPicked(option)}
+              />
+              <span>{option}</span>
+              {checked && option === question.answer && <Icon name="check" width={3} />}
+              {checked && option === picked && !wasRight && <Icon name="close" width={3} />}
+            </label>
+            {readChoices && (skill === 'listening' || checked) && <Hear text={option} />}
+          </div>
         ))}
       </div>
       <div role="status">
@@ -105,7 +116,10 @@ function Question(props: {
           <div className={`pa-feedback ${wasRight ? 'is-right' : ''}`}>
             <strong>{wasRight ? 'Yes!' : 'Not yet.'}</strong>
             <Help es={wasRight ? '¡Sí!' : 'Todavía no. Mira la respuesta correcta.'} />
-            <p>{question.why}</p>
+            <div className="row">
+              <p>{question.why}</p>
+              <Hear text={question.why} label="Hear why" />
+            </div>
           </div>
         )}
       </div>

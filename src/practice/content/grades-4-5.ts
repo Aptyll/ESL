@@ -1,12 +1,9 @@
-import type { PracticeSet } from './types';
+import type { PracticeSet } from '../types';
 
-// Original questions for grades 4-5, written for this site. They follow the
-// common ACCESS format but are not WIDA questions. Do not paste WIDA sample
-// items here: WIDA does not allow them to be copied or shared with AI tools.
-
-export const practiceSets: PracticeSet[] = [
+export const grades4to5: PracticeSet[] = [
   {
     id: 'new-at-school',
+    grades: '4-5',
     title: 'New at school',
     subject: 'School life',
     scene: 'hallway',
@@ -55,7 +52,7 @@ export const practiceSets: PracticeSet[] = [
           'Dear Omar,\nWelcome to our class! I sit next to the window. I like soccer too. Do you want to play with us at recess?\nYour friend,\nMia',
         question: 'Why did Mia write this note?',
         answer: 'To ask Omar to play',
-        distractors: ['To ask Omar for help with homework', 'To tell Omar goodbye'],
+        distractors: ['To ask Omar for help with homework', 'To tell Omar goodbye', 'To tell Omar about a new teacher'],
         why: 'Mia asks, "Do you want to play with us at recess?"',
       },
       {
@@ -113,6 +110,7 @@ export const practiceSets: PracticeSet[] = [
   },
   {
     id: 'school-garden',
+    grades: '4-5',
     title: 'The school garden',
     subject: 'Science',
     scene: 'garden',
@@ -161,7 +159,11 @@ export const practiceSets: PracticeSet[] = [
           'Bees visit flowers to drink a sweet liquid called nectar. While a bee drinks, a yellow powder called pollen sticks to its body. The bee carries the pollen to the next flower.',
         question: 'How does pollen get to the next flower?',
         answer: 'It sticks to a bee, and the bee carries it.',
-        distractors: ['A bee drinks it and grows bigger.', 'It turns into a sweet liquid.'],
+        distractors: [
+          'A bee drinks it and grows bigger.',
+          'It turns into a sweet liquid.',
+          'The next flower pulls it from the ground.',
+        ],
         why: 'The pollen "sticks to its body," and the bee "carries the pollen to the next flower."',
       },
       {
@@ -218,6 +220,7 @@ export const practiceSets: PracticeSet[] = [
   },
   {
     id: 'river-story',
+    grades: '4-5',
     title: 'Luz and the river',
     subject: 'Stories',
     scene: 'river',
@@ -266,7 +269,11 @@ export const practiceSets: PracticeSet[] = [
           'The wind blew hard. The rope came loose, and the boat began to float away with Bo inside. Luz ran along the river and called his name.',
         question: 'What is the problem in the story?',
         answer: 'The boat is floating away with Bo.',
-        distractors: ['Luz cannot find her shoes.', 'Bo does not want to get in the boat.'],
+        distractors: [
+          'Luz cannot find her shoes.',
+          'Bo does not want to get in the boat.',
+          'Luz does not know how to swim.',
+        ],
         why: 'The boat "began to float away with Bo inside."',
       },
       {
@@ -319,6 +326,7 @@ export const practiceSets: PracticeSet[] = [
   },
   {
     id: 'class-store',
+    grades: '4-5',
     title: 'The class store',
     subject: 'Math',
     scene: 'store',
@@ -365,7 +373,7 @@ export const practiceSets: PracticeSet[] = [
         source: 'Special! Buy two notebooks and get one pencil free. This special ends on Friday.',
         question: 'How can you get a free pencil?',
         answer: 'Buy two notebooks before the special ends',
-        distractors: ['Buy two pencils on Friday', 'Buy one notebook next week'],
+        distractors: ['Buy two pencils on Friday', 'Buy one notebook next week', 'Come to the store on Saturday'],
         why: 'The sign says, "Buy two notebooks and get one pencil free." The word "ends" tells when it stops.',
       },
       {
@@ -423,6 +431,7 @@ export const practiceSets: PracticeSet[] = [
   },
   {
     id: 'our-town',
+    grades: '4-5',
     title: 'Our town',
     subject: 'Social studies',
     scene: 'town',
@@ -471,7 +480,11 @@ export const practiceSets: PracticeSet[] = [
           'The first families built their homes beside the river for two reasons. They needed fresh water to drink. They also used boats on the river to carry food and wood.',
         question: 'What is one reason families lived beside the river?',
         answer: 'They needed water to drink.',
-        distractors: ['They wanted to build a school.', 'They wanted to live far from the water.'],
+        distractors: [
+          'They wanted to build a school.',
+          'They wanted to live far from the water.',
+          'They wanted to move closer to a big city.',
+        ],
         why: 'The first reason is, "They needed fresh water to drink."',
       },
       {

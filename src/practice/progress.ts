@@ -1,5 +1,5 @@
 import { loadFor, saveFor } from '../lib/profiles';
-import type { PracticeSet, Skill } from './types';
+import type { GradeGroup, PracticeSet, Skill } from './types';
 
 /** What a student has finished, saved per student on this device. */
 export interface SetResult {
@@ -27,3 +27,7 @@ export function saveResult(skill: Skill, set: PracticeSet, right?: number) {
 const draftKey = (taskId: string) => `practice-draft-${taskId}`;
 export const loadDraft = (taskId: string) => loadFor<string>(draftKey(taskId), '');
 export const saveDraft = (taskId: string, text: string) => saveFor(draftKey(taskId), text);
+
+// Only until the student's profile has a grade group.
+export const loadGrades = () => loadFor<GradeGroup | null>('practice-grades', null);
+export const saveGrades = (grades: GradeGroup) => saveFor('practice-grades', grades);

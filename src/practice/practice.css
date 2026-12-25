@@ -6,6 +6,39 @@
 .pa-back {
   justify-self: start;
 }
+.pa-grades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+}
+.pa-grades button {
+  width: 100%;
+  min-height: 110px;
+  border-radius: 22px;
+  background: var(--pale);
+  font: 800 38px/1 var(--font-title);
+}
+.pa-grades button:hover {
+  background: var(--sun-soft);
+}
+.pa-grade {
+  margin-top: 12px;
+}
+.pa-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pa-get-paper {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--sun-soft);
+}
+.pa-get-paper div {
+  flex: 1;
+}
 .pa-skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
@@ -170,6 +203,14 @@
   gap: 14px;
   cursor: pointer;
 }
+.pa-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pa-choice .pa-option {
+  flex: 1;
+}
 .pa-option span {
   flex: 1;
 }
@@ -208,6 +249,12 @@
 }
 .pa-feedback.is-right {
   background: #e2f3ea;
+}
+.pa-feedback .row p {
+  flex: 1;
+}
+.pa-feedback .hear {
+  background: var(--paper);
 }
 .pa-feedback strong {
   font: 800 22px/1.2 var(--font-title);
