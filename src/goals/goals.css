@@ -5,9 +5,12 @@
   container-type: inline-size;
 }
 .goals-page {
+  position: relative;
   max-width: 1160px;
-  margin: 0 auto;
+  margin: -28px auto 0;
   padding: 24px clamp(18px, 4vw, 40px) 56px;
+  border-radius: 30px 30px 0 0;
+  background: var(--paper);
 }
 .goals-page > div {
   display: grid;
@@ -96,7 +99,12 @@
 }
 .goals-start {
   width: 100%;
-  text-align: left;
+}
+.goals-start .goals-words {
+  flex: none;
+}
+.goals-status {
+  color: var(--muted);
 }
 .goals-start .help {
   color: var(--ink);
@@ -126,6 +134,10 @@ ol.goals-week {
   place-items: center;
   border: 3px solid var(--line);
   border-radius: 50%;
+}
+.goals-week [data-future] .goals-day {
+  border-style: dashed;
+  border-color: var(--edge);
 }
 .goals-week [data-status='some'] .goals-day {
   border-color: var(--edge);
@@ -250,11 +262,34 @@ ol.goals-week {
   }
 }
 
+/* The scene above the Today page */
+.goals-scene {
+  min-height: 190px;
+  background: var(--sky) right bottom / cover no-repeat;
+}
+.goals-scene > div {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px clamp(18px, 4vw, 40px) 44px;
+}
+.goals-scene h1 {
+  max-width: 70%;
+  font-size: clamp(28px, 7.5vw, 48px);
+  overflow-wrap: anywhere;
+}
+.goals-place {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 14px;
+  border-radius: 10px;
+  background: var(--paper);
+}
+
 /* The reward screen */
 .goals-done {
-  min-height: calc(100dvh - var(--topbar) - var(--tabbar));
+  min-height: 100dvh;
   display: grid;
-  grid-template-rows: minmax(290px, 1fr) auto;
+  grid-template-rows: minmax(300px, 1fr) auto;
 }
 .goals-sky {
   display: grid;
@@ -263,8 +298,8 @@ ol.goals-week {
   background: center bottom / cover no-repeat;
 }
 .goals-sky img {
-  height: 190px;
-  margin-bottom: 70px;
+  height: 200px;
+  margin-bottom: 90px;
   animation: goals-rise 1.6s ease-out;
 }
 @keyframes goals-rise {
@@ -276,11 +311,39 @@ ol.goals-week {
   position: relative;
   width: min(100%, 640px);
   margin: -28px auto 0;
-  padding: 26px clamp(20px, 5vw, 40px) 24px;
+  padding: 26px clamp(20px, 5vw, 40px) 28px;
   border-radius: 30px 30px 0 0;
   background: var(--paper);
+  text-align: center;
+}
+.goals-message {
+  margin-top: 6px;
+  font-size: 21px;
+}
+.goals-new {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-radius: 20px;
+  background: var(--pale);
+  text-align: left;
+}
+.goals-new .hear {
+  background: var(--paper);
+}
+/* The picture grows with the width, so the rocket does too, and stays above its trail. */
+@media (min-width: 600px) {
+  .goals-sky img {
+    height: 260px;
+    margin-bottom: 230px;
+  }
 }
 @media (min-width: 900px) {
+  .goals-scene {
+    min-height: 220px;
+  }
   .goals-done {
     grid-template: 1fr / 1fr 1fr;
   }
@@ -289,7 +352,7 @@ ol.goals-week {
     margin: 0 auto;
   }
   .goals-sky img {
-    height: 260px;
-    margin-bottom: 160px;
+    height: 280px;
+    margin-bottom: 170px;
   }
 }

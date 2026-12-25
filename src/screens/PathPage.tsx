@@ -19,7 +19,8 @@ const stops = [
   { n: 6, name: 'Reaching', place: 'Space', at: [88.3, 20.6, 67.2, 16] },
 ];
 /** Only Level 1 has lessons so far, so every student starts there. */
-const CURRENT = 1;
+export const CURRENT = 1;
+export const currentStop = stops[CURRENT - 1];
 
 export function PathPage() {
   const profile = useProfile();
