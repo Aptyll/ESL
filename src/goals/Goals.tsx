@@ -1,4 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
+import night from '../assets/scenes/night.svg';
+import rocket from '../assets/rocket.svg';
 import { Icon, type IconName } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import {
@@ -10,6 +12,7 @@ import {
   weekSummary,
   type GoalsState,
   type Skill,
+  type Week,
 } from './logic';
 import { savePlan, saveWeekTarget, useGoals } from './store';
 import { DAY_NAMES, DAY_STATUS, SKILL_NAMES, TEXT, daysDone, goalLine, goalsDone, hearGoals, type Line } from './text';
@@ -116,6 +119,20 @@ function Today({ state, now, onStart }: SectionProps & Props) {
   );
 }
 
+function WeekStrip({ week }: { week: Week }) {
+  return (
+    <ol className="goals-week">
+      {week.days.map((day, i) => (
+        <li key={DAY_NAMES[i].en} data-status={day.status} aria-current={day.isToday ? 'date' : undefined}>
+          <span className="goals-day">{day.status === 'done' && <Icon name="check" width={3} />}</span>
+          <Words line={DAY_NAMES[i]} />
+          <span className="goals-hidden">{DAY_STATUS[day.status]}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function ThisWeek({ state, now }: SectionProps) {
   const week = weekSummary(state, now);
   const count = daysDone(week.done, week.target);
@@ -126,15 +143,7 @@ function ThisWeek({ state, now }: SectionProps) {
       <p>
         <Words line={count} />
       </p>
-      <ol className="goals-week">
-        {week.days.map((day, i) => (
-          <li key={DAY_NAMES[i].en} data-status={day.status} aria-current={day.isToday ? 'date' : undefined}>
-            <span className="goals-day">{day.status === 'done' && <Icon name="check" width={3} />}</span>
-            <Words line={DAY_NAMES[i]} />
-            <span className="goals-hidden">{DAY_STATUS[day.status]}</span>
-          </li>
-        ))}
-      </ol>
+      <WeekStrip week={week} />
       <p>
         <Words line={message} />
       </p>
@@ -282,6 +291,36 @@ export function GoalsPage({ onStart }: Props) {
       <div>
         <MySkills state={state} now={now} onStart={onStart} />
         <MyGoals state={state} />
+      </div>
+    </div>
+  );
+}
+
+/** The reward screen, shown once the three goals of the day are done. */
+export function GoalsDone({ onClose }: { onClose: () => void }) {
+  const state = useGoals();
+  const week = weekSummary(state, useNow());
+  const message = week.complete ? TEXT.weekDone : TEXT.allThree;
+  return (
+    <div className="goals-done">
+      <div className="goals-sky" style={{ backgroundImage: `url("${night}")` }}>
+        <img src={rocket} alt="" />
+      </div>
+      <div className="goals-reward">
+        <div className="goals-heading">
+          <h1>
+            <Words line={TEXT.youDidIt} />
+          </h1>
+          <Hear text={`${TEXT.youDidIt.en} ${message.en}`} />
+        </div>
+        <p>
+          <Words line={message} />
+        </p>
+        <WeekStrip week={week} />
+        <button type="button" className="btn goals-start" onClick={onClose}>
+          <Words line={TEXT.seeYou} />
+          <Icon name="next" size={26} width={2.8} />
+        </button>
       </div>
     </div>
   );
