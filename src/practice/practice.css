@@ -1,0 +1,293 @@
+/* Everything here starts with pa- so that it cannot change other screens. */
+.pa-lead {
+  margin-top: 10px;
+  max-width: 46em;
+}
+.pa-back {
+  justify-self: start;
+}
+.pa-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 18px;
+}
+.pa-skill {
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--pale);
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+  align-items: center;
+}
+.pa-skill:hover,
+.pa-set:hover {
+  background: var(--sun-soft);
+}
+.pa-skill-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  background: var(--ink);
+}
+.pa-reading .pa-skill-icon {
+  background: var(--dusk);
+}
+.pa-speaking .pa-skill-icon {
+  background: var(--coral);
+}
+.pa-writing .pa-skill-icon {
+  background: var(--pine);
+}
+.pa-skill strong,
+.pa-set strong {
+  display: block;
+  font: 800 26px/1.15 var(--font-title);
+}
+.pa-what {
+  display: block;
+  margin-top: 4px;
+}
+.pa-count {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 16px;
+}
+.pa-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+}
+.pa-set {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--pale);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+.pa-set .pa-scene {
+  border-radius: 0;
+}
+.pa-set-text {
+  padding: 16px 18px 18px;
+  display: grid;
+  gap: 4px;
+}
+.pa-done {
+  color: var(--pine);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pa-scene {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  font-family: var(--font-title);
+}
+
+.pa-player {
+  padding-top: 16px;
+}
+.pa-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pa-bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pa-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--pine);
+  transition: width 0.3s;
+}
+.pa-split {
+  display: grid;
+  gap: 24px;
+}
+.pa-work {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.pa-play {
+  justify-self: start;
+  min-width: 200px;
+}
+.pa-source {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--pale);
+  font-size: 20px;
+  line-height: 1.5;
+  display: flex;
+  align-items: start;
+  gap: 12px;
+}
+.pa-source p {
+  flex: 1;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.pa-source .hear {
+  background: var(--paper);
+}
+.pa-label {
+  display: block;
+  color: var(--muted);
+  font-size: 16px;
+}
+.pa-options {
+  display: grid;
+  gap: 12px;
+}
+.pa-option {
+  min-height: 60px;
+  padding: 12px 18px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+.pa-option span {
+  flex: 1;
+}
+.pa-option input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--ink);
+}
+.pa-option:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--sun-soft);
+}
+.pa-option:has(input:focus-visible) {
+  outline: 4px solid var(--sea);
+  outline-offset: 3px;
+}
+.pa-option.is-answer {
+  border-color: var(--pine);
+  background: #e2f3ea;
+  color: var(--pine);
+  font-weight: 700;
+}
+.pa-option.is-wrong.is-wrong {
+  border-color: var(--coral);
+  background: var(--paper);
+}
+.pa-option.is-rest {
+  color: var(--muted);
+}
+.pa-feedback {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--sun-soft);
+}
+.pa-feedback.is-right {
+  background: #e2f3ea;
+}
+.pa-feedback strong {
+  font: 800 22px/1.2 var(--font-title);
+}
+.pa-words {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pa-words button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 22px;
+  background: var(--pale);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pa-words button[aria-pressed='true'] {
+  background: var(--pine);
+  color: var(--paper);
+}
+.pa-record {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.pa-mic {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+}
+.pa-mic.is-on {
+  box-shadow: 0 0 0 9px rgb(240 96 63 / 28%);
+  animation: pa-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes pa-pulse {
+  to {
+    box-shadow: 0 0 0 16px rgb(240 96 63 / 16%);
+  }
+}
+.pa-paper {
+  width: 100%;
+  padding: 14px 18px;
+  border: 3px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: 20px/1.6 var(--font-body);
+  resize: vertical;
+}
+.pa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pa-actions .btn {
+  scroll-margin-bottom: calc(var(--tabbar) + 20px);
+  flex: 1 1 180px;
+}
+@media (min-width: 760px) {
+  .pa-split {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 32px;
+  }
+  .pa-split > .pa-scene {
+    position: sticky;
+    top: 16px;
+  }
+}
+@media (max-width: 759px) {
+  /* Keep the question on the first screen of a phone. */
+  .pa-split > .pa-scene {
+    max-height: 30dvh;
+    object-fit: contain;
+  }
+}
