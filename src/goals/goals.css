@@ -1,0 +1,256 @@
+.goals {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+  container-type: inline-size;
+}
+.goals-page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px clamp(18px, 4vw, 40px) 56px;
+}
+.goals-page > div {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+@media (min-width: 900px) {
+  .goals-page {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+}
+.goals ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.goals-heading {
+  display: flex;
+  gap: 14px;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.goals-words {
+  flex: 1;
+}
+.goals-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.goals-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+/* Today */
+.goals-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.goals-goal {
+  width: 100%;
+  padding: 11px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 3px solid var(--pale);
+  border-radius: 20px;
+  background: var(--pale);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+.goals-goal:hover {
+  border-color: var(--line);
+}
+.goals-goal[data-state='next'] {
+  border-color: var(--ink);
+  background: var(--sun-soft);
+}
+.goals-goal[data-state='next'] .goals-icon {
+  background: var(--ink);
+  color: var(--paper);
+}
+.goals-count {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  height: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.goals-goal[data-state='done'] .goals-count {
+  min-width: 40px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--pine);
+  color: var(--paper);
+}
+.goals-start {
+  width: 100%;
+  text-align: left;
+}
+.goals-start .help {
+  color: var(--ink);
+}
+
+/* This week. A day without practice stays plain: no red and no cross. */
+.goals-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.goals .goals-week {
+  margin: 16px 0;
+}
+.goals-week li {
+  font-size: 16px;
+  text-align: center;
+}
+.goals-week .help {
+  font-size: 14px;
+}
+.goals-day {
+  width: min(100%, 44px);
+  aspect-ratio: 1;
+  margin: 0 auto 4px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+}
+.goals-week [data-status='some'] .goals-day {
+  border-color: var(--edge);
+  background: linear-gradient(to top, var(--sun) 50%, var(--paper) 50%);
+}
+.goals-week [data-status='done'] .goals-day {
+  border-color: var(--pine);
+  background: var(--pine);
+  color: var(--paper);
+}
+.goals-week [aria-current] {
+  font-weight: 700;
+}
+.goals-week [aria-current]:not([data-status='done']) .goals-day {
+  border-color: var(--ink);
+}
+
+/* My skills */
+.goals-skills {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.goals-skills li {
+  display: grid;
+  grid-template-columns: 52px 6rem 1fr 2.2rem;
+  gap: 12px;
+  align-items: center;
+}
+.goals-skills .goals-icon {
+  background: var(--pale);
+}
+.goals-skills b {
+  font-size: 20px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.goals-bar {
+  height: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--pale);
+}
+.goals-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--sea);
+}
+.goals-try {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: var(--radius);
+  background: var(--sun-soft);
+  text-align: left;
+}
+.goals-pair {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+}
+
+/* My goals */
+.goals-choice {
+  margin-top: 18px;
+}
+.goals-choice legend {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+.goals-choice > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.goals-choice label {
+  position: relative;
+  display: grid;
+}
+.goals-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.goals-choice label > span {
+  min-height: 56px;
+  padding: 8px 4px;
+  display: grid;
+  gap: 6px;
+  place-content: center;
+  border: 3px solid var(--edge);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+.goals-choice input:checked + span {
+  border-color: var(--ink);
+  background: var(--sun);
+}
+.goals-choice input:focus-visible + span {
+  outline: 4px solid var(--sea);
+  outline-offset: 3px;
+}
+@container (max-width: 420px) {
+  .goals-choice .goals-pair {
+    flex-direction: column;
+    gap: 0;
+    font-size: 15px;
+  }
+  .goals-skills li {
+    grid-template-columns: 52px 5.2rem 1fr 1.8rem;
+    gap: 8px;
+  }
+}

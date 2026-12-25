@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { recordActivity } from '../goals';
 import { Icon } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import { Finished, PracticeFrame } from './PracticeFrame';
@@ -7,6 +8,7 @@ import type { PracticeSet } from './types';
 import { Words } from './Words';
 
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+const countSentences = (text: string) => Math.max(1, text.split(/[.!?]+\s*/).filter(Boolean).length);
 /** Enough to be a real try, low enough for a student who is just starting to write. */
 const FEWEST_WORDS = 5;
 
@@ -23,6 +25,7 @@ export function WritingPractice({ set }: { set: PracticeSet }) {
   }
   function finish() {
     saveResult('writing', set);
+    recordActivity({ skill: 'writing', items: countSentences(text) });
     setStep(2);
   }
   return (

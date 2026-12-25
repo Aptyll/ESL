@@ -1525,7 +1525,8 @@
       "g",
       "e",
       "o"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -1644,7 +1645,8 @@
       "f",
       "d",
       "r"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -1752,7 +1754,8 @@
       "teacher",
       "name",
       "morning"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -1762,7 +1765,8 @@
       "goodbye",
       "name",
       "yes"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -1781,7 +1785,8 @@
       "a",
       "am",
       "I"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -1819,7 +1824,8 @@
       "e",
       "l",
       "l"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -1931,7 +1937,8 @@
       "l",
       "c",
       "e"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -2062,7 +2069,8 @@
       "o",
       "c",
       "u"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -2074,7 +2082,8 @@
       "l",
       "r",
       "r"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -2191,7 +2200,8 @@
       "chair",
       "book",
       "scissors"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -2201,7 +2211,8 @@
       "chair",
       "pencil",
       "paper"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -2220,7 +2231,8 @@
       "my",
       "This",
       "backpack."
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -2259,7 +2271,8 @@
       "e",
       "c",
       "i"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -2355,7 +2368,8 @@
      "tiles": [
       "down",
       "sit"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "do",
@@ -2491,7 +2505,8 @@
       "w",
       "r",
       "t"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -2504,7 +2519,8 @@
       "i",
       "e",
       "s"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "do",
@@ -2629,7 +2645,8 @@
       "Sit",
       "Line",
       "Look"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -2639,7 +2656,8 @@
       "Stand",
       "Listen",
       "Close"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -2657,7 +2675,8 @@
       "name.",
       "Write",
       "your"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "do",
@@ -2702,7 +2721,8 @@
       "l",
       "o",
       "o"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -3092,7 +3112,8 @@
       "seven",
       "five",
       "two"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -3102,7 +3123,8 @@
       "three",
       "eight",
       "one"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -3121,7 +3143,8 @@
       "I",
       "have",
       "backpack."
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -3157,7 +3180,8 @@
       "o",
       "e",
       "n"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -3267,7 +3291,8 @@
       "g",
       "n",
       "r"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -3395,7 +3420,8 @@
       "a",
       "c",
       "l"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -3408,7 +3434,8 @@
       "e",
       "g",
       "a"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -3525,7 +3552,8 @@
       "purple",
       "black",
       "yellow"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -3535,7 +3563,8 @@
       "white",
       "green",
       "purple"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -3555,7 +3584,8 @@
       "is",
       "It",
       "orange"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -3594,7 +3624,8 @@
       "w",
       "e",
       "o"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -3696,7 +3727,8 @@
       "o",
       "b",
       "t"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -3709,7 +3741,8 @@
       "m",
       "h",
       "e"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -3849,7 +3882,8 @@
       "l",
       "y",
       "i"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -3966,7 +4000,8 @@
       "sister",
       "father",
       "brother"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -3976,7 +4011,8 @@
       "grandmother",
       "brother",
       "sister"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -3995,7 +4031,8 @@
       "mother.",
       "This",
       "is"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -4034,7 +4071,8 @@
       "l",
       "f",
       "i"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -4272,7 +4310,8 @@
       "p",
       "a",
       "y"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -4284,7 +4323,8 @@
       "r",
       "d",
       "e"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -4401,7 +4441,8 @@
       "hand",
       "happy",
       "help"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -4411,7 +4452,8 @@
       "eye",
       "ear",
       "foot"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -4429,7 +4471,8 @@
       "are",
       "happy.",
       "We"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -4466,7 +4509,8 @@
       "h",
       "n",
       "d"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -4566,7 +4610,8 @@
       "a",
       "r",
       "w"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -4707,7 +4752,8 @@
       "i",
       "h",
       "c"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -4835,7 +4881,8 @@
       "water",
       "bread",
       "apple"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -4845,7 +4892,8 @@
       "rice",
       "pizza",
       "banana"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -4865,7 +4913,8 @@
       "not",
       "like",
       "milk."
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -4902,7 +4951,8 @@
       "c",
       "e",
       "r"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -5005,7 +5055,8 @@
       "b",
       "o",
       "r"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -5017,7 +5068,8 @@
       "u",
       "n",
       "r"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -5271,7 +5323,8 @@
       "bathroom",
       "nurse",
       "bus"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -5281,7 +5334,8 @@
       "nurse",
       "cafeteria",
       "bus"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -5300,7 +5354,8 @@
       "library?",
       "the",
       "Where"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -5336,7 +5391,8 @@
       "b",
       "s",
       "u"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"
@@ -5574,7 +5630,8 @@
       "w",
       "e",
       "l"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "spell",
@@ -5701,7 +5758,8 @@
       "snow",
       "rain",
       "flower"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "cloze",
@@ -5711,7 +5769,8 @@
       "rain",
       "flower",
       "sun"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "read",
@@ -5730,7 +5789,8 @@
       "cold",
       "today.",
       "is"
-     ]
+     ],
+     "minGrade": 1
     },
     {
      "type": "say",
@@ -5767,7 +5827,8 @@
       "r",
       "n",
       "a"
-     ]
+     ],
+     "minGrade": 1
     }
    ],
    "es": "Oraciones"

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { recordActivity } from '../goals';
 import { onSoundChange, soundBroken, speak } from '../lib/speech';
 import { Icon } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
@@ -24,6 +25,7 @@ export function ChoicePractice({ skill, set }: { skill: 'listening' | 'reading';
   function next(wasRight: boolean) {
     const total = right + (wasRight ? 1 : 0);
     setRight(total);
+    recordActivity({ skill, items: 1 });
     setIndex(index + 1);
     if (index + 1 === questions.length) saveResult(skill, set, total);
   }

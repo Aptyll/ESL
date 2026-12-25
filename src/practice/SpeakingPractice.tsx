@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { recordActivity } from '../goals';
 import { speak, stopSpeaking } from '../lib/speech';
 import { useRecorder } from '../lib/useRecorder';
 import { Icon } from '../shell/Icon';
@@ -14,6 +15,7 @@ export function SpeakingPractice({ set }: { set: PracticeSet }) {
   const steps = tasks.length * 2;
   const task = tasks[Math.floor(step / 2)];
   function next() {
+    if (step % 2 === 1) recordActivity({ skill: 'speaking', items: 1 });
     if (step + 1 === steps) saveResult('speaking', set);
     setStep(step + 1);
   }
