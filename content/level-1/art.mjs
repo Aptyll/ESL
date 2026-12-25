@@ -150,3 +150,39 @@ export const pics = {
   littleflower: P('ana', 62, 186, 1.2, { arms: UP.point }) + em('tulip', 130, 138, 48) + floor(),
 };
 pics.milk = em('glass-of-milk');
+
+// Pictures for mix.mjs, made from the same parts
+const see = (who, thing) => P(who, 46, 186, 1.05, { arms: UP.point }) + thing + floor();
+const mine = (who, thing) => P(who, 58, 186, 1.1, { arms: UP.give }) + thing + floor();
+const want = (who, thing) => P(who, 48, 186, 1.05) + bubble(92, 14, 96, 104, 'M100 114l-22 14 40 -12') + thing + floor();
+const like = (who, thing) => P(who, 50, 186, 1.05, { arms: UP.give }) + thing + em('red-heart', 112, 16, 56) + floor();
+const goTo = (who, thing) => P(who, 36, 186, .95) + arrow(66, 110, 100, 110) + thing + floor();
+const where = (who, thing) => P(who, 44, 186, 1.05, { arms: UP.open }) + thing + T(140, 74, 68, '?', RED) + floor();
+const small = (name, x, y, s) => G(x, y, s / 200, pics[name]);
+const books = (n, c) => [[[100, 100, 1.5]], [[58, 100, 1], [142, 100, 1]], [[56, 56, .9], [144, 56, .9], [100, 146, .9]], [[56, 54, .9], [144, 54, .9], [56, 146, .9], [144, 146, .9]]][n - 1].map(([x, y, s]) => bookShape(x, y, c, s)).join('');
+const rows = (name, n, per, s, y) => Array.from({ length: Math.ceil(n / per) }, (_, r) => { const k = Math.min(per, n - r * per); return Array.from({ length: k }, (_, i) => em(name, 100 + (i - k / 2) * s, y + r * s * 1.05, s)).join(''); }).join('');
+const cross = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width="9"/>` + L([[x - r * .7, y - r * .7], [x + r * .7, y + r * .7]], RED, 9);
+Object.assign(pics, {
+  seechair: see('leo', em('chair', 98, 84, 98)), seebook: see('ana', bookShape(140, 96, RED, 1)), seeruler: see('sam', em('straight-ruler', 96, 44, 94)),
+  mypencil: mine('sam', em('pencil', 104, 74, 78)), mycomputer: mine('mei', em('laptop', 98, 74, 94)),
+  myteacher: R(84, 14, 104, 66, 6, '#2e6b4f', 'stroke="#a8662f" stroke-width="6"') + P('tea', 140, 186, 1.1, { arms: UP.wave }) + P('leo', 46, 186, .85, { arms: UP.point }) + floor(),
+  lookcomputer: P('ana', 44, 186, 1.05, { arms: UP.point }) + em('laptop', 98, 84, 96) + em('eyes', 114, 22, 58) + floor(),
+  lookbook: P('leo', 44, 186, 1.05, { arms: UP.point }) + bookShape(142, 124, BLUE, .95) + em('eyes', 114, 14, 58) + floor(),
+  listenteacher: P('tea', 50, 186, 1.15, { arms: UP.point }) + em('ear', 112, 60, 80) + [0, 1].map(i => `<path d="M${100 + i * 12} ${74 - i * 8}q8 ${14 + i * 8} 0 ${28 + i * 16}" fill="none" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>`).join('') + floor(),
+  twochairs: rows('chair', 2, 2, 92, 54), fourbooks: books(4, BLUE), sixpencils: rows('pencil', 6, 3, 60, 36), eightapples: rows('red-apple', 8, 4, 47, 50),
+  books1red: books(1, '#e02b2b'), books3red: books(3, '#e02b2b'), books1blue: books(1, '#2563eb'), books4blue: books(4, '#2563eb'), books2yellow: books(2, '#ffd21f'), books3black: books(3, '#1c1c1c'),
+  myfather: P('sam', 66, 186, 1.25, { shirt: '#2f6fde', arms: [[[-23, -64], [-22, -46]], [[24, -72], [40, -60]]] }) + P('ana', 138, 186, .82, { shirt: '#7b4bc4', arms: UP.waveL }) + floor(),
+  mygrandmother: P('ana', 66, 186, 1.12, { hair: '#dcdcdc', shirt: '#b5527a', arms: [[[-23, -64], [-22, -46]], [[24, -72], [40, -60]]] }) + P('sam', 134, 186, .82, { shirt: '#f4a300', arms: UP.waveL }) + floor(),
+  lovegrandfather: P('sam', 62, 186, 1.15, { hair: '#dcdcdc', shirt: '#6b705c' }) + P('ana', 134, 186, .82, { shirt: '#7b4bc4' }) + em('red-heart', 84, 6, 52) + floor(),
+  iamhappy: want('ana', em('smiling-face-with-smiling-eyes', 100, 26, 80)), iamsad: want('leo', em('crying-face', 100, 26, 80)), iamtired: want('mei', em('yawning-face', 100, 26, 80)),
+  handhurts: P('sam', 82, 186, 1.2, { sad: true }) + `<circle cx="109" cy="131" r="17" fill="none" stroke="${RED}" stroke-width="5"/>` + L([[136, 116], [152, 104]], RED, 6) + L([[138, 134], [160, 134]], RED, 6) + floor(),
+  wantmilk: want('sam', em('glass-of-milk', 102, 28, 76)), wantbread: want('mei', em('bread', 102, 28, 76)), wantrice: want('leo', em('cooked-rice', 102, 28, 76)),
+  likechicken: like('ana', em('poultry-leg', 94, 88, 86)), likeapples: like('mei', em('red-apple', 90, 100, 50) + em('red-apple', 138, 100, 50)),
+  notrice: P('mei', 48, 186, 1.05, { sad: true }) + em('cooked-rice', 94, 60, 96) + cross(142, 108, 50) + floor(),
+  golibrary: goTo('ana', small('library', 104, 72, 92)), gogym: goTo('sam', small('gym', 100, 62, 98)), gocafeteria: goTo('mei', small('cafeteria', 100, 62, 98)),
+  wherebus: where('leo', em('bus', 96, 90, 96)), wherebathroom: where('mei', em('restroom', 104, 92, 80)),
+  itishot: em('sun', 118, 6, 76) + P('leo', 72, 186, 1.2, { arms: UP.open }) + em('droplet', 96, 30, 24) + em('droplet', 24, 40, 24) + floor(),
+  littletree: P('ana', 62, 186, 1.2, { arms: UP.point }) + em('deciduous-tree', 124, 128, 58) + floor(),
+  bigflower: em('tulip', 50, 22, 164) + P('sam', 36, 186, .5, { arms: UP.point }) + floor(),
+  bigcloud: em('cloud', 40, 0, 160) + P('mei', 36, 186, .6, { arms: UP.point }) + floor(),
+});

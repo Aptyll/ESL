@@ -1109,6 +1109,539 @@
     "snow"
    ],
    "es": "La flor es pequeña."
+  },
+  "mix.seechair": {
+   "text": "I see a chair.",
+   "es": "Veo una silla.",
+   "pic": "seechair",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "chair",
+   "wrong": [
+    "book",
+    "pencil"
+   ]
+  },
+  "mix.seebook": {
+   "text": "I see a book.",
+   "es": "Veo un libro.",
+   "pic": "seebook",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "book",
+   "wrong": [
+    "ruler",
+    "chair"
+   ]
+  },
+  "mix.seeruler": {
+   "text": "I see a ruler.",
+   "es": "Veo una regla.",
+   "pic": "seeruler",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "ruler",
+   "wrong": [
+    "backpack",
+    "computer"
+   ]
+  },
+  "mix.mypencil": {
+   "text": "This is my pencil.",
+   "es": "Este es mi lápiz.",
+   "pic": "mypencil",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "pencil",
+   "wrong": [
+    "chair",
+    "paper"
+   ]
+  },
+  "mix.mycomputer": {
+   "text": "This is my computer.",
+   "es": "Esta es mi computadora.",
+   "pic": "mycomputer",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "computer",
+   "wrong": [
+    "book",
+    "ruler"
+   ]
+  },
+  "mix.myteacher": {
+   "text": "This is my teacher.",
+   "es": "Esta es mi maestra.",
+   "pic": "myteacher",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "teacher",
+   "wrong": [
+    "pencil",
+    "book"
+   ]
+  },
+  "mix.lookcomputer": {
+   "text": "Look at the computer.",
+   "es": "Mira la computadora.",
+   "pic": "lookcomputer",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "computer",
+   "wrong": [
+    "book",
+    "chair"
+   ]
+  },
+  "mix.lookbook": {
+   "text": "Look at the book.",
+   "es": "Mira el libro.",
+   "pic": "lookbook",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "book",
+   "wrong": [
+    "computer",
+    "hand"
+   ]
+  },
+  "mix.listenteacher": {
+   "text": "Listen to your teacher.",
+   "es": "Escucha a tu maestra.",
+   "pic": "listenteacher",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "Listen",
+   "wrong": [
+    "Write",
+    "Open"
+   ]
+  },
+  "mix.twochairs": {
+   "text": "I see two chairs.",
+   "es": "Veo dos sillas.",
+   "pic": "twochairs",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "two",
+   "wrong": [
+    "six",
+    "nine"
+   ]
+  },
+  "mix.fourbooks": {
+   "text": "I have four books.",
+   "es": "Tengo cuatro libros.",
+   "pic": "fourbooks",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "four",
+   "wrong": [
+    "one",
+    "eight"
+   ]
+  },
+  "mix.sixpencils": {
+   "text": "We have six pencils.",
+   "es": "Tenemos seis lápices.",
+   "pic": "sixpencils",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "six",
+   "wrong": [
+    "two",
+    "ten"
+   ]
+  },
+  "mix.eightapples": {
+   "text": "I see eight apples.",
+   "es": "Veo ocho manzanas.",
+   "pic": "eightapples",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "eight",
+   "wrong": [
+    "three",
+    "five"
+   ]
+  },
+  "mix.books1red": {
+   "text": "one red book",
+   "es": "un libro rojo",
+   "pic": "books1red",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "red",
+   "wrong": [
+    "blue",
+    "white"
+   ]
+  },
+  "mix.books3red": {
+   "text": "three red books",
+   "es": "tres libros rojos",
+   "pic": "books3red",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "three",
+   "wrong": [
+    "one",
+    "five"
+   ]
+  },
+  "mix.books1blue": {
+   "text": "one blue book",
+   "es": "un libro azul",
+   "pic": "books1blue",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "blue",
+   "wrong": [
+    "yellow",
+    "black"
+   ]
+  },
+  "mix.books4blue": {
+   "text": "four blue books",
+   "es": "cuatro libros azules",
+   "pic": "books4blue",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "four",
+   "wrong": [
+    "one",
+    "two"
+   ]
+  },
+  "mix.books2yellow": {
+   "text": "two yellow books",
+   "es": "dos libros amarillos",
+   "pic": "books2yellow",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "yellow",
+   "wrong": [
+    "blue",
+    "purple"
+   ]
+  },
+  "mix.books3black": {
+   "text": "three black books",
+   "es": "tres libros negros",
+   "pic": "books3black",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "black",
+   "wrong": [
+    "yellow",
+    "white"
+   ]
+  },
+  "mix.myfather": {
+   "text": "This is my father.",
+   "es": "Este es mi padre.",
+   "pic": "myfather",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "father",
+   "wrong": [
+    "mother",
+    "sister"
+   ]
+  },
+  "mix.mygrandmother": {
+   "text": "This is my grandmother.",
+   "es": "Esta es mi abuela.",
+   "pic": "mygrandmother",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "grandmother",
+   "wrong": [
+    "brother",
+    "baby"
+   ]
+  },
+  "mix.lovegrandfather": {
+   "text": "I love my grandfather.",
+   "es": "Amo a mi abuelo.",
+   "pic": "lovegrandfather",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "grandfather",
+   "wrong": [
+    "sister",
+    "mother"
+   ]
+  },
+  "mix.iamhappy": {
+   "text": "I am happy.",
+   "es": "Estoy feliz.",
+   "pic": "iamhappy",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "happy",
+   "wrong": [
+    "sad",
+    "sick"
+   ]
+  },
+  "mix.iamsad": {
+   "text": "I am sad.",
+   "es": "Estoy triste.",
+   "pic": "iamsad",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "sad",
+   "wrong": [
+    "happy",
+    "hand"
+   ]
+  },
+  "mix.iamtired": {
+   "text": "I am tired.",
+   "es": "Estoy cansado o cansada.",
+   "pic": "iamtired",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "tired",
+   "wrong": [
+    "happy",
+    "foot"
+   ]
+  },
+  "mix.handhurts": {
+   "text": "My hand hurts.",
+   "es": "Me duele la mano.",
+   "pic": "handhurts",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "hand",
+   "wrong": [
+    "foot",
+    "eye"
+   ]
+  },
+  "mix.wantmilk": {
+   "text": "I want milk, please.",
+   "es": "Quiero leche, por favor.",
+   "pic": "wantmilk",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "milk",
+   "wrong": [
+    "bread",
+    "rice"
+   ]
+  },
+  "mix.wantbread": {
+   "text": "I want bread, please.",
+   "es": "Quiero pan, por favor.",
+   "pic": "wantbread",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "bread",
+   "wrong": [
+    "milk",
+    "pizza"
+   ]
+  },
+  "mix.wantrice": {
+   "text": "I want rice, please.",
+   "es": "Quiero arroz, por favor.",
+   "pic": "wantrice",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "rice",
+   "wrong": [
+    "water",
+    "chicken"
+   ]
+  },
+  "mix.likechicken": {
+   "text": "I like chicken.",
+   "es": "Me gusta el pollo.",
+   "pic": "likechicken",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "chicken",
+   "wrong": [
+    "bread",
+    "milk"
+   ]
+  },
+  "mix.likeapples": {
+   "text": "I like apples.",
+   "es": "Me gustan las manzanas.",
+   "pic": "likeapples",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "like",
+   "wrong": [
+    "am",
+    "go"
+   ]
+  },
+  "mix.notrice": {
+   "text": "I do not like rice.",
+   "es": "No me gusta el arroz.",
+   "pic": "notrice",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "rice",
+   "wrong": [
+    "pizza",
+    "water"
+   ]
+  },
+  "mix.golibrary": {
+   "text": "Go to the library.",
+   "es": "Ve a la biblioteca.",
+   "pic": "golibrary",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "library",
+   "wrong": [
+    "bathroom",
+    "bus"
+   ]
+  },
+  "mix.gogym": {
+   "text": "Go to the gym.",
+   "es": "Ve al gimnasio.",
+   "pic": "gogym",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "gym",
+   "wrong": [
+    "library",
+    "nurse"
+   ]
+  },
+  "mix.gocafeteria": {
+   "text": "Go to the cafeteria.",
+   "es": "Ve a la cafetería.",
+   "pic": "gocafeteria",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "cafeteria",
+   "wrong": [
+    "gym",
+    "exit"
+   ]
+  },
+  "mix.wherebus": {
+   "text": "Where is the bus?",
+   "es": "¿Dónde está el autobús?",
+   "pic": "wherebus",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "bus",
+   "wrong": [
+    "gym",
+    "nurse"
+   ]
+  },
+  "mix.wherebathroom": {
+   "text": "Where is the bathroom?",
+   "es": "¿Dónde está el baño?",
+   "pic": "wherebathroom",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "Where",
+   "wrong": [
+    "Go",
+    "Stop"
+   ]
+  },
+  "mix.itishot": {
+   "text": "It is hot today.",
+   "es": "Hoy hace calor.",
+   "pic": "itishot",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "hot",
+   "wrong": [
+    "cold",
+    "big"
+   ]
+  },
+  "mix.littletree": {
+   "text": "I see a little tree.",
+   "es": "Veo un árbol pequeño.",
+   "pic": "littletree",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "little",
+   "wrong": [
+    "big",
+    "cold"
+   ]
+  },
+  "mix.bigflower": {
+   "text": "I see a big flower.",
+   "es": "Veo una flor grande.",
+   "pic": "bigflower",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "big",
+   "wrong": [
+    "little",
+    "hot"
+   ]
+  },
+  "mix.bigcloud": {
+   "text": "I see a big cloud.",
+   "es": "Veo una nube grande.",
+   "pic": "bigcloud",
+   "kind": "phrase",
+   "review": true,
+   "avoid": [],
+   "blank": "cloud",
+   "wrong": [
+    "sun",
+    "tree"
+   ]
   }
  },
  "sight": [
@@ -1546,7 +2079,156 @@
      "id": "hello.goodbye"
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "hello.hello",
+      "hello.yes",
+      "hello.no",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.hello",
+     "choices": [
+      "hello.hello",
+      "hello.yes",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.no",
+     "choices": [
+      "hello.goodbye",
+      "hello.no",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.yes",
+     "choices": [
+      "hello.no",
+      "hello.hello",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.hello",
+      "hello.goodbye",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.no"
+    },
+    {
+     "type": "say",
+     "id": "hello.yes"
+    },
+    {
+     "type": "spell",
+     "id": "hello.hello",
+     "copy": false,
+     "tiles": [
+      "l",
+      "l",
+      "e",
+      "h",
+      "o"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "hello.hello",
+     "choices": [
+      "hello.no",
+      "hello.hello",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.goodbye"
+    },
+    {
+     "type": "listen",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.no",
+      "hello.hello",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.yes",
+     "choices": [
+      "hello.goodbye",
+      "hello.hello",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.no",
+     "choices": [
+      "hello.hello",
+      "hello.no",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.hello"
+    },
+    {
+     "type": "listen",
+     "id": "hello.no",
+     "choices": [
+      "hello.yes",
+      "hello.goodbye",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.hello",
+      "hello.no",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.yes",
+     "choices": [
+      "hello.no",
+      "hello.goodbye",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.hello",
+     "choices": [
+      "hello.hello",
+      "hello.no",
+      "hello.yes"
+     ]
+    }
+   ]
   },
   {
    "id": "hello-2",
@@ -1668,7 +2350,187 @@
      "id": "hello.friends"
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.yes",
+      "hello.no",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.yes",
+     "choices": [
+      "hello.yes",
+      "hello.no",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.no",
+     "choices": [
+      "hello.no",
+      "hello.yes",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.goodbye"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "hello.friends",
+      "hello.thankyou",
+      "hello.teacher",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.friends",
+     "choices": [
+      "hello.friends",
+      "hello.teacher",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.yes",
+      "hello.teacher",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.teacher",
+      "hello.goodbye",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.name",
+     "choices": [
+      "hello.goodbye",
+      "hello.name",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.thankyou"
+    },
+    {
+     "type": "say",
+     "id": "hello.teacher"
+    },
+    {
+     "type": "spell",
+     "id": "hello.name",
+     "copy": false,
+     "tiles": [
+      "a",
+      "m",
+      "e",
+      "n"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "hello.friends",
+     "choices": [
+      "hello.yes",
+      "hello.friends",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.name"
+    },
+    {
+     "type": "listen",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.friends",
+      "hello.goodbye",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.no",
+      "hello.teacher",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.thankyou",
+      "hello.hello",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.friends"
+    },
+    {
+     "type": "listen",
+     "id": "hello.name",
+     "choices": [
+      "hello.name",
+      "hello.goodbye",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.friends",
+     "choices": [
+      "hello.name",
+      "hello.friends",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.teacher",
+      "hello.no",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.name",
+     "choices": [
+      "hello.teacher",
+      "hello.no",
+      "hello.name"
+     ]
+    }
+   ]
   },
   {
    "id": "hello-3",
@@ -1828,7 +2690,252 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.thankyou",
+      "hello.goodbye",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.friends",
+     "choices": [
+      "hello.yes",
+      "hello.friends",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.yes",
+      "hello.hello",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.friends"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "hello.no",
+      "hello.yes",
+      "hello.thankyou",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.no",
+     "choices": [
+      "hello.no",
+      "hello.thankyou",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.name",
+     "choices": [
+      "hello.name",
+      "hello.goodbye",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.yes",
+     "choices": [
+      "hello.goodbye",
+      "hello.no",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.hello",
+      "hello.goodbye",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.name"
+    },
+    {
+     "type": "say",
+     "id": "hello.yes"
+    },
+    {
+     "type": "sight",
+     "text": "my",
+     "choices": [
+      "my",
+      "at",
+      "do"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "is",
+     "choices": [
+      "this",
+      "she",
+      "is"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "you",
+     "choices": [
+      "you",
+      "a",
+      "the"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "hello.teacher",
+     "copy": false,
+     "tiles": [
+      "e",
+      "c",
+      "h",
+      "a",
+      "t",
+      "e",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "hello.hello",
+     "choices": [
+      "hello.hello",
+      "hello.thankyou",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.friends"
+    },
+    {
+     "type": "listen",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.friends",
+      "hello.goodbye",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.hello",
+     "choices": [
+      "hello.thankyou",
+      "hello.yes",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.name",
+      "hello.yes",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.thankyou"
+    },
+    {
+     "type": "listen",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.goodbye",
+      "hello.thankyou",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.friends",
+     "choices": [
+      "hello.thankyou",
+      "hello.friends",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.thankyou",
+      "hello.goodbye",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.no"
+    },
+    {
+     "type": "listen",
+     "id": "hello.hello",
+     "choices": [
+      "hello.thankyou",
+      "hello.hello",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.friends",
+      "hello.teacher",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.yes",
+     "choices": [
+      "hello.goodbye",
+      "hello.yes",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.hello"
+    },
+    {
+     "type": "listen",
+     "id": "hello.name",
+     "choices": [
+      "hello.hello",
+      "hello.name",
+      "hello.goodbye"
+     ]
+    }
+   ]
   },
   {
    "id": "classroom-1",
@@ -1969,7 +3076,280 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.hello",
+      "hello.goodbye",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.no",
+     "choices": [
+      "hello.thankyou",
+      "hello.friends",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.friends",
+     "choices": [
+      "hello.friends",
+      "hello.yes",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.hello",
+     "choices": [
+      "hello.teacher",
+      "hello.hello",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.yes",
+     "choices": [
+      "hello.yes",
+      "hello.hello",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "my",
+     "choices": [
+      "this",
+      "my",
+      "I"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.mynameis",
+     "choices": [
+      "hello.goodmorning",
+      "hello.student",
+      "hello.mynameis"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.nicetomeet"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "classroom.pencil",
+      "classroom.backpack",
+      "classroom.paper",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.paper",
+      "classroom.backpack",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.paper",
+      "classroom.book",
+      "classroom.pencil"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.paper",
+     "choices": [
+      "classroom.pencil",
+      "classroom.backpack",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.paper",
+      "classroom.book",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.pencil"
+    },
+    {
+     "type": "say",
+     "id": "classroom.paper"
+    },
+    {
+     "type": "sight",
+     "text": "is",
+     "choices": [
+      "can",
+      "is",
+      "do"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "you",
+     "choices": [
+      "it",
+      "you",
+      "and"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.student",
+     "choices": [
+      "hello.goodmorning",
+      "hello.nicetomeet",
+      "hello.student"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.goodmorning"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "hello.thankyou",
+      "hello.goodbye",
+      "hello.no",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "classroom.book",
+     "copy": false,
+     "tiles": [
+      "o",
+      "o",
+      "k",
+      "b"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.book",
+      "classroom.pencil",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.thankyou"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.book",
+      "classroom.paper",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.friends",
+     "choices": [
+      "hello.friends",
+      "hello.thankyou",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.paper",
+     "choices": [
+      "classroom.paper",
+      "classroom.book",
+      "classroom.pencil"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.name"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.book",
+      "classroom.paper",
+      "classroom.pencil"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.no",
+     "choices": [
+      "hello.no",
+      "hello.name",
+      "hello.friends"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.pencil",
+      "classroom.backpack",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.goodbye"
+    },
+    {
+     "type": "label",
+     "id": "hello.yes",
+     "choices": [
+      "hello.yes",
+      "hello.goodbye",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.friends"
+    },
+    {
+     "type": "label",
+     "id": "hello.hello",
+     "choices": [
+      "hello.teacher",
+      "hello.yes",
+      "hello.hello"
+     ]
+    }
+   ]
   },
   {
    "id": "classroom-2",
@@ -2114,7 +3494,281 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "classroom.paper",
+     "choices": [
+      "classroom.pencil",
+      "classroom.backpack",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.name",
+     "choices": [
+      "hello.yes",
+      "hello.hello",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.book",
+      "classroom.paper",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.book",
+      "classroom.paper",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.goodbye",
+      "hello.teacher",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "is",
+     "choices": [
+      "me",
+      "is",
+      "can"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.nicetomeet",
+     "choices": [
+      "hello.student",
+      "hello.mynameis",
+      "hello.nicetomeet"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.mynameis"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "classroom.ruler",
+      "classroom.chair",
+      "classroom.computer",
+      "classroom.scissors"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.computer",
+      "classroom.scissors",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.book",
+      "classroom.ruler",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.chair",
+     "choices": [
+      "classroom.book",
+      "classroom.chair",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.backpack",
+      "classroom.computer",
+      "classroom.scissors"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.ruler"
+    },
+    {
+     "type": "say",
+     "id": "classroom.chair"
+    },
+    {
+     "type": "sight",
+     "text": "you",
+     "choices": [
+      "the",
+      "she",
+      "you"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "my",
+     "choices": [
+      "we",
+      "big",
+      "my"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.student",
+     "choices": [
+      "hello.goodmorning",
+      "hello.nicetomeet",
+      "hello.student"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.goodmorning"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "hello.thankyou",
+      "hello.no",
+      "hello.teacher",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "classroom.ruler",
+     "copy": false,
+     "tiles": [
+      "r",
+      "u",
+      "l",
+      "r",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.ruler",
+      "classroom.backpack",
+      "classroom.scissors"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.hello"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.computer",
+      "classroom.ruler",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.yes",
+     "choices": [
+      "hello.yes",
+      "hello.friends",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.chair",
+     "choices": [
+      "classroom.chair",
+      "classroom.scissors",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.thankyou"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.ruler",
+      "classroom.scissors",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.goodbye",
+      "hello.thankyou",
+      "hello.teacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.paper",
+      "classroom.pencil",
+      "classroom.ruler"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.friends"
+    },
+    {
+     "type": "label",
+     "id": "hello.name",
+     "choices": [
+      "hello.teacher",
+      "hello.yes",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.no"
+    },
+    {
+     "type": "label",
+     "id": "hello.hello",
+     "choices": [
+      "hello.goodbye",
+      "hello.hello",
+      "hello.teacher"
+     ]
+    }
+   ]
   },
   {
    "id": "classroom-3",
@@ -2275,7 +3929,285 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.ruler",
+      "classroom.chair",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.yes",
+     "choices": [
+      "hello.teacher",
+      "hello.thankyou",
+      "hello.yes"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.thankyou",
+      "hello.no",
+      "hello.friends"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.chair",
+     "choices": [
+      "classroom.computer",
+      "classroom.pencil",
+      "classroom.chair"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.paper",
+      "classroom.scissors",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "you",
+     "choices": [
+      "it",
+      "you",
+      "a"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.nicetomeet",
+     "choices": [
+      "hello.nicetomeet",
+      "hello.mynameis",
+      "hello.goodmorning"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.student"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "classroom.computer",
+      "classroom.scissors",
+      "classroom.backpack",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.scissors",
+      "classroom.pencil",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.chair",
+      "classroom.paper",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.paper",
+      "classroom.chair",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.ruler",
+      "classroom.pencil",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.computer"
+    },
+    {
+     "type": "say",
+     "id": "classroom.backpack"
+    },
+    {
+     "type": "listen",
+     "id": "mix.mypencil",
+     "choices": [
+      "mix.mycomputer",
+      "mix.mypencil",
+      "mix.myteacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.myteacher",
+     "choices": [
+      "mix.mycomputer",
+      "mix.myteacher",
+      "mix.mypencil"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.seeruler",
+     "blank": "ruler",
+     "choices": [
+      "backpack",
+      "computer",
+      "ruler"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.mycomputer",
+     "tiles": [
+      "computer.",
+      "This",
+      "is",
+      "my"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.mypencil"
+    },
+    {
+     "type": "say",
+     "id": "mix.myteacher"
+    },
+    {
+     "type": "sight",
+     "text": "I",
+     "choices": [
+      "like",
+      "can",
+      "I"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "see",
+     "choices": [
+      "an",
+      "at",
+      "see"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "a",
+     "choices": [
+      "have",
+      "a",
+      "he"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.goodmorning",
+     "choices": [
+      "hello.mynameis",
+      "hello.goodmorning",
+      "hello.nicetomeet"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.mynameis"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "hello.yes",
+      "hello.teacher",
+      "hello.friends",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "classroom.chair",
+     "copy": false,
+     "tiles": [
+      "i",
+      "a",
+      "r",
+      "h",
+      "c"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "read",
+     "id": "classroom.paper",
+     "choices": [
+      "classroom.paper",
+      "classroom.backpack",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.friends"
+    },
+    {
+     "type": "listen",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.backpack",
+      "classroom.pencil",
+      "classroom.chair"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.hello",
+      "hello.teacher",
+      "hello.thankyou"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.chair",
+     "choices": [
+      "classroom.chair",
+      "classroom.ruler",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "hello.name"
+    }
+   ]
   },
   {
    "id": "directions-1",
@@ -2408,7 +4340,289 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.backpack",
+      "classroom.paper",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.goodbye",
+      "hello.thankyou",
+      "hello.friends"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.ruler",
+      "classroom.pencil",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.chair",
+      "classroom.backpack",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.chair",
+      "classroom.ruler",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "hello.hello",
+     "choices": [
+      "hello.thankyou",
+      "hello.hello",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.paper",
+     "choices": [
+      "classroom.pencil",
+      "classroom.book",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "see",
+     "choices": [
+      "you",
+      "see",
+      "help"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.seepencil",
+     "choices": [
+      "classroom.seepencil",
+      "classroom.seecomputer",
+      "classroom.mybook"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.mybook"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "directions.raisehand",
+      "directions.standup",
+      "directions.sitdown",
+      "directions.lineup"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.sitdown",
+     "choices": [
+      "directions.lineup",
+      "directions.sitdown",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.standup",
+     "choices": [
+      "directions.standup",
+      "directions.raisehand",
+      "directions.lineup"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.lineup",
+      "directions.standup",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.lineup",
+     "choices": [
+      "directions.lineup",
+      "directions.sitdown",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.standup"
+    },
+    {
+     "type": "say",
+     "id": "directions.raisehand"
+    },
+    {
+     "type": "listen",
+     "id": "mix.seebook",
+     "choices": [
+      "mix.seechair",
+      "mix.seebook",
+      "mix.seeruler"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.seechair",
+     "choices": [
+      "mix.seebook",
+      "mix.seechair",
+      "mix.seeruler"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.seeruler",
+     "blank": "ruler",
+     "choices": [
+      "backpack",
+      "ruler",
+      "computer"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.mycomputer",
+     "tiles": [
+      "computer.",
+      "is",
+      "This",
+      "my"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.seebook"
+    },
+    {
+     "type": "say",
+     "id": "mix.seechair"
+    },
+    {
+     "type": "sight",
+     "text": "I",
+     "choices": [
+      "I",
+      "am",
+      "we"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "I",
+     "choices": [
+      "an",
+      "am",
+      "I"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.seecomputer",
+     "choices": [
+      "classroom.mybook",
+      "classroom.seecomputer",
+      "classroom.mybackpack"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.mybackpack"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "classroom.ruler",
+      "classroom.scissors",
+      "classroom.chair",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "do",
+     "id": "directions.sitdown"
+    },
+    {
+     "type": "do",
+     "id": "directions.lineup"
+    },
+    {
+     "type": "read",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.standup",
+      "directions.sitdown",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.computer"
+    },
+    {
+     "type": "listen",
+     "id": "directions.standup",
+     "choices": [
+      "directions.raisehand",
+      "directions.sitdown",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.scissors",
+      "classroom.book",
+      "classroom.ruler"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.sitdown",
+     "choices": [
+      "directions.sitdown",
+      "directions.raisehand",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.pencil"
+    }
+   ]
   },
   {
    "id": "directions-2",
@@ -2559,7 +4773,298 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.standup",
+      "directions.raisehand",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.scissors",
+      "classroom.book",
+      "classroom.backpack"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.lineup",
+     "choices": [
+      "directions.raisehand",
+      "directions.lineup",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.thankyou",
+      "hello.yes",
+      "hello.no"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.sitdown",
+     "choices": [
+      "directions.standup",
+      "directions.sitdown",
+      "directions.lineup"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.chair",
+      "classroom.scissors",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.friends",
+     "choices": [
+      "hello.friends",
+      "hello.goodbye",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "a",
+     "choices": [
+      "have",
+      "like",
+      "a"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.mybook",
+     "choices": [
+      "classroom.seepencil",
+      "classroom.mybackpack",
+      "classroom.mybook"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.seepencil"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "directions.reading",
+      "directions.look",
+      "directions.listen",
+      "directions.write"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.look",
+     "choices": [
+      "directions.look",
+      "directions.sitdown",
+      "directions.reading"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.reading",
+     "choices": [
+      "directions.reading",
+      "directions.standup",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.listen",
+     "choices": [
+      "directions.raisehand",
+      "directions.listen",
+      "directions.reading"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.write",
+     "choices": [
+      "directions.look",
+      "directions.write",
+      "directions.standup"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.reading"
+    },
+    {
+     "type": "say",
+     "id": "directions.listen"
+    },
+    {
+     "type": "listen",
+     "id": "mix.mypencil",
+     "choices": [
+      "mix.mycomputer",
+      "mix.myteacher",
+      "mix.mypencil"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.seebook",
+     "choices": [
+      "mix.seeruler",
+      "mix.seebook",
+      "mix.seechair"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.seeruler",
+     "blank": "ruler",
+     "choices": [
+      "computer",
+      "backpack",
+      "ruler"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.myteacher",
+     "tiles": [
+      "is",
+      "teacher.",
+      "my",
+      "This"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.mypencil"
+    },
+    {
+     "type": "say",
+     "id": "mix.seebook"
+    },
+    {
+     "type": "sight",
+     "text": "a",
+     "choices": [
+      "your",
+      "she",
+      "a"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "see",
+     "choices": [
+      "can",
+      "do",
+      "see"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.mybackpack",
+     "choices": [
+      "classroom.seepencil",
+      "classroom.mybook",
+      "classroom.mybackpack"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.seecomputer"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "classroom.book",
+      "classroom.pencil",
+      "classroom.chair",
+      "classroom.ruler"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "directions.write",
+     "copy": false,
+     "tiles": [
+      "i",
+      "e",
+      "r",
+      "w",
+      "t"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "do",
+     "id": "directions.look"
+    },
+    {
+     "type": "do",
+     "id": "directions.write"
+    },
+    {
+     "type": "read",
+     "id": "directions.reading",
+     "choices": [
+      "directions.reading",
+      "directions.raisehand",
+      "directions.lineup"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.paper"
+    },
+    {
+     "type": "listen",
+     "id": "directions.reading",
+     "choices": [
+      "directions.raisehand",
+      "directions.reading",
+      "directions.look"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.pencil",
+      "classroom.backpack",
+      "classroom.chair"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.look",
+     "choices": [
+      "directions.look",
+      "directions.sitdown",
+      "directions.listen"
+     ]
+    }
+   ]
   },
   {
    "id": "directions-3",
@@ -2725,7 +5230,299 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.pencil",
+      "classroom.paper",
+      "classroom.ruler"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.computer",
+     "choices": [
+      "classroom.computer",
+      "classroom.scissors",
+      "classroom.ruler"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.look",
+     "choices": [
+      "directions.sitdown",
+      "directions.write",
+      "directions.look"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.write",
+     "choices": [
+      "directions.listen",
+      "directions.write",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.teacher",
+     "choices": [
+      "hello.teacher",
+      "hello.yes",
+      "hello.goodbye"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.listen",
+     "choices": [
+      "directions.listen",
+      "directions.reading",
+      "directions.look"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.no",
+     "choices": [
+      "hello.thankyou",
+      "hello.no",
+      "hello.hello"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "I",
+     "choices": [
+      "I",
+      "this",
+      "my"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.mybackpack",
+     "choices": [
+      "classroom.mybackpack",
+      "classroom.seecomputer",
+      "classroom.seepencil"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.seecomputer"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "directions.lineup",
+      "directions.reading",
+      "directions.standup",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.standup",
+     "choices": [
+      "directions.listen",
+      "directions.standup",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.lineup",
+     "choices": [
+      "directions.reading",
+      "directions.write",
+      "directions.lineup"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.listen",
+     "choices": [
+      "directions.write",
+      "directions.listen",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.reading",
+     "choices": [
+      "directions.listen",
+      "directions.lineup",
+      "directions.reading"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.lineup"
+    },
+    {
+     "type": "say",
+     "id": "directions.listen"
+    },
+    {
+     "type": "listen",
+     "id": "mix.listenteacher",
+     "choices": [
+      "mix.lookbook",
+      "mix.lookcomputer",
+      "mix.listenteacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.lookbook",
+     "choices": [
+      "mix.listenteacher",
+      "mix.lookbook",
+      "mix.lookcomputer"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.lookcomputer",
+     "blank": "computer",
+     "choices": [
+      "computer",
+      "chair",
+      "book"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.seechair",
+     "tiles": [
+      "see",
+      "I",
+      "chair.",
+      "a"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.listenteacher"
+    },
+    {
+     "type": "say",
+     "id": "mix.lookbook"
+    },
+    {
+     "type": "sight",
+     "text": "the",
+     "choices": [
+      "I",
+      "the",
+      "an"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "at",
+     "choices": [
+      "we",
+      "he",
+      "at"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "your",
+     "choices": [
+      "your",
+      "help",
+      "is"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.mybook",
+     "choices": [
+      "classroom.mybackpack",
+      "classroom.seepencil",
+      "classroom.mybook"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.seepencil"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "classroom.scissors",
+      "classroom.book",
+      "classroom.backpack",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "directions.look",
+     "copy": false,
+     "tiles": [
+      "o",
+      "k",
+      "o",
+      "l"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "do",
+     "id": "directions.lookboard"
+    },
+    {
+     "type": "do",
+     "id": "directions.writename"
+    },
+    {
+     "type": "listen",
+     "id": "mix.mycomputer",
+     "choices": [
+      "mix.mypencil",
+      "mix.myteacher",
+      "mix.mycomputer"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.seeruler",
+     "tiles": [
+      "ruler.",
+      "see",
+      "a",
+      "I"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.seeruler"
+    },
+    {
+     "type": "listen",
+     "id": "mix.myteacher",
+     "choices": [
+      "mix.myteacher",
+      "mix.mypencil",
+      "mix.mycomputer"
+     ]
+    }
+   ]
   },
   {
    "id": "numbers-1",
@@ -2876,7 +5673,303 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "directions.sitdown",
+     "choices": [
+      "directions.listen",
+      "directions.write",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.lineup",
+     "choices": [
+      "directions.listen",
+      "directions.lineup",
+      "directions.look"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.write",
+     "choices": [
+      "directions.look",
+      "directions.write",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.standup",
+     "choices": [
+      "directions.listen",
+      "directions.standup",
+      "directions.look"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.book",
+     "choices": [
+      "classroom.paper",
+      "classroom.pencil",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.backpack",
+     "choices": [
+      "classroom.book",
+      "classroom.backpack",
+      "classroom.pencil"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.write",
+      "directions.raisehand",
+      "directions.reading"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "your",
+     "choices": [
+      "have",
+      "go",
+      "your"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.closebook",
+     "choices": [
+      "directions.closebook",
+      "directions.lookboard",
+      "directions.writename"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.openbook"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "numbers.three",
+      "numbers.one",
+      "numbers.four",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.five",
+     "choices": [
+      "numbers.one",
+      "numbers.three",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.one",
+     "choices": [
+      "numbers.three",
+      "numbers.two",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.four",
+     "choices": [
+      "numbers.four",
+      "numbers.two",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.five",
+      "numbers.three",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.one"
+    },
+    {
+     "type": "say",
+     "id": "numbers.four"
+    },
+    {
+     "type": "listen",
+     "id": "mix.lookcomputer",
+     "choices": [
+      "mix.listenteacher",
+      "mix.lookbook",
+      "mix.lookcomputer"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.listenteacher",
+     "choices": [
+      "mix.lookbook",
+      "mix.lookcomputer",
+      "mix.listenteacher"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.lookbook",
+     "blank": "book",
+     "choices": [
+      "hand",
+      "book",
+      "computer"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.mycomputer",
+     "tiles": [
+      "computer.",
+      "This",
+      "my",
+      "is"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.lookcomputer"
+    },
+    {
+     "type": "say",
+     "id": "mix.listenteacher"
+    },
+    {
+     "type": "sight",
+     "text": "the",
+     "choices": [
+      "me",
+      "can",
+      "the"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "the",
+     "choices": [
+      "the",
+      "a",
+      "in"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.writename",
+     "choices": [
+      "directions.lookboard",
+      "directions.openbook",
+      "directions.writename"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.openbook"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "directions.raisehand",
+      "directions.look",
+      "directions.sitdown",
+      "directions.write"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.two",
+     "copy": false,
+     "tiles": [
+      "t",
+      "o",
+      "w"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.seechair",
+     "choices": [
+      "mix.seeruler",
+      "mix.seebook",
+      "mix.seechair"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.seebook",
+     "tiles": [
+      "see",
+      "I",
+      "a",
+      "book."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.seebook"
+    },
+    {
+     "type": "listen",
+     "id": "mix.mypencil",
+     "choices": [
+      "mix.mypencil",
+      "mix.mycomputer",
+      "mix.myteacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.two",
+     "choices": [
+      "numbers.three",
+      "numbers.two",
+      "numbers.four"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.standup"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.two",
+     "choices": [
+      "numbers.four",
+      "numbers.two",
+      "numbers.three"
+     ]
+    }
+   ]
   },
   {
    "id": "numbers-2",
@@ -3026,7 +6119,305 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "numbers.four",
+     "choices": [
+      "numbers.one",
+      "numbers.four",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.five",
+     "choices": [
+      "numbers.five",
+      "numbers.four",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.reading",
+     "choices": [
+      "directions.reading",
+      "directions.write",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.write",
+     "choices": [
+      "directions.write",
+      "directions.listen",
+      "directions.reading"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.five",
+      "numbers.three",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "classroom.chair",
+     "choices": [
+      "classroom.paper",
+      "classroom.ruler",
+      "classroom.chair"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.chair",
+      "classroom.ruler",
+      "classroom.book"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "at",
+     "choices": [
+      "at",
+      "see",
+      "have"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.lookboard",
+     "choices": [
+      "directions.lookboard",
+      "directions.openbook",
+      "directions.writename"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.closebook"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "numbers.seven",
+      "numbers.ten",
+      "numbers.six",
+      "numbers.nine"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.six",
+     "choices": [
+      "numbers.six",
+      "numbers.seven",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.ten",
+     "choices": [
+      "numbers.one",
+      "numbers.eight",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.seven",
+     "choices": [
+      "numbers.ten",
+      "numbers.seven",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.nine",
+     "choices": [
+      "numbers.six",
+      "numbers.nine",
+      "numbers.seven"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.ten"
+    },
+    {
+     "type": "say",
+     "id": "numbers.seven"
+    },
+    {
+     "type": "listen",
+     "id": "mix.lookcomputer",
+     "choices": [
+      "mix.listenteacher",
+      "mix.lookbook",
+      "mix.lookcomputer"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.lookbook",
+     "choices": [
+      "mix.lookbook",
+      "mix.listenteacher",
+      "mix.lookcomputer"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.myteacher",
+     "blank": "teacher",
+     "choices": [
+      "teacher",
+      "book",
+      "pencil"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.seechair",
+     "tiles": [
+      "I",
+      "a",
+      "see",
+      "chair."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.lookcomputer"
+    },
+    {
+     "type": "say",
+     "id": "mix.lookbook"
+    },
+    {
+     "type": "sight",
+     "text": "at",
+     "choices": [
+      "at",
+      "she",
+      "is"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "at",
+     "choices": [
+      "where",
+      "at",
+      "in"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.openbook",
+     "choices": [
+      "directions.lookboard",
+      "directions.writename",
+      "directions.openbook"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.lookboard"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "directions.raisehand",
+      "directions.listen",
+      "directions.look",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.eight",
+     "copy": false,
+     "tiles": [
+      "t",
+      "h",
+      "g",
+      "i",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.listenteacher",
+     "choices": [
+      "mix.lookcomputer",
+      "mix.listenteacher",
+      "mix.lookbook"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.mycomputer",
+     "tiles": [
+      "is",
+      "my",
+      "This",
+      "computer."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.mycomputer"
+    },
+    {
+     "type": "listen",
+     "id": "mix.seeruler",
+     "choices": [
+      "mix.seebook",
+      "mix.seechair",
+      "mix.seeruler"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.eight",
+     "choices": [
+      "numbers.eight",
+      "numbers.seven",
+      "numbers.nine"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.sitdown"
+    },
+    {
+     "type": "listen",
+     "id": "numbers.nine",
+     "choices": [
+      "numbers.five",
+      "numbers.nine",
+      "numbers.one"
+     ]
+    }
+   ]
   },
   {
    "id": "numbers-3",
@@ -3184,7 +6575,305 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "numbers.six",
+     "choices": [
+      "numbers.one",
+      "numbers.six",
+      "numbers.eight"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.lineup",
+      "directions.raisehand",
+      "directions.look"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.eight",
+     "choices": [
+      "numbers.ten",
+      "numbers.eight",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "classroom.paper",
+     "choices": [
+      "classroom.computer",
+      "classroom.chair",
+      "classroom.paper"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.scissors",
+     "choices": [
+      "classroom.book",
+      "classroom.scissors",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.reading",
+     "choices": [
+      "directions.reading",
+      "directions.raisehand",
+      "directions.sitdown"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.seven",
+     "choices": [
+      "numbers.four",
+      "numbers.eight",
+      "numbers.seven"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "your",
+     "choices": [
+      "where",
+      "your",
+      "do"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.closebook",
+     "choices": [
+      "directions.closebook",
+      "directions.openbook",
+      "directions.lookboard"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.writename"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "numbers.eight",
+      "numbers.one",
+      "numbers.two",
+      "numbers.six"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.two",
+     "choices": [
+      "numbers.seven",
+      "numbers.two",
+      "numbers.eight"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.six",
+     "choices": [
+      "numbers.seven",
+      "numbers.ten",
+      "numbers.six"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.one",
+     "choices": [
+      "numbers.one",
+      "numbers.ten",
+      "numbers.eight"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.eight",
+     "choices": [
+      "numbers.two",
+      "numbers.eight",
+      "numbers.four"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.six"
+    },
+    {
+     "type": "say",
+     "id": "numbers.one"
+    },
+    {
+     "type": "listen",
+     "id": "mix.sixpencils",
+     "choices": [
+      "mix.fourbooks",
+      "mix.eightapples",
+      "mix.sixpencils"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.eightapples",
+     "choices": [
+      "mix.sixpencils",
+      "mix.fourbooks",
+      "mix.eightapples"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.twochairs",
+     "blank": "two",
+     "choices": [
+      "six",
+      "two",
+      "nine"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.fourbooks",
+     "tiles": [
+      "I",
+      "four",
+      "have",
+      "books."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.sixpencils"
+    },
+    {
+     "type": "say",
+     "id": "mix.eightapples"
+    },
+    {
+     "type": "sight",
+     "text": "have",
+     "choices": [
+      "have",
+      "see",
+      "it"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "and",
+     "choices": [
+      "she",
+      "big",
+      "and"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "we",
+     "choices": [
+      "we",
+      "this",
+      "at"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.openbook",
+     "choices": [
+      "directions.closebook",
+      "directions.lookboard",
+      "directions.openbook"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "classroom.seecomputer"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "directions.look",
+      "directions.write",
+      "directions.standup",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "numbers.three",
+     "copy": false,
+     "tiles": [
+      "h",
+      "r",
+      "e",
+      "e",
+      "t"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.lookcomputer",
+     "choices": [
+      "mix.listenteacher",
+      "mix.lookbook",
+      "mix.lookcomputer"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.myteacher",
+     "tiles": [
+      "my",
+      "is",
+      "This",
+      "teacher."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.myteacher"
+    },
+    {
+     "type": "listen",
+     "id": "mix.seechair",
+     "choices": [
+      "mix.seebook",
+      "mix.seechair",
+      "mix.seeruler"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.nine",
+     "choices": [
+      "numbers.six",
+      "numbers.four",
+      "numbers.nine"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "directions.lineup"
+    }
+   ]
   },
   {
    "id": "colors-1",
@@ -3323,7 +7012,312 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "directions.lineup",
+     "choices": [
+      "directions.lineup",
+      "directions.sitdown",
+      "directions.write"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.four",
+     "choices": [
+      "numbers.nine",
+      "numbers.six",
+      "numbers.four"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.five",
+     "choices": [
+      "numbers.five",
+      "numbers.two",
+      "numbers.eight"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.yes",
+     "choices": [
+      "hello.yes",
+      "hello.hello",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.four",
+      "numbers.three",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.two",
+     "choices": [
+      "numbers.four",
+      "numbers.two",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.ten",
+     "choices": [
+      "numbers.three",
+      "numbers.ten",
+      "numbers.six"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.raisehand",
+     "choices": [
+      "directions.write",
+      "directions.listen",
+      "directions.raisehand"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "we",
+     "choices": [
+      "we",
+      "are",
+      "is"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.fiveapples",
+     "choices": [
+      "numbers.onebackpack",
+      "numbers.threepencils",
+      "numbers.fiveapples"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.threepencils"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "numbers.seven",
+      "colors.blue",
+      "colors.green",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.blue",
+     "choices": [
+      "colors.red",
+      "colors.yellow",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.green",
+     "choices": [
+      "hello.goodbye",
+      "colors.blue",
+      "colors.green"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.blue",
+      "colors.yellow",
+      "colors.red"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.red",
+     "choices": [
+      "colors.red",
+      "colors.blue",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.green"
+    },
+    {
+     "type": "say",
+     "id": "colors.yellow"
+    },
+    {
+     "type": "listen",
+     "id": "mix.twochairs",
+     "choices": [
+      "mix.sixpencils",
+      "mix.eightapples",
+      "mix.twochairs"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.fourbooks",
+     "choices": [
+      "mix.fourbooks",
+      "mix.twochairs",
+      "mix.eightapples"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.eightapples",
+     "blank": "eight",
+     "choices": [
+      "five",
+      "three",
+      "eight"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.sixpencils",
+     "tiles": [
+      "six",
+      "pencils.",
+      "We",
+      "have"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.twochairs"
+    },
+    {
+     "type": "say",
+     "id": "mix.fourbooks"
+    },
+    {
+     "type": "sight",
+     "text": "have",
+     "choices": [
+      "the",
+      "have",
+      "my"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "have",
+     "choices": [
+      "a",
+      "have",
+      "am"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.twobooks",
+     "choices": [
+      "numbers.twobooks",
+      "numbers.onebackpack",
+      "numbers.fiveapples"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.onebackpack"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "numbers.ten",
+      "numbers.seven",
+      "numbers.nine",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "colors.red",
+     "copy": false,
+     "tiles": [
+      "r",
+      "d",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.lookbook",
+     "choices": [
+      "mix.listenteacher",
+      "mix.lookbook",
+      "mix.lookcomputer"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.mypencil",
+     "tiles": [
+      "pencil.",
+      "This",
+      "is",
+      "my"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.mypencil"
+    },
+    {
+     "type": "listen",
+     "id": "mix.listenteacher",
+     "choices": [
+      "mix.listenteacher",
+      "mix.lookbook",
+      "mix.lookcomputer"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.blue",
+      "colors.red",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.three"
+    },
+    {
+     "type": "listen",
+     "id": "colors.red",
+     "choices": [
+      "colors.red",
+      "colors.yellow",
+      "colors.blue"
+     ]
+    }
+   ]
   },
   {
    "id": "colors-2",
@@ -3466,7 +7460,315 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "numbers.nine",
+     "choices": [
+      "numbers.eight",
+      "numbers.nine",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.listen",
+     "choices": [
+      "directions.write",
+      "directions.lineup",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.red",
+     "choices": [
+      "colors.red",
+      "colors.blue",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "hello.thankyou",
+     "choices": [
+      "hello.thankyou",
+      "hello.hello",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.look",
+     "choices": [
+      "directions.lineup",
+      "directions.write",
+      "directions.look"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.green",
+     "choices": [
+      "colors.blue",
+      "classroom.ruler",
+      "colors.green"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.eight",
+     "choices": [
+      "numbers.three",
+      "numbers.eight",
+      "numbers.two"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.blue",
+     "choices": [
+      "colors.blue",
+      "colors.red",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "and",
+     "choices": [
+      "help",
+      "little",
+      "and"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.fiveapples",
+     "choices": [
+      "numbers.onebackpack",
+      "numbers.twobooks",
+      "numbers.fiveapples"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.twobooks"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "colors.purple",
+      "numbers.four",
+      "colors.orange",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.white",
+     "choices": [
+      "colors.purple",
+      "colors.white",
+      "colors.green"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.purple",
+     "choices": [
+      "colors.yellow",
+      "colors.purple",
+      "colors.red"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.black",
+     "choices": [
+      "colors.white",
+      "colors.black",
+      "colors.green"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.orange",
+     "choices": [
+      "colors.black",
+      "colors.orange",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.purple"
+    },
+    {
+     "type": "say",
+     "id": "colors.black"
+    },
+    {
+     "type": "listen",
+     "id": "mix.fourbooks",
+     "choices": [
+      "mix.twochairs",
+      "mix.fourbooks",
+      "mix.eightapples"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.twochairs",
+     "choices": [
+      "mix.twochairs",
+      "mix.fourbooks",
+      "mix.sixpencils"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.sixpencils",
+     "blank": "six",
+     "choices": [
+      "six",
+      "two",
+      "ten"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.eightapples",
+     "tiles": [
+      "I",
+      "eight",
+      "apples.",
+      "see"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.fourbooks"
+    },
+    {
+     "type": "say",
+     "id": "mix.twochairs"
+    },
+    {
+     "type": "sight",
+     "text": "we",
+     "choices": [
+      "your",
+      "I",
+      "we"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "we",
+     "choices": [
+      "little",
+      "we",
+      "is"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.threepencils",
+     "choices": [
+      "numbers.onebackpack",
+      "numbers.twobooks",
+      "numbers.threepencils"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.onebackpack"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "numbers.eight",
+      "numbers.five",
+      "numbers.two",
+      "numbers.seven"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "colors.orange",
+     "copy": false,
+     "tiles": [
+      "e",
+      "r",
+      "a",
+      "g",
+      "n",
+      "o"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.seechair",
+     "choices": [
+      "mix.seebook",
+      "mix.seeruler",
+      "mix.seechair"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.seebook",
+     "tiles": [
+      "I",
+      "a",
+      "see",
+      "book."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.seebook"
+    },
+    {
+     "type": "listen",
+     "id": "mix.lookbook",
+     "choices": [
+      "mix.lookbook",
+      "mix.lookcomputer",
+      "mix.listenteacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.black",
+     "choices": [
+      "colors.black",
+      "colors.green",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.six"
+    },
+    {
+     "type": "listen",
+     "id": "colors.orange",
+     "choices": [
+      "colors.white",
+      "colors.purple",
+      "colors.orange"
+     ]
+    }
+   ]
   },
   {
    "id": "colors-3",
@@ -3628,7 +7930,312 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "numbers.five",
+     "choices": [
+      "numbers.eight",
+      "numbers.ten",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "hello.goodbye",
+     "choices": [
+      "hello.goodbye",
+      "hello.friends",
+      "hello.name"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.ten",
+     "choices": [
+      "numbers.three",
+      "numbers.two",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.black",
+     "choices": [
+      "colors.blue",
+      "colors.green",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.purple",
+     "choices": [
+      "colors.white",
+      "colors.purple",
+      "colors.red"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.white",
+     "choices": [
+      "colors.purple",
+      "colors.green",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.sitdown",
+     "choices": [
+      "directions.sitdown",
+      "directions.listen",
+      "directions.write"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "directions.write",
+     "choices": [
+      "directions.write",
+      "directions.raisehand",
+      "directions.lineup"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "and",
+     "choices": [
+      "you",
+      "and",
+      "big"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.twobooks",
+     "choices": [
+      "numbers.threepencils",
+      "numbers.onebackpack",
+      "numbers.twobooks"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.onebackpack"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "colors.red",
+      "numbers.three",
+      "colors.yellow",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.yellow",
+      "colors.blue",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.blue",
+     "choices": [
+      "colors.white",
+      "colors.blue",
+      "colors.orange"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.white",
+     "choices": [
+      "colors.white",
+      "colors.green",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.red",
+     "choices": [
+      "colors.white",
+      "colors.red",
+      "colors.purple"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.blue"
+    },
+    {
+     "type": "say",
+     "id": "colors.white"
+    },
+    {
+     "type": "listen",
+     "id": "mix.books4blue",
+     "choices": [
+      "mix.books1red",
+      "mix.books3red",
+      "mix.books4blue"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.books2yellow",
+     "choices": [
+      "mix.books2yellow",
+      "mix.books3red",
+      "mix.books3black"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.books3red",
+     "blank": "three",
+     "choices": [
+      "three",
+      "one",
+      "five"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.books1red",
+     "tiles": [
+      "book",
+      "red",
+      "one"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books4blue"
+    },
+    {
+     "type": "say",
+     "id": "mix.books2yellow"
+    },
+    {
+     "type": "sight",
+     "text": "it",
+     "choices": [
+      "you",
+      "it",
+      "big"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "an",
+     "choices": [
+      "an",
+      "the",
+      "we"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "are",
+     "choices": [
+      "are",
+      "my",
+      "want"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.fiveapples",
+     "choices": [
+      "numbers.threepencils",
+      "numbers.onebackpack",
+      "numbers.fiveapples"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.threepencils"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "numbers.seven",
+      "numbers.nine",
+      "numbers.four",
+      "numbers.one"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "colors.green",
+     "copy": false,
+     "tiles": [
+      "g",
+      "e",
+      "r",
+      "e",
+      "n"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.books3black",
+     "choices": [
+      "mix.books1red",
+      "mix.books3black",
+      "mix.books2yellow"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.books1blue",
+     "tiles": [
+      "book",
+      "one",
+      "blue"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books1blue"
+    },
+    {
+     "type": "listen",
+     "id": "mix.eightapples",
+     "choices": [
+      "mix.eightapples",
+      "mix.twochairs",
+      "mix.sixpencils"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.black",
+     "choices": [
+      "colors.white",
+      "colors.black",
+      "colors.green"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.ten"
+    }
+   ]
   },
   {
    "id": "family-1",
@@ -3773,7 +8380,313 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.purple",
+      "colors.red",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.orange",
+     "choices": [
+      "colors.white",
+      "colors.orange",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "numbers.one",
+     "choices": [
+      "numbers.one",
+      "numbers.two",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.black",
+     "choices": [
+      "colors.green",
+      "colors.black",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.pencil",
+     "choices": [
+      "classroom.computer",
+      "classroom.pencil",
+      "classroom.chair"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.green",
+     "choices": [
+      "colors.green",
+      "colors.white",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.two",
+      "numbers.three",
+      "numbers.seven"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.purple",
+     "choices": [
+      "colors.white",
+      "colors.purple",
+      "colors.orange"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "are",
+     "choices": [
+      "are",
+      "my",
+      "is"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.orangeball",
+     "choices": [
+      "colors.yellowbus",
+      "colors.bluebooks",
+      "colors.orangeball"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.greenfrog"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "family.sister",
+      "family.father",
+      "family.brother",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.sister",
+     "choices": [
+      "family.brother",
+      "family.father",
+      "family.sister"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.father",
+     "choices": [
+      "family.sister",
+      "family.father",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.brother",
+     "choices": [
+      "family.mother",
+      "family.father",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.mother",
+     "choices": [
+      "family.father",
+      "family.brother",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.father"
+    },
+    {
+     "type": "say",
+     "id": "family.brother"
+    },
+    {
+     "type": "listen",
+     "id": "mix.books3black",
+     "choices": [
+      "mix.books3red",
+      "mix.books4blue",
+      "mix.books3black"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.books3red",
+     "choices": [
+      "mix.books1red",
+      "mix.books2yellow",
+      "mix.books3red"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.books1red",
+     "blank": "red",
+     "choices": [
+      "blue",
+      "white",
+      "red"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.books1blue",
+     "tiles": [
+      "book",
+      "blue",
+      "one"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books3black"
+    },
+    {
+     "type": "say",
+     "id": "mix.books3red"
+    },
+    {
+     "type": "sight",
+     "text": "an",
+     "choices": [
+      "an",
+      "I",
+      "where"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "an",
+     "choices": [
+      "you",
+      "where",
+      "an"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.bluebooks",
+     "choices": [
+      "colors.orangeball",
+      "colors.bluebooks",
+      "colors.greenfrog"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.yellowbus"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "colors.white",
+      "colors.orange",
+      "colors.purple",
+      "numbers.five"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "family.mother",
+     "copy": false,
+     "tiles": [
+      "m",
+      "h",
+      "r",
+      "t",
+      "o",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.books2yellow",
+     "choices": [
+      "mix.books2yellow",
+      "mix.books1red",
+      "mix.books4blue"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.books4blue",
+     "tiles": [
+      "four",
+      "books",
+      "blue"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books4blue"
+    },
+    {
+     "type": "listen",
+     "id": "mix.sixpencils",
+     "choices": [
+      "mix.sixpencils",
+      "mix.fourbooks",
+      "mix.twochairs"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.sister",
+     "choices": [
+      "family.sister",
+      "family.father",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.white"
+    },
+    {
+     "type": "listen",
+     "id": "family.father",
+     "choices": [
+      "family.sister",
+      "family.father",
+      "family.brother"
+     ]
+    }
+   ]
   },
   {
    "id": "family-2",
@@ -3914,7 +8827,311 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "numbers.six",
+     "choices": [
+      "numbers.six",
+      "numbers.one",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.sister",
+     "choices": [
+      "family.mother",
+      "family.sister",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.brother",
+     "choices": [
+      "family.brother",
+      "family.sister",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.mother",
+     "choices": [
+      "family.mother",
+      "family.brother",
+      "family.sister"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.eight",
+     "choices": [
+      "numbers.four",
+      "numbers.eight",
+      "numbers.two"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.orange",
+     "choices": [
+      "colors.orange",
+      "colors.white",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.purple",
+     "choices": [
+      "colors.purple",
+      "colors.red",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.chair",
+     "choices": [
+      "classroom.pencil",
+      "classroom.chair",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "it",
+     "choices": [
+      "the",
+      "you",
+      "it"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.yellowbus",
+     "choices": [
+      "colors.orangeball",
+      "colors.yellowbus",
+      "colors.bluebooks"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.bluebooks"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "family.family",
+      "family.grandfather",
+      "family.grandmother",
+      "family.baby"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.baby",
+     "choices": [
+      "family.baby",
+      "family.family",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.family",
+     "choices": [
+      "family.baby",
+      "family.father",
+      "family.family"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.grandmother",
+     "choices": [
+      "family.family",
+      "family.grandmother",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.grandfather",
+     "choices": [
+      "family.baby",
+      "family.family",
+      "family.grandfather"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.family"
+    },
+    {
+     "type": "say",
+     "id": "family.grandmother"
+    },
+    {
+     "type": "listen",
+     "id": "mix.books1red",
+     "choices": [
+      "mix.books3black",
+      "mix.books1blue",
+      "mix.books1red"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.books3red",
+     "choices": [
+      "mix.books1blue",
+      "mix.books3red",
+      "mix.books2yellow"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.books1blue",
+     "blank": "blue",
+     "choices": [
+      "yellow",
+      "black",
+      "blue"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.books3black",
+     "tiles": [
+      "books",
+      "black",
+      "three"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books1red"
+    },
+    {
+     "type": "say",
+     "id": "mix.books3red"
+    },
+    {
+     "type": "sight",
+     "text": "are",
+     "choices": [
+      "see",
+      "have",
+      "are"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "it",
+     "choices": [
+      "you",
+      "go",
+      "it"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.orangeball",
+     "choices": [
+      "colors.orangeball",
+      "colors.yellowbus",
+      "colors.greenfrog"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.greenfrog"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "numbers.two",
+      "colors.blue",
+      "colors.yellow",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "family.baby",
+     "copy": false,
+     "tiles": [
+      "b",
+      "a",
+      "y",
+      "b"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.books2yellow",
+     "choices": [
+      "mix.books2yellow",
+      "mix.books1red",
+      "mix.books3black"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.books4blue",
+     "tiles": [
+      "books",
+      "four",
+      "blue"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books4blue"
+    },
+    {
+     "type": "listen",
+     "id": "mix.sixpencils",
+     "choices": [
+      "mix.twochairs",
+      "mix.eightapples",
+      "mix.sixpencils"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.family",
+     "choices": [
+      "family.sister",
+      "family.family",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.red"
+    },
+    {
+     "type": "listen",
+     "id": "family.grandfather",
+     "choices": [
+      "family.baby",
+      "family.grandfather",
+      "family.father"
+     ]
+    }
+   ]
   },
   {
    "id": "family-3",
@@ -4075,7 +9292,314 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "family.grandmother",
+     "choices": [
+      "family.sister",
+      "family.grandmother",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "classroom.ruler",
+     "choices": [
+      "classroom.ruler",
+      "classroom.backpack",
+      "classroom.computer"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.green",
+     "choices": [
+      "colors.white",
+      "colors.green",
+      "colors.purple"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.grandfather",
+     "choices": [
+      "family.grandfather",
+      "family.grandmother",
+      "family.father"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.nine",
+     "choices": [
+      "numbers.four",
+      "numbers.nine",
+      "numbers.ten"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.black",
+     "choices": [
+      "colors.green",
+      "colors.white",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.baby",
+     "choices": [
+      "family.mother",
+      "family.father",
+      "family.baby"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "numbers.four",
+     "choices": [
+      "numbers.five",
+      "numbers.four",
+      "numbers.two"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "have",
+     "choices": [
+      "see",
+      "have",
+      "big"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "colors.orangeball",
+     "choices": [
+      "colors.greenfrog",
+      "colors.bluebooks",
+      "colors.orangeball"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.bluebooks"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "family.grandmother",
+      "family.father",
+      "family.sister",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.sister",
+     "choices": [
+      "family.mother",
+      "family.sister",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.father",
+     "choices": [
+      "family.sister",
+      "family.family",
+      "family.father"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.grandmother",
+     "choices": [
+      "family.grandmother",
+      "family.baby",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.mother",
+     "choices": [
+      "family.family",
+      "family.grandfather",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.father"
+    },
+    {
+     "type": "say",
+     "id": "family.grandmother"
+    },
+    {
+     "type": "listen",
+     "id": "mix.mygrandmother",
+     "choices": [
+      "mix.myfather",
+      "mix.lovegrandfather",
+      "mix.mygrandmother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.lovegrandfather",
+     "choices": [
+      "mix.mygrandmother",
+      "mix.myfather",
+      "mix.lovegrandfather"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.myfather",
+     "blank": "father",
+     "choices": [
+      "mother",
+      "sister",
+      "father"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.books1red",
+     "tiles": [
+      "red",
+      "one",
+      "book"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.mygrandmother"
+    },
+    {
+     "type": "say",
+     "id": "mix.lovegrandfather"
+    },
+    {
+     "type": "sight",
+     "text": "this",
+     "choices": [
+      "can",
+      "in",
+      "this"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "he",
+     "choices": [
+      "am",
+      "see",
+      "he"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "she",
+     "choices": [
+      "it",
+      "a",
+      "she"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.greenfrog",
+     "choices": [
+      "colors.greenfrog",
+      "colors.yellowbus",
+      "colors.bluebooks"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.yellowbus"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "numbers.eight",
+      "colors.green",
+      "colors.white",
+      "colors.purple"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "family.brother",
+     "copy": false,
+     "tiles": [
+      "h",
+      "b",
+      "r",
+      "o",
+      "r",
+      "e",
+      "t"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.books2yellow",
+     "choices": [
+      "mix.books1red",
+      "mix.books4blue",
+      "mix.books2yellow"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.books1blue",
+     "tiles": [
+      "book",
+      "blue",
+      "one"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books1blue"
+    },
+    {
+     "type": "listen",
+     "id": "mix.books3black",
+     "choices": [
+      "mix.books2yellow",
+      "mix.books1red",
+      "mix.books3black"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.baby",
+     "choices": [
+      "family.baby",
+      "family.family",
+      "family.grandmother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "colors.orange"
+    }
+   ]
   },
   {
    "id": "body-1",
@@ -4213,7 +9737,311 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "family.grandfather",
+     "choices": [
+      "family.grandmother",
+      "family.family",
+      "family.grandfather"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.mother",
+     "choices": [
+      "family.mother",
+      "family.sister",
+      "family.father"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "directions.standup",
+     "choices": [
+      "directions.standup",
+      "directions.sitdown",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.sister",
+     "choices": [
+      "family.sister",
+      "family.baby",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.red",
+      "colors.blue",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.brother",
+     "choices": [
+      "family.sister",
+      "family.brother",
+      "family.baby"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.family",
+     "choices": [
+      "family.family",
+      "family.baby",
+      "family.sister"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.blue",
+     "choices": [
+      "colors.blue",
+      "colors.white",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "he",
+     "choices": [
+      "my",
+      "big",
+      "he"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.mymother",
+     "choices": [
+      "family.lovefamily",
+      "family.hebrother",
+      "family.mymother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.shesister"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "body.hand",
+      "body.ear",
+      "body.foot",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.eye",
+     "choices": [
+      "body.hand",
+      "body.eye",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.ear",
+     "choices": [
+      "body.ear",
+      "body.hand",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.hand",
+     "choices": [
+      "body.foot",
+      "body.eye",
+      "body.hand"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.foot",
+     "choices": [
+      "body.foot",
+      "body.eye",
+      "body.ear"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.ear"
+    },
+    {
+     "type": "say",
+     "id": "body.hand"
+    },
+    {
+     "type": "listen",
+     "id": "mix.myfather",
+     "choices": [
+      "mix.myfather",
+      "mix.mygrandmother",
+      "mix.lovegrandfather"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.lovegrandfather",
+     "choices": [
+      "mix.lovegrandfather",
+      "mix.myfather",
+      "mix.mygrandmother"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.mygrandmother",
+     "blank": "grandmother",
+     "choices": [
+      "grandmother",
+      "baby",
+      "brother"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.books3black",
+     "tiles": [
+      "black",
+      "three",
+      "books"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.myfather"
+    },
+    {
+     "type": "say",
+     "id": "mix.lovegrandfather"
+    },
+    {
+     "type": "sight",
+     "text": "this",
+     "choices": [
+      "see",
+      "me",
+      "this"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "this",
+     "choices": [
+      "where",
+      "this",
+      "am"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.hebrother",
+     "choices": [
+      "family.mymother",
+      "family.shesister",
+      "family.hebrother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.lovefamily"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "family.brother",
+      "family.baby",
+      "family.grandfather",
+      "family.family"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "body.eye",
+     "copy": false,
+     "tiles": [
+      "y",
+      "e",
+      "e"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.twochairs",
+     "choices": [
+      "mix.sixpencils",
+      "mix.fourbooks",
+      "mix.twochairs"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.fourbooks",
+     "tiles": [
+      "have",
+      "books.",
+      "four",
+      "I"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.fourbooks"
+    },
+    {
+     "type": "listen",
+     "id": "mix.books2yellow",
+     "choices": [
+      "mix.books1red",
+      "mix.books4blue",
+      "mix.books2yellow"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.hand",
+     "choices": [
+      "body.hand",
+      "body.ear",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.grandfather"
+    },
+    {
+     "type": "listen",
+     "id": "body.foot",
+     "choices": [
+      "body.ear",
+      "body.eye",
+      "body.foot"
+     ]
+    }
+   ]
   },
   {
    "id": "body-2",
@@ -4355,7 +10183,311 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "body.foot",
+     "choices": [
+      "body.hand",
+      "body.ear",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.white",
+     "choices": [
+      "colors.orange",
+      "colors.white",
+      "colors.purple"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "colors.purple",
+     "choices": [
+      "colors.yellow",
+      "colors.purple",
+      "colors.red"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.eye",
+     "choices": [
+      "body.ear",
+      "body.eye",
+      "body.hand"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.ear",
+     "choices": [
+      "body.eye",
+      "body.hand",
+      "body.ear"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.family",
+     "choices": [
+      "family.baby",
+      "family.brother",
+      "family.family"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "directions.reading",
+     "choices": [
+      "directions.standup",
+      "directions.look",
+      "directions.reading"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.baby",
+     "choices": [
+      "family.grandmother",
+      "family.baby",
+      "family.father"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "she",
+     "choices": [
+      "she",
+      "am",
+      "where"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.shesister",
+     "choices": [
+      "family.shesister",
+      "family.lovefamily",
+      "family.hebrother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.mymother"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "body.sick",
+      "body.foot",
+      "body.ear",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.sick",
+     "choices": [
+      "body.happy",
+      "body.sick",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.happy",
+     "choices": [
+      "body.ear",
+      "body.sad",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.tired",
+     "choices": [
+      "body.ear",
+      "body.foot",
+      "body.tired"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.sad",
+     "choices": [
+      "body.ear",
+      "body.sad",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.happy"
+    },
+    {
+     "type": "say",
+     "id": "body.tired"
+    },
+    {
+     "type": "listen",
+     "id": "mix.myfather",
+     "choices": [
+      "mix.mygrandmother",
+      "mix.lovegrandfather",
+      "mix.myfather"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.mygrandmother",
+     "choices": [
+      "mix.lovegrandfather",
+      "mix.myfather",
+      "mix.mygrandmother"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.lovegrandfather",
+     "blank": "grandfather",
+     "choices": [
+      "mother",
+      "grandfather",
+      "sister"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.books1red",
+     "tiles": [
+      "book",
+      "red",
+      "one"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.myfather"
+    },
+    {
+     "type": "say",
+     "id": "mix.mygrandmother"
+    },
+    {
+     "type": "sight",
+     "text": "he",
+     "choices": [
+      "want",
+      "he",
+      "at"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "he",
+     "choices": [
+      "are",
+      "he",
+      "little"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.lovefamily",
+     "choices": [
+      "family.hebrother",
+      "family.mymother",
+      "family.lovefamily"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.hebrother"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "colors.red",
+      "family.baby",
+      "family.brother",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "body.sad",
+     "copy": false,
+     "tiles": [
+      "s",
+      "a",
+      "d"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.books3red",
+     "choices": [
+      "mix.books3red",
+      "mix.books3black",
+      "mix.books1blue"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.eightapples",
+     "tiles": [
+      "eight",
+      "I",
+      "apples.",
+      "see"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.eightapples"
+    },
+    {
+     "type": "listen",
+     "id": "mix.books3black",
+     "choices": [
+      "mix.books4blue",
+      "mix.books1blue",
+      "mix.books3black"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.sick",
+     "choices": [
+      "body.sick",
+      "body.hand",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.family"
+    },
+    {
+     "type": "listen",
+     "id": "body.sad",
+     "choices": [
+      "body.foot",
+      "body.sad",
+      "body.hand"
+     ]
+    }
+   ]
   },
   {
    "id": "body-3",
@@ -4513,7 +10645,311 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "directions.standup",
+     "choices": [
+      "directions.look",
+      "directions.standup",
+      "directions.listen"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.red",
+     "choices": [
+      "colors.red",
+      "colors.yellow",
+      "colors.blue"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.sister",
+     "choices": [
+      "family.baby",
+      "family.sister",
+      "family.mother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.tired",
+     "choices": [
+      "body.happy",
+      "body.ear",
+      "body.tired"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.sad",
+     "choices": [
+      "body.sad",
+      "body.ear",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.grandmother",
+     "choices": [
+      "family.grandmother",
+      "family.mother",
+      "family.family"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.happy",
+     "choices": [
+      "body.tired",
+      "body.hand",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.yellow",
+     "choices": [
+      "colors.blue",
+      "colors.red",
+      "colors.yellow"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "she",
+     "choices": [
+      "she",
+      "have",
+      "an"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.hebrother",
+     "choices": [
+      "family.hebrother",
+      "family.mymother",
+      "family.lovefamily"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.shesister"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "body.happy",
+      "body.hand",
+      "body.tired",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.tired",
+     "choices": [
+      "body.happy",
+      "body.foot",
+      "body.tired"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.sick",
+     "choices": [
+      "body.ear",
+      "body.eye",
+      "body.sick"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.happy",
+     "choices": [
+      "body.ear",
+      "body.happy",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.sad",
+     "choices": [
+      "body.sad",
+      "body.hand",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.sick"
+    },
+    {
+     "type": "say",
+     "id": "body.happy"
+    },
+    {
+     "type": "listen",
+     "id": "mix.handhurts",
+     "choices": [
+      "mix.handhurts",
+      "mix.iamsad",
+      "mix.iamhappy"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.iamhappy",
+     "choices": [
+      "mix.iamtired",
+      "mix.iamhappy",
+      "mix.iamsad"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.iamtired",
+     "blank": "tired",
+     "choices": [
+      "tired",
+      "happy",
+      "foot"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.iamsad",
+     "tiles": [
+      "sad.",
+      "I",
+      "am"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.handhurts"
+    },
+    {
+     "type": "say",
+     "id": "mix.iamhappy"
+    },
+    {
+     "type": "sight",
+     "text": "am",
+     "choices": [
+      "do",
+      "am",
+      "it"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "me",
+     "choices": [
+      "a",
+      "want",
+      "me"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "help",
+     "choices": [
+      "go",
+      "help",
+      "my"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.mymother",
+     "choices": [
+      "family.hebrother",
+      "family.shesister",
+      "family.mymother"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.lovefamily"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "family.father",
+      "family.mother",
+      "family.grandfather",
+      "family.grandmother"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "body.sad",
+     "copy": false,
+     "tiles": [
+      "s",
+      "d",
+      "a"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.mygrandmother",
+     "choices": [
+      "mix.mygrandmother",
+      "mix.lovegrandfather",
+      "mix.myfather"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.myfather",
+     "tiles": [
+      "father.",
+      "is",
+      "my",
+      "This"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.myfather"
+    },
+    {
+     "type": "listen",
+     "id": "mix.lovegrandfather",
+     "choices": [
+      "mix.mygrandmother",
+      "mix.lovegrandfather",
+      "mix.myfather"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.sick",
+     "choices": [
+      "body.sick",
+      "body.ear",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "family.grandfather"
+    }
+   ]
   },
   {
    "id": "food-1",
@@ -4653,7 +11089,302 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "body.ear",
+     "choices": [
+      "body.hand",
+      "body.happy",
+      "body.ear"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.sister",
+     "choices": [
+      "family.brother",
+      "family.mother",
+      "family.sister"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.foot",
+     "choices": [
+      "body.tired",
+      "body.foot",
+      "body.ear"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.brother",
+     "choices": [
+      "family.grandmother",
+      "family.father",
+      "family.brother"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.hand",
+     "choices": [
+      "body.hand",
+      "body.ear",
+      "body.sick"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.eye",
+     "choices": [
+      "body.eye",
+      "body.tired",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.three",
+     "choices": [
+      "numbers.one",
+      "numbers.six",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "am",
+     "choices": [
+      "go",
+      "am",
+      "I"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.helpme",
+     "choices": [
+      "body.iamsick",
+      "body.helpme",
+      "body.wehappy"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.wehappy"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "food.water",
+      "food.banana",
+      "food.apple",
+      "body.tired"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.water",
+     "choices": [
+      "food.apple",
+      "food.banana",
+      "food.water"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.apple",
+     "choices": [
+      "food.apple",
+      "food.banana",
+      "food.water"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.milk",
+     "choices": [
+      "food.banana",
+      "food.apple",
+      "food.milk"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.banana",
+     "choices": [
+      "food.banana",
+      "food.apple",
+      "food.water"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.apple"
+    },
+    {
+     "type": "say",
+     "id": "food.milk"
+    },
+    {
+     "type": "listen",
+     "id": "mix.iamtired",
+     "choices": [
+      "mix.iamhappy",
+      "mix.iamtired",
+      "mix.handhurts"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.iamsad",
+     "choices": [
+      "mix.iamsad",
+      "mix.iamtired",
+      "mix.iamhappy"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.iamhappy",
+     "blank": "happy",
+     "choices": [
+      "sad",
+      "happy",
+      "sick"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.handhurts",
+     "tiles": [
+      "hand",
+      "hurts.",
+      "My"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.iamtired"
+    },
+    {
+     "type": "say",
+     "id": "mix.iamsad"
+    },
+    {
+     "type": "sight",
+     "text": "me",
+     "choices": [
+      "at",
+      "me",
+      "it"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "help",
+     "choices": [
+      "you",
+      "where",
+      "help"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.foothurts",
+     "choices": [
+      "body.iamsick",
+      "body.wehappy",
+      "body.foothurts"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.iamsick"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "body.ear",
+      "body.hand",
+      "body.tired",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "food.milk",
+     "copy": false,
+     "tiles": [
+      "k",
+      "m",
+      "l",
+      "i"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.sixpencils",
+     "choices": [
+      "mix.fourbooks",
+      "mix.sixpencils",
+      "mix.eightapples"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.books1blue",
+     "tiles": [
+      "book",
+      "blue",
+      "one"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books1blue"
+    },
+    {
+     "type": "listen",
+     "id": "mix.seeruler",
+     "choices": [
+      "mix.seeruler",
+      "mix.seechair",
+      "mix.seebook"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.water",
+     "choices": [
+      "food.water",
+      "food.apple",
+      "food.banana"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.eye"
+    },
+    {
+     "type": "listen",
+     "id": "food.banana",
+     "choices": [
+      "food.apple",
+      "food.milk",
+      "food.banana"
+     ]
+    }
+   ]
   },
   {
    "id": "food-2",
@@ -4795,7 +11526,312 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "food.apple",
+     "choices": [
+      "food.banana",
+      "food.water",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.water",
+     "choices": [
+      "food.banana",
+      "food.water",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.milk",
+     "choices": [
+      "food.banana",
+      "food.milk",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.sick",
+     "choices": [
+      "body.ear",
+      "body.eye",
+      "body.sick"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.baby",
+     "choices": [
+      "family.grandmother",
+      "family.father",
+      "family.baby"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.sad",
+     "choices": [
+      "body.eye",
+      "body.ear",
+      "body.sad"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "numbers.seven",
+     "choices": [
+      "numbers.one",
+      "numbers.seven",
+      "numbers.three"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.family",
+     "choices": [
+      "family.family",
+      "family.mother",
+      "family.grandfather"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "am",
+     "choices": [
+      "can",
+      "like",
+      "am"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.foothurts",
+     "choices": [
+      "body.wehappy",
+      "body.foothurts",
+      "body.iamsick"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.iamsick"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "food.bread",
+      "food.chicken",
+      "food.rice",
+      "food.pizza"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.bread",
+     "choices": [
+      "food.milk",
+      "food.rice",
+      "food.bread"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.pizza",
+     "choices": [
+      "food.apple",
+      "food.pizza",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.rice",
+     "choices": [
+      "food.bread",
+      "food.rice",
+      "food.pizza"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.chicken",
+     "choices": [
+      "food.milk",
+      "food.chicken",
+      "food.banana"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.pizza"
+    },
+    {
+     "type": "say",
+     "id": "food.rice"
+    },
+    {
+     "type": "listen",
+     "id": "mix.iamsad",
+     "choices": [
+      "mix.iamhappy",
+      "mix.iamtired",
+      "mix.iamsad"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.iamhappy",
+     "choices": [
+      "mix.handhurts",
+      "mix.iamtired",
+      "mix.iamhappy"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.handhurts",
+     "blank": "hand",
+     "choices": [
+      "hand",
+      "foot",
+      "eye"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.iamtired",
+     "tiles": [
+      "am",
+      "I",
+      "tired."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.iamsad"
+    },
+    {
+     "type": "say",
+     "id": "mix.iamhappy"
+    },
+    {
+     "type": "sight",
+     "text": "help",
+     "choices": [
+      "are",
+      "at",
+      "help"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "me",
+     "choices": [
+      "see",
+      "me",
+      "it"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.helpme",
+     "choices": [
+      "body.foothurts",
+      "body.iamsick",
+      "body.helpme"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.wehappy"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "body.ear",
+      "body.hand",
+      "body.sad",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "food.bread",
+     "copy": false,
+     "tiles": [
+      "b",
+      "e",
+      "a",
+      "d",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.books4blue",
+     "choices": [
+      "mix.books4blue",
+      "mix.books1red",
+      "mix.books3red"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.books2yellow",
+     "tiles": [
+      "yellow",
+      "books",
+      "two"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.books2yellow"
+    },
+    {
+     "type": "listen",
+     "id": "mix.mycomputer",
+     "choices": [
+      "mix.mycomputer",
+      "mix.mypencil",
+      "mix.myteacher"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.bread",
+     "choices": [
+      "food.bread",
+      "food.banana",
+      "food.milk"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.tired"
+    },
+    {
+     "type": "listen",
+     "id": "food.chicken",
+     "choices": [
+      "food.banana",
+      "food.bread",
+      "food.chicken"
+     ]
+    }
+   ]
   },
   {
    "id": "food-3",
@@ -4955,7 +11991,313 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "numbers.six",
+     "choices": [
+      "numbers.three",
+      "numbers.one",
+      "numbers.six"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.father",
+     "choices": [
+      "family.baby",
+      "family.grandfather",
+      "family.father"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.sick",
+     "choices": [
+      "body.hand",
+      "body.sick",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.eye",
+     "choices": [
+      "body.ear",
+      "body.hand",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.pizza",
+     "choices": [
+      "food.rice",
+      "food.water",
+      "food.pizza"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.chicken",
+     "choices": [
+      "food.chicken",
+      "food.bread",
+      "food.water"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "family.baby",
+     "choices": [
+      "family.family",
+      "family.baby",
+      "family.grandfather"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.rice",
+     "choices": [
+      "food.bread",
+      "food.banana",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "am",
+     "choices": [
+      "am",
+      "this",
+      "where"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.iamsick",
+     "choices": [
+      "body.foothurts",
+      "body.iamsick",
+      "body.helpme"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.helpme"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "food.chicken",
+      "food.banana",
+      "food.water",
+      "food.pizza"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.banana",
+     "choices": [
+      "food.banana",
+      "food.milk",
+      "food.pizza"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.water",
+     "choices": [
+      "food.banana",
+      "food.water",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.pizza",
+     "choices": [
+      "food.rice",
+      "food.pizza",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.chicken",
+     "choices": [
+      "food.apple",
+      "food.pizza",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.water"
+    },
+    {
+     "type": "say",
+     "id": "food.pizza"
+    },
+    {
+     "type": "listen",
+     "id": "mix.notrice",
+     "choices": [
+      "mix.notrice",
+      "mix.wantrice",
+      "mix.wantbread"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.likeapples",
+     "choices": [
+      "mix.likeapples",
+      "mix.wantrice",
+      "mix.notrice"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.wantrice",
+     "blank": "rice",
+     "choices": [
+      "rice",
+      "chicken",
+      "water"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.wantbread",
+     "tiles": [
+      "want",
+      "bread,",
+      "I",
+      "please."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.notrice"
+    },
+    {
+     "type": "say",
+     "id": "mix.likeapples"
+    },
+    {
+     "type": "sight",
+     "text": "like",
+     "choices": [
+      "you",
+      "a",
+      "like"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "want",
+     "choices": [
+      "want",
+      "help",
+      "can"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "do",
+     "choices": [
+      "do",
+      "are",
+      "he"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.foothurts",
+     "choices": [
+      "body.wehappy",
+      "body.foothurts",
+      "body.helpme"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.wehappy"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "numbers.two",
+      "numbers.nine",
+      "body.sick",
+      "body.happy"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "food.rice",
+     "copy": false,
+     "tiles": [
+      "i",
+      "c",
+      "e",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.likechicken",
+     "choices": [
+      "mix.wantbread",
+      "mix.wantrice",
+      "mix.likechicken"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.wantmilk",
+     "tiles": [
+      "I",
+      "please.",
+      "milk,",
+      "want"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wantmilk"
+    },
+    {
+     "type": "listen",
+     "id": "mix.iamtired",
+     "choices": [
+      "mix.iamtired",
+      "mix.iamsad",
+      "mix.handhurts"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.milk",
+     "choices": [
+      "food.chicken",
+      "food.milk",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "body.sad"
+    }
+   ]
   },
   {
    "id": "school-1",
@@ -5100,7 +12442,317 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "body.eye",
+     "choices": [
+      "body.ear",
+      "body.sick",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.water",
+     "choices": [
+      "food.pizza",
+      "food.water",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.milk",
+     "choices": [
+      "food.banana",
+      "food.milk",
+      "food.bread"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.banana",
+     "choices": [
+      "food.water",
+      "food.banana",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.blue",
+     "choices": [
+      "colors.blue",
+      "colors.orange",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.ear",
+     "choices": [
+      "body.ear",
+      "body.sick",
+      "body.eye"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.apple",
+     "choices": [
+      "food.chicken",
+      "food.banana",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.bread",
+     "choices": [
+      "food.bread",
+      "food.rice",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "do",
+     "choices": [
+      "help",
+      "and",
+      "do"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.wantapple",
+     "choices": [
+      "food.wantapple",
+      "food.wantwater",
+      "food.likepizza"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.notmilk"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "school.nurse",
+      "school.cafeteria",
+      "school.bathroom",
+      "school.library"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.library",
+     "choices": [
+      "school.cafeteria",
+      "school.bathroom",
+      "school.library"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.nurse",
+     "choices": [
+      "school.bathroom",
+      "school.cafeteria",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.bathroom",
+     "choices": [
+      "school.cafeteria",
+      "school.bathroom",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.cafeteria",
+     "choices": [
+      "school.cafeteria",
+      "school.bathroom",
+      "school.library"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.nurse"
+    },
+    {
+     "type": "say",
+     "id": "school.bathroom"
+    },
+    {
+     "type": "listen",
+     "id": "mix.likechicken",
+     "choices": [
+      "mix.likechicken",
+      "mix.notrice",
+      "mix.likeapples"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.wantrice",
+     "choices": [
+      "mix.wantbread",
+      "mix.wantrice",
+      "mix.notrice"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.wantbread",
+     "blank": "bread",
+     "choices": [
+      "pizza",
+      "bread",
+      "milk"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.notrice",
+     "tiles": [
+      "like",
+      "rice.",
+      "do",
+      "I",
+      "not"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.likechicken"
+    },
+    {
+     "type": "say",
+     "id": "mix.wantrice"
+    },
+    {
+     "type": "sight",
+     "text": "like",
+     "choices": [
+      "at",
+      "like",
+      "see"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "like",
+     "choices": [
+      "are",
+      "go",
+      "like"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.wantwater",
+     "choices": [
+      "food.wantapple",
+      "food.likepizza",
+      "food.wantwater"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.likepizza"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "food.apple",
+      "food.rice",
+      "food.bread",
+      "food.banana"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "school.library",
+     "copy": false,
+     "tiles": [
+      "r",
+      "y",
+      "b",
+      "r",
+      "a",
+      "i",
+      "l"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.likeapples",
+     "choices": [
+      "mix.notrice",
+      "mix.wantmilk",
+      "mix.likeapples"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.wantmilk",
+     "tiles": [
+      "please.",
+      "want",
+      "I",
+      "milk,"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wantmilk"
+    },
+    {
+     "type": "listen",
+     "id": "mix.handhurts",
+     "choices": [
+      "mix.iamsad",
+      "mix.iamtired",
+      "mix.handhurts"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.bathroom",
+     "choices": [
+      "school.bathroom",
+      "school.nurse",
+      "school.library"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.rice"
+    },
+    {
+     "type": "listen",
+     "id": "school.cafeteria",
+     "choices": [
+      "school.bathroom",
+      "school.library",
+      "school.cafeteria"
+     ]
+    }
+   ]
   },
   {
    "id": "school-2",
@@ -5237,7 +12889,313 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "school.library",
+     "choices": [
+      "school.library",
+      "school.cafeteria",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.cafeteria",
+     "choices": [
+      "school.bathroom",
+      "school.library",
+      "school.cafeteria"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.bread",
+     "choices": [
+      "food.banana",
+      "food.bread",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.nurse",
+     "choices": [
+      "school.nurse",
+      "school.bathroom",
+      "school.cafeteria"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.chicken",
+     "choices": [
+      "food.chicken",
+      "food.apple",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "body.tired",
+     "choices": [
+      "body.tired",
+      "body.ear",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "body.happy",
+     "choices": [
+      "body.eye",
+      "body.happy",
+      "body.sad"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.orange",
+     "choices": [
+      "colors.blue",
+      "colors.orange",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "want",
+     "choices": [
+      "want",
+      "go",
+      "this"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.likepizza",
+     "choices": [
+      "food.wantapple",
+      "food.wantwater",
+      "food.likepizza"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.wantapple"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "school.exit",
+      "school.bus",
+      "school.stop",
+      "school.gym"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.exit",
+     "choices": [
+      "school.exit",
+      "school.bathroom",
+      "school.stop"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.gym",
+     "choices": [
+      "school.bathroom",
+      "school.library",
+      "school.gym"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.stop",
+     "choices": [
+      "school.nurse",
+      "school.stop",
+      "school.gym"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.bus",
+     "choices": [
+      "school.library",
+      "school.bus",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.gym"
+    },
+    {
+     "type": "say",
+     "id": "school.stop"
+    },
+    {
+     "type": "listen",
+     "id": "mix.wantbread",
+     "choices": [
+      "mix.wantbread",
+      "mix.wantrice",
+      "mix.likeapples"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.likechicken",
+     "choices": [
+      "mix.likechicken",
+      "mix.wantmilk",
+      "mix.wantbread"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.likeapples",
+     "blank": "like",
+     "choices": [
+      "go",
+      "am",
+      "like"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.notrice",
+     "tiles": [
+      "I",
+      "like",
+      "not",
+      "rice.",
+      "do"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wantbread"
+    },
+    {
+     "type": "say",
+     "id": "mix.likechicken"
+    },
+    {
+     "type": "sight",
+     "text": "do",
+     "choices": [
+      "do",
+      "you",
+      "go"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "want",
+     "choices": [
+      "help",
+      "can",
+      "want"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.wantwater",
+     "choices": [
+      "food.wantwater",
+      "food.wantapple",
+      "food.likepizza"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.notmilk"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "food.milk",
+      "food.bread",
+      "food.apple",
+      "food.chicken"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "school.bus",
+     "copy": false,
+     "tiles": [
+      "b",
+      "s",
+      "u"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.wantrice",
+     "choices": [
+      "mix.likechicken",
+      "mix.wantrice",
+      "mix.wantbread"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.wantmilk",
+     "tiles": [
+      "milk,",
+      "please.",
+      "I",
+      "want"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wantmilk"
+    },
+    {
+     "type": "listen",
+     "id": "mix.iamtired",
+     "choices": [
+      "mix.iamtired",
+      "mix.iamhappy",
+      "mix.iamsad"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.exit",
+     "choices": [
+      "school.library",
+      "school.nurse",
+      "school.exit"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.apple"
+    },
+    {
+     "type": "listen",
+     "id": "school.gym",
+     "choices": [
+      "school.gym",
+      "school.stop",
+      "school.library"
+     ]
+    }
+   ]
   },
   {
    "id": "school-3",
@@ -5395,7 +13353,312 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "school.exit",
+     "choices": [
+      "school.exit",
+      "school.gym",
+      "school.library"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.foot",
+     "choices": [
+      "body.happy",
+      "body.tired",
+      "body.foot"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.banana",
+     "choices": [
+      "food.banana",
+      "food.chicken",
+      "food.water"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.stop",
+     "choices": [
+      "school.bathroom",
+      "school.stop",
+      "school.exit"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "body.hand",
+     "choices": [
+      "body.foot",
+      "body.hand",
+      "body.sad"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.bus",
+     "choices": [
+      "school.nurse",
+      "school.bus",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.rice",
+     "choices": [
+      "food.chicken",
+      "food.rice",
+      "food.bread"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "colors.green",
+     "choices": [
+      "colors.green",
+      "colors.purple",
+      "colors.white"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "me",
+     "choices": [
+      "a",
+      "go",
+      "me"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.likepizza",
+     "choices": [
+      "food.wantapple",
+      "food.likepizza",
+      "food.notmilk"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.notmilk"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "school.nurse",
+      "school.exit",
+      "school.bus",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.exit",
+     "choices": [
+      "school.exit",
+      "school.library",
+      "school.stop"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.bathroom",
+     "choices": [
+      "school.bathroom",
+      "school.library",
+      "school.stop"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.bus",
+     "choices": [
+      "school.bus",
+      "school.gym",
+      "school.exit"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.nurse",
+     "choices": [
+      "school.bus",
+      "school.bathroom",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.bathroom"
+    },
+    {
+     "type": "say",
+     "id": "school.bus"
+    },
+    {
+     "type": "listen",
+     "id": "mix.wherebathroom",
+     "choices": [
+      "mix.gogym",
+      "mix.wherebathroom",
+      "mix.golibrary"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.wherebus",
+     "choices": [
+      "mix.wherebus",
+      "mix.gogym",
+      "mix.wherebathroom"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.gogym",
+     "blank": "gym",
+     "choices": [
+      "nurse",
+      "library",
+      "gym"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.gocafeteria",
+     "tiles": [
+      "cafeteria.",
+      "the",
+      "Go",
+      "to"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wherebathroom"
+    },
+    {
+     "type": "say",
+     "id": "mix.wherebus"
+    },
+    {
+     "type": "sight",
+     "text": "can",
+     "choices": [
+      "can",
+      "and",
+      "see"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "go",
+     "choices": [
+      "me",
+      "at",
+      "go"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "where",
+     "choices": [
+      "are",
+      "where",
+      "a"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.wantapple",
+     "choices": [
+      "food.likepizza",
+      "food.notmilk",
+      "food.wantapple"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.wantwater"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "food.pizza",
+      "numbers.four",
+      "food.milk",
+      "colors.black"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "school.gym",
+     "copy": false,
+     "tiles": [
+      "g",
+      "m",
+      "y"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.golibrary",
+     "choices": [
+      "mix.wherebathroom",
+      "mix.golibrary",
+      "mix.wherebus"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.wantrice",
+     "tiles": [
+      "I",
+      "rice,",
+      "want",
+      "please."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wantrice"
+    },
+    {
+     "type": "listen",
+     "id": "mix.wantbread",
+     "choices": [
+      "mix.wantmilk",
+      "mix.wantbread",
+      "mix.wantrice"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.stop",
+     "choices": [
+      "school.gym",
+      "school.stop",
+      "school.bus"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "food.banana"
+    }
+   ]
   },
   {
    "id": "weather-1",
@@ -5532,7 +13795,312 @@
      ]
     }
    ],
-   "es": "Palabras 1"
+   "es": "Palabras 1",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "school.library",
+     "choices": [
+      "school.nurse",
+      "school.cafeteria",
+      "school.library"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "family.brother",
+     "choices": [
+      "family.grandfather",
+      "family.brother",
+      "family.baby"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.bathroom",
+     "choices": [
+      "school.library",
+      "school.bathroom",
+      "school.gym"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.water",
+     "choices": [
+      "food.pizza",
+      "food.banana",
+      "food.water"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.apple",
+     "choices": [
+      "food.banana",
+      "food.rice",
+      "food.apple"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.nurse",
+     "choices": [
+      "school.nurse",
+      "school.gym",
+      "school.stop"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.stop",
+     "choices": [
+      "school.cafeteria",
+      "school.stop",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.cafeteria",
+     "choices": [
+      "school.gym",
+      "school.library",
+      "school.cafeteria"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "can",
+     "choices": [
+      "can",
+      "want",
+      "see"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.wherelibrary",
+     "choices": [
+      "school.wherelibrary",
+      "school.bushere",
+      "school.gobathroom"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.gonurse"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "school.library",
+      "weather.sun",
+      "weather.cloud",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.cloud",
+     "choices": [
+      "weather.sun",
+      "weather.cloud",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "weather.snow",
+     "choices": [
+      "weather.cloud",
+      "weather.sun",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.sun",
+     "choices": [
+      "weather.cloud",
+      "weather.snow",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.rain",
+     "choices": [
+      "weather.sun",
+      "weather.snow",
+      "weather.rain"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "weather.snow"
+    },
+    {
+     "type": "say",
+     "id": "weather.sun"
+    },
+    {
+     "type": "listen",
+     "id": "mix.gogym",
+     "choices": [
+      "mix.gogym",
+      "mix.golibrary",
+      "mix.wherebus"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.gocafeteria",
+     "choices": [
+      "mix.gogym",
+      "mix.wherebus",
+      "mix.gocafeteria"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.golibrary",
+     "blank": "library",
+     "choices": [
+      "library",
+      "bus",
+      "bathroom"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.wherebathroom",
+     "tiles": [
+      "is",
+      "bathroom?",
+      "the",
+      "Where"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.gogym"
+    },
+    {
+     "type": "say",
+     "id": "mix.gocafeteria"
+    },
+    {
+     "type": "sight",
+     "text": "where",
+     "choices": [
+      "where",
+      "she",
+      "is"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "where",
+     "choices": [
+      "where",
+      "me",
+      "she"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.gobathroom",
+     "choices": [
+      "school.gobathroom",
+      "school.wherelibrary",
+      "school.bushere"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.bushere"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "school.cafeteria",
+      "school.gym",
+      "school.library",
+      "school.stop"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "weather.rain",
+     "copy": false,
+     "tiles": [
+      "a",
+      "r",
+      "i",
+      "n"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.wherebus",
+     "choices": [
+      "mix.gocafeteria",
+      "mix.wherebus",
+      "mix.gogym"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.likeapples",
+     "tiles": [
+      "apples.",
+      "like",
+      "I"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.likeapples"
+    },
+    {
+     "type": "listen",
+     "id": "mix.notrice",
+     "choices": [
+      "mix.likeapples",
+      "mix.wantrice",
+      "mix.notrice"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.cloud",
+     "choices": [
+      "weather.sun",
+      "weather.cloud",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.exit"
+    },
+    {
+     "type": "listen",
+     "id": "weather.rain",
+     "choices": [
+      "weather.snow",
+      "weather.rain",
+      "weather.sun"
+     ]
+    }
+   ]
   },
   {
    "id": "weather-2",
@@ -5672,7 +14240,315 @@
      ]
     }
    ],
-   "es": "Palabras 2"
+   "es": "Palabras 2",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "food.pizza",
+     "choices": [
+      "food.pizza",
+      "food.water",
+      "food.rice"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.sun",
+     "choices": [
+      "weather.sun",
+      "weather.cloud",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "food.chicken",
+     "choices": [
+      "food.apple",
+      "food.chicken",
+      "food.pizza"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.stop",
+     "choices": [
+      "school.cafeteria",
+      "school.nurse",
+      "school.stop"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.cloud",
+     "choices": [
+      "weather.cloud",
+      "weather.snow",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "family.grandfather",
+     "choices": [
+      "family.grandfather",
+      "family.mother",
+      "family.grandmother"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.gym",
+     "choices": [
+      "school.gym",
+      "school.cafeteria",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.rain",
+     "choices": [
+      "weather.snow",
+      "weather.rain",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "go",
+     "choices": [
+      "help",
+      "go",
+      "you"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.gobathroom",
+     "choices": [
+      "school.wherelibrary",
+      "school.gobathroom",
+      "school.bushere"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.gonurse"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "weather.flower",
+      "weather.tree",
+      "weather.cold",
+      "weather.hot"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.flower",
+     "choices": [
+      "weather.hot",
+      "weather.cloud",
+      "weather.flower"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "weather.tree",
+     "choices": [
+      "weather.cold",
+      "weather.cloud",
+      "weather.tree"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.cold",
+     "choices": [
+      "weather.rain",
+      "weather.cold",
+      "weather.tree"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.hot",
+     "choices": [
+      "weather.rain",
+      "weather.hot",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "weather.tree"
+    },
+    {
+     "type": "say",
+     "id": "weather.cold"
+    },
+    {
+     "type": "listen",
+     "id": "mix.golibrary",
+     "choices": [
+      "mix.golibrary",
+      "mix.gogym",
+      "mix.wherebus"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.gogym",
+     "choices": [
+      "mix.gogym",
+      "mix.wherebus",
+      "mix.golibrary"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.wherebus",
+     "blank": "bus",
+     "choices": [
+      "bus",
+      "nurse",
+      "gym"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.wherebathroom",
+     "tiles": [
+      "bathroom?",
+      "the",
+      "Where",
+      "is"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.golibrary"
+    },
+    {
+     "type": "say",
+     "id": "mix.gogym"
+    },
+    {
+     "type": "sight",
+     "text": "go",
+     "choices": [
+      "in",
+      "am",
+      "go"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "can",
+     "choices": [
+      "can",
+      "help",
+      "little"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.wherelibrary",
+     "choices": [
+      "school.wherelibrary",
+      "school.gonurse",
+      "school.gobathroom"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.bushere"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "school.gym",
+      "school.cafeteria",
+      "school.library",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "weather.flower",
+     "copy": false,
+     "tiles": [
+      "r",
+      "e",
+      "w",
+      "l",
+      "o",
+      "f"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.gocafeteria",
+     "choices": [
+      "mix.wherebus",
+      "mix.gocafeteria",
+      "mix.gogym"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.wantbread",
+     "tiles": [
+      "want",
+      "I",
+      "bread,",
+      "please."
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wantbread"
+    },
+    {
+     "type": "listen",
+     "id": "mix.handhurts",
+     "choices": [
+      "mix.handhurts",
+      "mix.iamtired",
+      "mix.iamhappy"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.flower",
+     "choices": [
+      "weather.flower",
+      "weather.tree",
+      "weather.cold"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.exit"
+    },
+    {
+     "type": "listen",
+     "id": "weather.hot",
+     "choices": [
+      "weather.cloud",
+      "weather.hot",
+      "weather.cold"
+     ]
+    }
+   ]
   },
   {
    "id": "weather-3",
@@ -5831,7 +14707,314 @@
      "minGrade": 1
     }
    ],
-   "es": "Oraciones"
+   "es": "Oraciones",
+   "warmup": [
+    {
+     "type": "listen",
+     "id": "family.sister",
+     "choices": [
+      "family.baby",
+      "family.brother",
+      "family.sister"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "food.rice",
+     "choices": [
+      "food.rice",
+      "food.apple",
+      "food.water"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "weather.tree",
+     "choices": [
+      "weather.tree",
+      "weather.rain",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.bus",
+     "choices": [
+      "school.gym",
+      "school.bus",
+      "school.bathroom"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.hot",
+     "choices": [
+      "weather.hot",
+      "weather.cold",
+      "weather.tree"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "school.cafeteria",
+     "choices": [
+      "school.bathroom",
+      "school.cafeteria",
+      "school.nurse"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "food.bread",
+     "choices": [
+      "food.chicken",
+      "food.bread",
+      "food.banana"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.cold",
+     "choices": [
+      "weather.cold",
+      "weather.hot",
+      "weather.cloud"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "want",
+     "choices": [
+      "is",
+      "she",
+      "want"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "school.bushere",
+     "choices": [
+      "school.gobathroom",
+      "school.bushere",
+      "school.gonurse"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.wherelibrary"
+    }
+   ],
+   "review": [
+    {
+     "type": "match",
+     "ids": [
+      "weather.flower",
+      "weather.cloud",
+      "weather.sun",
+      "weather.snow"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.snow",
+     "choices": [
+      "weather.snow",
+      "weather.flower",
+      "weather.cloud"
+     ]
+    },
+    {
+     "type": "label",
+     "id": "weather.cloud",
+     "choices": [
+      "weather.snow",
+      "weather.flower",
+      "weather.cloud"
+     ]
+    },
+    {
+     "type": "listen",
+     "id": "weather.flower",
+     "choices": [
+      "weather.flower",
+      "weather.rain",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.sun",
+     "choices": [
+      "weather.tree",
+      "weather.cloud",
+      "weather.sun"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "weather.cloud"
+    },
+    {
+     "type": "say",
+     "id": "weather.flower"
+    },
+    {
+     "type": "listen",
+     "id": "mix.bigflower",
+     "choices": [
+      "mix.bigflower",
+      "mix.itishot",
+      "mix.littletree"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "mix.bigcloud",
+     "choices": [
+      "mix.bigcloud",
+      "mix.littletree",
+      "mix.itishot"
+     ]
+    },
+    {
+     "type": "cloze",
+     "id": "mix.itishot",
+     "blank": "hot",
+     "choices": [
+      "cold",
+      "hot",
+      "big"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "order",
+     "id": "mix.littletree",
+     "tiles": [
+      "a",
+      "tree.",
+      "I",
+      "little",
+      "see"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.bigflower"
+    },
+    {
+     "type": "say",
+     "id": "mix.bigcloud"
+    },
+    {
+     "type": "sight",
+     "text": "big",
+     "choices": [
+      "and",
+      "big",
+      "my"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "little",
+     "choices": [
+      "she",
+      "little",
+      "you"
+     ]
+    },
+    {
+     "type": "sight",
+     "text": "in",
+     "choices": [
+      "where",
+      "this",
+      "in"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "school.gonurse",
+     "choices": [
+      "school.bushere",
+      "school.wherelibrary",
+      "school.gonurse"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "school.gobathroom"
+    },
+    {
+     "type": "match",
+     "ids": [
+      "school.cafeteria",
+      "school.exit",
+      "numbers.one",
+      "school.bus"
+     ]
+    },
+    {
+     "type": "spell",
+     "id": "weather.rain",
+     "copy": false,
+     "tiles": [
+      "n",
+      "i",
+      "a",
+      "r"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "listen",
+     "id": "mix.golibrary",
+     "choices": [
+      "mix.gocafeteria",
+      "mix.wherebus",
+      "mix.golibrary"
+     ]
+    },
+    {
+     "type": "order",
+     "id": "mix.wherebathroom",
+     "tiles": [
+      "Where",
+      "bathroom?",
+      "the",
+      "is"
+     ],
+     "minGrade": 1
+    },
+    {
+     "type": "say",
+     "id": "mix.wherebathroom"
+    },
+    {
+     "type": "listen",
+     "id": "mix.wherebus",
+     "choices": [
+      "mix.gogym",
+      "mix.gocafeteria",
+      "mix.wherebus"
+     ]
+    },
+    {
+     "type": "read",
+     "id": "weather.cold",
+     "choices": [
+      "weather.cold",
+      "weather.rain",
+      "weather.hot"
+     ]
+    },
+    {
+     "type": "say",
+     "id": "numbers.ten"
+    }
+   ]
   },
   {
    "id": "check",
