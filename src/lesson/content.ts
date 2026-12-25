@@ -13,6 +13,11 @@ export interface Item {
   /** What to give a computer voice when the spelling can be read two ways. */
   say?: string;
 }
+/** A text the student can open again while speaking or writing about it. */
+export interface Source {
+  title: string;
+  text: string;
+}
 export type Step = StepKind & {
   /** Too hard before this grade (0 is kindergarten). */
   minGrade?: number;
@@ -41,8 +46,8 @@ type StepKind =
       options: string[];
       why: string;
     }
-  | { type: 'tell'; key: string; pic?: string; question: string; starter: string; words: string[]; model: string }
-  | { type: 'compose'; key: string; pic?: string; prompt: string; starter: string; words: string[]; checklist: string[]; example: string }
+  | { type: 'tell'; key: string; pic?: string; question: string; starter: string; words: string[]; model: string; source?: Source }
+  | { type: 'compose'; key: string; pic?: string; prompt: string; starter: string; words: string[]; checklist: string[]; example: string; source?: Source }
   | StoryStep
   | QuestionStep
   | SequenceStep;
