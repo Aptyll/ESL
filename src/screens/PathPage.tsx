@@ -13,7 +13,7 @@ export function PathPage() {
   const { level } = useLevel(current);
   const [progress] = useProgress(current);
   const done = level?.lessons.filter((l) => l.id in progress.done).length ?? 0;
-  const line = `You are at the ${placeOf(current)}.`;
+  const line = current === 6 ? 'You are in Space!' : `You are ${current === 1 ? 'at' : 'in'} the ${placeOf(current)}.`;
   return (
     <div className="path-page">
       <PathMap
