@@ -13,18 +13,26 @@ export function PracticeFrame(props: {
   set: PracticeSet;
   step: number;
   steps: number;
+  /** The children place the picture themselves. */
+  plain?: boolean;
   children: ReactNode;
 }) {
-  const { skill, set, step, steps, children } = props;
+  const { skill, set, step, steps, plain, children } = props;
+  const close = () => go(practiceRoute(skill));
   useEffect(() => {
     scrollTo(0, 0);
     return stopSpeaking;
   }, [step]);
+  useEffect(() => {
+    const quit = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    addEventListener('keydown', quit);
+    return () => removeEventListener('keydown', quit);
+  }, [skill]);
   return (
-    <div className="page pa-player">
+    <main className="page pa-player">
       <div className="pa-top">
-        <button type="button" className="hear" aria-label="Close" onClick={() => go(practiceRoute(skill))}>
-          <Icon name="close" />
+        <button type="button" className="hear" aria-label="Close" onClick={close}>
+          <Icon name="close" width={2.6} />
         </button>
         <div
           className="pa-bar"
@@ -37,11 +45,15 @@ export function PracticeFrame(props: {
           <span style={{ width: `${(100 * step) / steps}%` }} />
         </div>
       </div>
-      <div className="pa-split">
-        <Scene id={set.scene} alt={set.sceneAlt} />
-        <div className="pa-work">{children}</div>
-      </div>
-    </div>
+      {plain ? (
+        children
+      ) : (
+        <div className={set.scene ? 'pa-split' : 'pa-alone'}>
+          {set.scene && <Scene id={set.scene} alt={set.sceneAlt ?? ''} />}
+          <div className="pa-work">{children}</div>
+        </div>
+      )}
+    </main>
   );
 }
 

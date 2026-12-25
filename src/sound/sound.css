@@ -1,0 +1,74 @@
+/* The dark listening card and the sound waves. Lessons and practice share them. */
+.sound-card {
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  gap: 14px;
+}
+.sound-card .help {
+  color: var(--line);
+  font-size: 14px;
+}
+.sound-card :focus-visible {
+  outline-color: var(--sun);
+}
+.sound-card-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sound-card-play {
+  width: 68px;
+  height: 68px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.sound-card-play:focus-visible {
+  border-radius: 50%;
+}
+.sound-card-play:hover {
+  background: var(--sun-soft);
+}
+.sound-card-extra {
+  flex: 1;
+  min-height: 46px;
+  padding: 6px;
+  border: 2px solid #6f84a3;
+  border-radius: 12px;
+}
+.sound-card-extra:hover,
+.sound-card-extra[aria-pressed='true'] {
+  border-color: var(--sun);
+}
+.sound-card-words {
+  display: grid;
+  gap: 4px;
+  font-size: 20px;
+}
+.wave {
+  flex: 1;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wave i {
+  width: 5px;
+  border-radius: 3px;
+  background: #6f84a3;
+}
+.wave .is-on {
+  background: var(--sun);
+}
+.wave-voice {
+  width: min(100%, 356px);
+}
+.wave-voice i {
+  background: var(--ink);
+}

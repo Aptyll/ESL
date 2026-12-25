@@ -83,7 +83,9 @@
   display: flex;
   flex-direction: column;
 }
-.pa-set .pa-scene {
+.pa-set .pa-scene,
+.pa-cover {
+  aspect-ratio: 4 / 3;
   border-radius: 0;
 }
 .pa-set-text {
@@ -106,7 +108,17 @@
 }
 
 .pa-player {
-  padding-top: 16px;
+  min-height: 100dvh;
+  padding-top: 18px;
+  padding-bottom: 0;
+  grid-template-rows: auto 1fr;
+  align-content: stretch;
+}
+.pa-alone {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
 }
 .pa-top {
   display: flex;
@@ -115,8 +127,8 @@
 }
 .pa-bar {
   flex: 1;
-  height: 12px;
-  border-radius: 6px;
+  height: 14px;
+  border-radius: 7px;
   background: var(--line);
   overflow: hidden;
 }
@@ -135,10 +147,6 @@
   display: grid;
   gap: 18px;
   align-content: start;
-}
-.pa-play {
-  justify-self: start;
-  min-width: 200px;
 }
 .pa-source {
   padding: 18px 20px;
@@ -204,7 +212,7 @@
   outline: 4px solid var(--sea);
   outline-offset: 3px;
 }
-.pa-option.is-answer {
+.pa-option.is-answer.is-answer {
   border-color: var(--pine);
   background: #e2f3ea;
   color: var(--pine);
@@ -255,12 +263,15 @@
 }
 .pa-record {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   justify-items: center;
+  text-align: center;
+  font-size: 20px;
 }
 .pa-mic {
-  width: 104px;
-  height: 104px;
+  width: 132px;
+  height: 132px;
+  border: 10px solid var(--pale);
   border-radius: 50%;
   background: var(--coral);
   color: var(--paper);
@@ -268,12 +279,12 @@
   place-items: center;
 }
 .pa-mic.is-on {
-  box-shadow: 0 0 0 9px rgb(240 96 63 / 28%);
+  border-color: #fbd3c8;
   animation: pa-pulse 1.2s ease-in-out infinite alternate;
 }
 @keyframes pa-pulse {
   to {
-    box-shadow: 0 0 0 16px rgb(240 96 63 / 16%);
+    box-shadow: 0 0 0 8px rgb(240 96 63 / 16%);
   }
 }
 .pa-paper {
@@ -292,7 +303,6 @@
   gap: 12px;
 }
 .pa-actions .btn {
-  scroll-margin-bottom: calc(var(--tabbar) + 20px);
   flex: 1 1 180px;
 }
 @media (min-width: 760px) {
@@ -312,4 +322,279 @@
     max-height: 30dvh;
     object-fit: contain;
   }
+}
+
+/* The picture answers of a listening set. */
+.pa-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  font-family: var(--font-body);
+}
+.pa-cover {
+  width: 100%;
+  overflow: hidden;
+  padding: 14px;
+  background: var(--sky);
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / 1fr 1fr;
+  gap: 10px;
+}
+.pa-cover .pa-diagram {
+  min-height: 0;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.pa-pictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pa-picture {
+  position: relative;
+  height: clamp(120px, 19.5dvh, 250px);
+  padding: 10px 6px;
+  border-radius: 18px;
+  background: var(--pale);
+  cursor: pointer;
+}
+.pa-picture input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.pa-picture:has(input:checked) {
+  background: #fff3cf;
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+.pa-picture:has(input:focus-visible) {
+  outline: 4px solid var(--sea);
+  outline-offset: 3px;
+}
+.pa-picture:has(input:disabled) {
+  cursor: default;
+}
+.pa-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+}
+.pa-picture.is-answer.is-answer {
+  background: #e2f3ea;
+  box-shadow: inset 0 0 0 5px var(--pine);
+}
+.is-answer .pa-badge {
+  background: var(--pine);
+}
+.pa-picture.is-wrong.is-wrong {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 4px var(--coral);
+}
+.is-wrong .pa-badge {
+  background: var(--coral);
+}
+.pa-picture.is-rest .pa-diagram {
+  opacity: 0.45;
+}
+
+/* A question. The button stays in reach at the bottom of the screen. */
+.pa-question {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.pa-alone,
+.pa-alone .pa-work,
+.pa-alone .pa-question {
+  align-content: stretch;
+}
+.pa-alone .pa-question {
+  height: 100%;
+  grid-template-rows: auto auto 1fr;
+}
+.pa-hearing {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.pa-ask {
+  font-size: clamp(29px, 4vw, 44px);
+}
+.pa-foot {
+  position: sticky;
+  bottom: 0;
+  align-self: end;
+  padding: 10px 0 max(20px, env(safe-area-inset-bottom));
+  background: var(--paper);
+  display: grid;
+  gap: 12px;
+}
+.pa-foot.pa-actions {
+  display: flex;
+}
+
+/* Speaking: the picture, the words, and the student's turn. */
+.pa-talk {
+  display: grid;
+  gap: 20px;
+  grid-template-rows: auto auto auto 1fr;
+}
+.pa-talk h1 {
+  font-size: clamp(29px, 3.6vw, 44px);
+}
+.pa-talk-work {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.pa-talk-help {
+  margin-top: 10px;
+}
+.pa-starter {
+  font-size: 25px;
+}
+.pa-gap {
+  display: inline-block;
+  width: 70px;
+  border-bottom: 3px solid var(--ink);
+}
+.pa-wordlist strong {
+  margin-right: 6px;
+}
+@media (max-width: 759px) {
+  .pa-talk > .pa-scene {
+    height: 27dvh;
+    border-radius: 24px;
+  }
+  .pa-ask:has(+ .hear) {
+    font-size: 26px;
+  }
+  /* The words come before the microphone, so that they are in view while speaking. */
+  .pa-talk,
+  .pa-talk-work {
+    gap: 14px;
+  }
+  .pa-talk-work:has(.pa-record) {
+    display: contents;
+  }
+  .pa-talk .pa-record {
+    order: 1;
+  }
+  .pa-talk .pa-foot {
+    order: 2;
+  }
+  .pa-talk .pa-source {
+    padding: 12px 16px;
+  }
+  .pa-talk-help {
+    margin-top: 4px;
+  }
+  .pa-starter {
+    font-size: 22px;
+  }
+  .pa-gap {
+    width: 54px;
+  }
+  .pa-actions .btn {
+    flex-basis: 130px;
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 20px;
+  }
+  .pa-mic {
+    width: 96px;
+    height: 96px;
+    border-width: 8px;
+  }
+}
+@media (min-width: 760px) {
+  .pa-with-pictures.pa-question {
+    grid-template: auto 1fr / 1fr 1.1fr;
+    column-gap: 32px;
+  }
+  .pa-with-pictures .pa-pictures {
+    grid-area: 1 / 2 / 3 / 3;
+    align-content: start;
+  }
+  .pa-picture {
+    height: clamp(140px, calc(50dvh - 70px), 320px);
+  }
+  .pa-with-pictures .pa-foot {
+    align-self: start;
+  }
+  .pa-talk {
+    grid-template: 'scene work' 1fr 'words foot' auto / 1.45fr 1fr;
+    column-gap: 36px;
+  }
+  .pa-with-pictures .pa-ask {
+    font-size: clamp(29px, 2.7vw, 36px);
+  }
+  .pa-talk > .pa-scene {
+    grid-area: scene;
+    height: auto;
+    max-height: calc(100dvh - 252px);
+  }
+  .pa-talk-work {
+    grid-area: work;
+    grid-template-rows: auto auto 1fr;
+  }
+  .pa-record {
+    align-self: center;
+  }
+  .pa-wordlist {
+    grid-area: words;
+    padding-bottom: 20px;
+  }
+  .pa-talk .pa-foot {
+    grid-area: foot;
+  }
+}
+/* Laptops with a short browser window. */
+@media (min-width: 760px) and (max-height: 760px) {
+  .pa-talk h1 {
+    font-size: 34px;
+  }
+  .pa-talk-work,
+  .pa-talk {
+    row-gap: 12px;
+  }
+  .pa-talk-help {
+    margin-top: 4px;
+  }
+  .pa-talk .pa-source {
+    padding: 10px 18px;
+  }
+  .pa-record {
+    gap: 8px;
+  }
+  .pa-mic {
+    width: 100px;
+    height: 100px;
+    border-width: 8px;
+  }
+  .pa-player {
+    padding-top: 12px;
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-mic.is-on {
+    animation: none;
+  }
+}
+.pa-gap-end {
+  white-space: nowrap;
 }

@@ -4,7 +4,7 @@ import { Hear, Help } from '../shell/ui';
 import { Finished, PracticeFrame } from './PracticeFrame';
 import { loadDraft, saveDraft, saveResult } from './progress';
 import { useGoals } from './useGoals';
-import type { PracticeSet } from './types';
+import type { SetWith } from './types';
 import { Words } from './Words';
 
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
@@ -12,7 +12,7 @@ const countSentences = (text: string) => Math.max(1, text.split(/[.!?]+\s*/).fil
 /** Enough to be a real try, low enough for a student who is just starting to write. */
 const FEWEST_WORDS = 5;
 
-export function WritingPractice({ set }: { set: PracticeSet }) {
+export function WritingPractice({ set }: { set: SetWith<'writing'> }) {
   const task = set.writing;
   const goals = useGoals('writing');
   const [text, setText] = useState(() => loadDraft(task.id));

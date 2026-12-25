@@ -3,7 +3,7 @@ import { SKILLS, type Skill } from './lesson/content';
 import { useProfile } from './lib/profiles';
 import { go, useRoute } from './lib/router';
 import { PracticeArea } from './practice/PracticeArea';
-import { isPracticeRoute } from './practice/routes';
+import { isPracticeRoute, isPracticeSetRoute } from './practice/routes';
 import { LessonPage, SkillPage } from './screens/LessonPage';
 import { LevelPage } from './screens/LevelPage';
 import { PathPage } from './screens/PathPage';
@@ -17,12 +17,13 @@ export function App() {
   const route = useRoute() || 'path';
   if (!profile) return <Welcome />;
 
-  // Lessons fill the screen, without the tabs.
+  // Lessons and practice sets fill the screen, without the tabs.
   const lesson = /^lesson-(.+)$/.exec(route)?.[1];
   if (lesson) return <LessonPage key={route} id={lesson} />;
   const skill = /^skill-(.+)$/.exec(route)?.[1] as Skill | undefined;
   if (skill && SKILLS.includes(skill)) return <SkillPage key={route} skill={skill} />;
 
+  if (isPracticeSetRoute(route)) return <PracticeArea route={route} />;
   if (route === 'session') return <SessionPage />;
 
   return (

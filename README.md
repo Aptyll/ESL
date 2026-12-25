@@ -24,6 +24,7 @@ npm run build    # type check, then build to dist/
 | `src/session/` | What comes next in the day's 20 minutes (`#session`) |
 | `src/goals/` | Daily and weekly goals and progress |
 | `src/practice/` | Practice in the style of the ACCESS test |
+| `src/sound/` | The dark listening card and the sound waves, shared by lessons and practice |
 | `content/level-N/` | Source of a level's lessons and pictures |
 | `public/levels/N/` | What the site loads, built from `content/`. Do not edit by hand |
 

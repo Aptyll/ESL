@@ -14,6 +14,7 @@ const paths = {
   words: 'M4 18L8.500 6 13 18M5.500 14h6M17.500 12a3 3 0 1 0 0 6 3 3 0 0 0 0-6M20.500 11.500V18',
   stop: 'M7 7h10v10H7z',
   play: 'M8 5l11 7-11 7z',
+  again: 'M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5',
   plus: 'M12 5v14M5 12h14',
 } as const;
 export type IconName = keyof typeof paths;
