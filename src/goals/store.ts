@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react';
-import { currentProfile, loadFor, saveFor, useProfile } from '../lib/profiles';
+import { type Profile, currentProfile, loadFor, saveFor, useProfile } from '../lib/profiles';
 import {
   choosePlan,
   dateKey,
+  planFor,
   readState,
   record,
   type Activity,
@@ -14,17 +15,19 @@ import {
 /** Goals of the current student, kept on this device through lib/profiles. */
 const KEY = 'goals';
 
-let cache: { student: string | null; state: GoalsState } | null = null;
+let cache: { student: Profile | null; state: GoalsState } | null = null;
 const listeners = new Set<() => void>();
 
 export function getGoals(): GoalsState {
-  const student = currentProfile()?.id ?? null;
-  if (cache?.student !== student) cache = { student, state: readState(loadFor<unknown>(KEY, null)) };
+  const student = currentProfile();
+  // The profile is a new object after any edit, so a changed grade also reloads.
+  if (cache?.student !== student)
+    cache = { student, state: readState(loadFor<unknown>(KEY, null), planFor(student?.grade ?? 4)) };
   return cache.state;
 }
 
 function save(state: GoalsState) {
-  cache = { student: currentProfile()?.id ?? null, state };
+  cache = { student: currentProfile(), state };
   saveFor(KEY, state);
   listeners.forEach((l) => l());
 }

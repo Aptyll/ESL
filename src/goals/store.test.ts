@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addProfile, choosePerson, currentProfile } from '../lib/profiles';
+import { addProfile, choosePerson, currentProfile, updateProfile } from '../lib/profiles';
 import { getGoals, recordActivity } from './store';
 
 describe('recordActivity', () => {
@@ -16,5 +16,12 @@ describe('recordActivity', () => {
     expect(getGoals().days).toEqual({});
     choosePerson(first);
     expect(Object.values(getGoals().days)[0].items.speaking).toBe(6);
+  });
+
+  it('starts the youngest students with smaller goals and no writing', () => {
+    addProfile({ name: 'Three', avatar: 'heron', lang: 'en', grade: 0 });
+    expect(getGoals().plan).toEqual({ skills: ['listening', 'speaking', 'reading'], size: 3 });
+    updateProfile({ grade: 3 });
+    expect(getGoals().plan.size).toBe(5);
   });
 });

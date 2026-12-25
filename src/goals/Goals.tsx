@@ -1,11 +1,13 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import night from '../assets/scenes/night.svg';
 import rocket from '../assets/rocket.svg';
+import { useProfile } from '../lib/profiles';
 import { Icon, type IconName } from '../shell/Icon';
 import { Hear, Help } from '../shell/ui';
 import {
-  SIZES,
   WEEK_TARGETS,
+  isYoung,
+  sizesFor,
   skillProgress,
   skillToTryNext,
   todayGoals,
@@ -230,7 +232,7 @@ const PAIRS: Skill[][] = [
   ['reading', 'writing'],
 ];
 
-function MyGoals({ state: { plan, weekTarget } }: { state: GoalsState }) {
+function MyGoals({ state: { plan, weekTarget }, grade }: { state: GoalsState; grade: number }) {
   return (
     <section className="goals-card">
       <Heading line={TEXT.myGoals} hear={`${TEXT.pickSkills.en}. ${TEXT.pickSize.en} ${TEXT.pickDays.en}`} />
@@ -251,7 +253,7 @@ function MyGoals({ state: { plan, weekTarget } }: { state: GoalsState }) {
       />
       <Choice
         title={TEXT.pickSize}
-        options={SIZES.map((n) => ({ value: n, label: String(n), content: n }))}
+        options={sizesFor(grade).map((n) => ({ value: n, label: String(n), content: n }))}
         isPicked={(n) => n === plan.size}
         onPick={(size) => savePlan({ ...plan, size })}
       />
@@ -279,6 +281,7 @@ export function GoalsSummary({ onStart }: Props) {
 
 /** The full goals and progress screen. */
 export function GoalsPage({ onStart }: Props) {
+  const grade = useProfile()?.grade ?? 4;
   const state = useGoals();
   const now = useNow();
   return (
@@ -289,8 +292,9 @@ export function GoalsPage({ onStart }: Props) {
         <ThisWeek state={state} now={now} />
       </div>
       <div>
-        <MySkills state={state} now={now} onStart={onStart} />
-        <MyGoals state={state} />
+        {/* Bars and counts add reading without helping a child of five or six choose what to do. */}
+        {!isYoung(grade) && <MySkills state={state} now={now} onStart={onStart} />}
+        <MyGoals state={state} grade={grade} />
       </div>
     </div>
   );
