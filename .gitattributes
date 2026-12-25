@@ -1,0 +1,4 @@
+# The built site, written by .github/workflows/publish.yml
+/index.html linguist-generated -diff
+/assets/** linguist-generated -diff
+/levels/** linguist-generated -diff

@@ -26,6 +26,15 @@ npm run build    # type check, then build to dist/
 | `content/level-N/` | Source of a level's lessons and pictures |
 | `public/levels/N/` | What the site loads, built from `content/`. Do not edit by hand |
 
+## Publishing
+
+GitHub Pages serves the root of `main` (Settings > Pages > Deploy from a branch > `main`, `/ (root)`). After each push to `main`, `.github/workflows/publish.yml` tests and builds the site and commits the result to the root.
+
+- `index.html`, `assets/`, `levels/` and `favicon.svg` in the root are the built site. **Never edit or commit them by hand.**
+- The page's source is `app.html`. Put pictures and audio in `public/`.
+- Use relative addresses such as `./levels/1/level.json`, never `/levels/...`, because the site lives under `/ESL/`.
+- Link between pages with `#name`, so a refresh always works.
+
 ## Rules
 
 - **Student data stays on the device.** The repository and the site hold no student information. Nicknames, progress and recordings are never sent anywhere.
