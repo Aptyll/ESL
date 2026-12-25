@@ -1,6 +1,6 @@
 import { GoalsDone, GoalsPage } from './goals';
 import { SKILLS, type Skill } from './lesson/content';
-import { useProfile } from './lib/profiles';
+import { updateProfile, useProfile } from './lib/profiles';
 import { go, useRoute } from './lib/router';
 import { PracticeArea } from './practice/PracticeArea';
 import { isPracticeRoute } from './practice/routes';
@@ -20,6 +20,8 @@ export function App() {
   // Lessons fill the screen, without the tabs.
   const lesson = /^lesson-(.+)$/.exec(route)?.[1];
   if (lesson) return <LessonPage key={route} id={lesson} />;
+  const review = /^review-(.+)$/.exec(route)?.[1];
+  if (review) return <LessonPage key={route} id={review} review />;
   const skill = /^skill-(.+)$/.exec(route)?.[1] as Skill | undefined;
   if (skill && SKILLS.includes(skill)) return <SkillPage key={route} skill={skill} />;
 
@@ -28,7 +30,7 @@ export function App() {
   if (route === 'goals-done') return <GoalsDone level={currentStop.n} onClose={() => go('today')} />;
 
   return (
-    <Shell route={route} profile={profile}>
+    <Shell route={route} profile={profile} lang={profile.lang} onLang={(lang) => updateProfile({ lang })}>
       {page(route)}
     </Shell>
   );

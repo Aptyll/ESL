@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { type Level, type Step, prepare, skillOf } from './content';
+import { type Level, type Step, idsOf, prepare, skillOf } from './content';
 import { advance, answerOf, completeLesson, finished, nextLesson, noProgress, practiceSteps, resultsOf, resume, saveRun, startRun, targetOf } from './logic';
 
 const level = prepare(JSON.parse(readFileSync('public/levels/1/level.json', 'utf8')) as Level);
@@ -79,8 +79,8 @@ describe('Level 1 content', () => {
   });
   it('can be answered in every step', () => {
     for (const l of level.lessons)
-      for (const s of l.steps) {
-        if (s.type !== 'sight') expect(level.items[s.id], `${l.id} ${s.type}`).toBeDefined();
+      for (const s of [...l.warmup!, ...l.steps, ...l.review!]) {
+        for (const id of idsOf(s)) expect(level.items[id], `${l.id} ${s.type}`).toBeDefined();
         if ('choices' in s) expect(s.choices).toContain(answerOf(s));
         if ('tiles' in s) expect([...s.tiles].sort()).toEqual([...targetOf(s, level.items[s.id])].sort());
       }

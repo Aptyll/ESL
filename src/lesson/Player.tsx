@@ -4,8 +4,8 @@ import { useRecorder } from '../lib/useRecorder';
 import { Icon } from '../shell/Icon';
 import { useProfile } from '../lib/profiles';
 import { Hear, Help } from '../shell/ui';
-import { type Item, type Level, type Skill, type Step, pictureUrl, skillOf } from './content';
-import { type ChoiceStep, type Run, type TileStep, advance, answerOf, finished, startRun, targetOf } from './logic';
+import { type Item, type Level, type Skill, type Step, idsOf, pictureUrl, skillOf } from './content';
+import { type ChoiceStep, type Run, type TileStep, advance, answerOf, finished, shuffle, startRun, targetOf } from './logic';
 import './lesson.css';
 
 interface Props {
@@ -32,12 +32,13 @@ const asks: Record<Step['type'], [string, string]> = {
   spell: ['Build the word.', 'Forma la palabra.'],
   order: ['Build the sentence.', 'Forma la oración.'],
   say: ['Listen. Then you say it.', 'Escucha. Luego dilo tú.'],
+  match: ['Match. Tap a picture, then its word.', 'Une cada dibujo con su palabra.'],
   do: ['Listen. Do it!', 'Escucha. ¡Hazlo!'],
 };
 /** In these the words are what the student must work out, so nothing is read aloud first. */
-const silent: Step['type'][] = ['read', 'label', 'cloze'];
+const silent: Step['type'][] = ['read', 'label', 'cloze', 'match'];
 const itemOf = (level: Level, s: Step): Item =>
-  s.type === 'sight' ? { text: s.text, pic: '', kind: 'word' } : level.items[s.id];
+  s.type === 'sight' ? { text: s.text, pic: '', kind: 'word' } : level.items[idsOf(s)[0]];
 const hear = (i: Item, rate?: number) => void speak(i.say ?? i.text, rate);
 
 export function Player({ level, steps, check = false, onItem, from, onStep, onFinish, onQuit }: Props) {
@@ -125,7 +126,7 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
 
   const solve = () => {
     setReady(true);
-    hear(item);
+    if (step.type !== 'match') hear(item);
   };
   const picture = item.pic && <Picture level={level} pic={item.pic} />;
   const word = <p className={item.text.length > 12 ? 'word long' : 'word'}>{item.text}</p>;
@@ -192,6 +193,7 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
             )}
           </>
         )}
+        {step.type === 'match' && <Match level={level} ids={step.ids} onWrong={() => setMissed(true)} onDone={solve} />}
         {'choices' in step && (
           <>
             {(step.type === 'listen' || step.type === 'sight') && sound}
@@ -307,6 +309,58 @@ function Choices({
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/** Pictures on one side, words on the other. A pair locks when it is right. */
+function Match({ level, ids, onWrong, onDone }: { level: Level; ids: string[]; onWrong: () => void; onDone: () => void }) {
+  const [pictures] = useState(() => shuffle(ids));
+  const [words] = useState(() => shuffle(ids));
+  const [picked, setPicked] = useState<{ side: 'picture' | 'word'; id: string } | null>(null);
+  const [paired, setPaired] = useState<string[]>([]);
+  const [shake, setShake] = useState<string | null>(null);
+  const pick = (side: 'picture' | 'word', id: string) => {
+    if (side === 'word') hear(level.items[id]);
+    // Either side can go first, and a second tap on the same side changes the choice.
+    if (!picked || picked.side === side) return setPicked({ side, id });
+    setPicked(null);
+    if (picked.id !== id) {
+      setShake(`${side} ${id}`);
+      return onWrong();
+    }
+    const now = [...paired, id];
+    setPaired(now);
+    if (now.length === ids.length) onDone();
+  };
+  const button = (side: 'picture' | 'word', id: string, i: number) => {
+    const done = paired.includes(id);
+    const on = picked?.side === side && picked.id === id;
+    const { text, pic } = level.items[id];
+    return (
+      <button
+        key={id}
+        type="button"
+        className={[side, done && 'done', shake === `${side} ${id}` && 'shake'].filter(Boolean).join(' ')}
+        disabled={done}
+        aria-pressed={on}
+        aria-label={side === 'picture' ? `Picture ${i + 1}${done ? `, ${text}` : ''}` : text}
+        onAnimationEnd={() => setShake(null)}
+        onClick={() => pick(side, id)}
+      >
+        {side === 'picture' ? <Picture level={level} pic={pic} /> : text}
+        {done && (
+          <span className="pair">
+            {paired.indexOf(id) + 1}
+          </span>
+        )}
+      </button>
+    );
+  };
+  return (
+    <div className="match">
+      <div>{pictures.map((id, i) => button('picture', id, i))}</div>
+      <div>{words.map((id, i) => button('word', id, i))}</div>
     </div>
   );
 }
