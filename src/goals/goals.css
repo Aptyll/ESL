@@ -108,7 +108,7 @@ ol.goals-week {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
 }
 .goals-week li {
