@@ -40,7 +40,7 @@ export interface SavedRun {
   steps: string;
   run: Run;
 }
-const keyOf = (s: Step) => `${s.type}:${s.type === 'sight' ? s.text : 'key' in s ? s.key : idsOf(s).join()}`;
+const keyOf = (s: Step) => `${s.type}:${s.type === 'sight' ? s.text : 'key' in s ? s.key : s.type === 'question' ? s.ask : idsOf(s).join()}`;
 const signature = (steps: Step[]) => steps.map(keyOf).join(' ');
 export const saveRun = (page: string, steps: Step[], run: Run): SavedRun => ({ page, steps: signature(steps), run });
 export const resume = (saved: SavedRun | null, page: string, steps: Step[]): Run | null =>
