@@ -12,6 +12,8 @@ export interface Item {
 export type Step = StepKind & {
   /** Too hard before this grade (0 is kindergarten). */
   minGrade?: number;
+  /** Too young after this grade. */
+  maxGrade?: number;
 };
 type StepKind =
   | { type: 'learn' | 'say' | 'do'; id: string }
@@ -19,7 +21,8 @@ type StepKind =
   | { type: 'sight'; text: string; choices: string[] }
   | { type: 'cloze'; id: string; blank: string; choices: string[] }
   | { type: 'spell'; id: string; copy?: boolean; tiles: string[] }
-  | { type: 'order'; id: string; tiles: string[] };
+  | { type: 'order'; id: string; tiles: string[] }
+  | { type: 'match'; ids: string[] };
 export interface Unit {
   id: string;
   title: string;
@@ -37,7 +40,11 @@ export interface Lesson {
   es?: string;
   /** A check has no second tries and keeps the best score. */
   check?: boolean;
+  /** Words from earlier days, played before the steps on the first time through. */
+  warmup?: Step[];
   steps: Step[];
+  /** Mixed practice, played as its own part after the lesson. */
+  review?: Step[];
 }
 export interface Level {
   level: number;
@@ -55,6 +62,7 @@ const skills: Record<Step['type'], Skill | null> = {
   sight: 'listening',
   do: 'listening',
   read: 'reading',
+  match: 'reading',
   label: 'reading',
   say: 'speaking',
   cloze: 'writing',
@@ -65,11 +73,24 @@ export const skillOf = (s: Step) => skills[s.type];
 
 /** Lessons can gain new kinds of steps before the site learns to show them. Those are left out. */
 export function prepare(level: Level): Level {
-  return { ...level, lessons: level.lessons.map((l) => ({ ...l, steps: l.steps.filter((s) => s.type in skills) })) };
+  const known = (steps: Step[] = []) => steps.filter((s) => s.type in skills);
+  return {
+    ...level,
+    lessons: level.lessons.map((l) => ({
+      ...l,
+      warmup: known(l.warmup),
+      steps: known(l.steps),
+      review: known(l.review),
+    })),
+  };
 }
 
 /** The steps of a lesson that suit a grade. */
-export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => (s.minGrade ?? 0) <= grade);
+export const fits = (s: Step, grade: number) => (s.minGrade ?? 0) <= grade && grade <= (s.maxGrade ?? 12);
+export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => fits(s, grade));
+
+/** The items a step is about. A sight word is not an item. */
+export const idsOf = (s: Step): string[] => (s.type === 'match' ? s.ids : s.type === 'sight' ? [] : [s.id]);
 
 export const pictureUrl = (level: number, pic: string) => `./levels/${level}/pictures/${pic}.svg`;
 
@@ -101,5 +122,7 @@ export function useLevel(n: number): { level: Level | null; failed: boolean; ret
       live = false;
     };
   }, [n, attempt]);
-  return { ...state, retry: () => setAttempt((a) => a + 1) };
+  // While another level loads, the old one must not be shown as the new one.
+  const level = state.level?.level === n ? state.level : null;
+  return { level, failed: state.failed, retry: () => setAttempt((a) => a + 1) };
 }

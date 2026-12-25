@@ -1,25 +1,30 @@
 .path-page {
+  --panel: 430px;
+  --map-height: calc(100dvh - var(--topbar));
   display: grid;
-  /* The map is as wide as fits the window's height, and the goals take the rest. */
-  grid-template-columns: minmax(0, calc((100dvh - var(--topbar)) * 1048 / 824)) minmax(372px, 1fr);
-  background: linear-gradient(var(--paper) 0 0) right / 372px 100% no-repeat;
+  /* The map fills the window beside the panel, up to about twice as wide as it is tall. */
+  grid-template-columns: minmax(0, calc(var(--map-height) * 2)) minmax(var(--panel), 1fr);
 }
 .path-page aside {
   background: var(--paper);
-  padding: 30px clamp(20px, 2.4vw, 40px);
+  padding: clamp(18px, 3vh, 32px) 28px;
 }
 .path-page aside > * {
-  max-width: 520px;
+  max-width: 480px;
   margin-inline: auto;
 }
 .map {
-  position: relative;
+  position: sticky;
+  top: 0;
   align-self: start;
+  height: var(--map-height);
 }
+/* The drawing stretches a little to fit, and the levels are placed in percent, so they stay on it. */
 .map picture img {
   width: 100%;
-  height: auto;
-  aspect-ratio: 1048 / 824;
+  height: 100%;
+  position: absolute;
+  object-fit: fill;
 }
 .hello {
   position: absolute;
@@ -37,8 +42,8 @@
 }
 .stop {
   position: absolute;
-  left: var(--x);
-  top: var(--y);
+  left: var(--wide-x);
+  top: var(--wide-y);
   width: 0;
   height: 0;
 }
@@ -64,6 +69,11 @@
 .stop button:hover .dot {
   transform: scale(1.08);
 }
+.passed .dot {
+  background: #fff;
+  color: var(--pine);
+  border-color: var(--pine);
+}
 .current button {
   transform: translate(-50%, -42px);
 }
@@ -87,17 +97,27 @@
   display: block;
   font-size: 16px;
 }
+@media (min-width: 1101px) and (min-aspect-ratio: 185/100) {
+  .stop {
+    left: var(--wider-x);
+    top: var(--wider-y);
+  }
+}
 @media (max-width: 1100px) {
   .path-page {
     grid-template-columns: 1fr;
-    background: none;
+  }
+  .map {
+    position: relative;
+    height: auto;
+    aspect-ratio: 1048 / 824;
   }
 }
 @media (max-width: 640px) {
   .path-page aside {
     display: none; /* phones have the Today tab */
   }
-  .map picture img {
+  .map {
     aspect-ratio: 390 / 700;
   }
   .hello {
@@ -117,9 +137,9 @@
     color: var(--ink);
   }
   .stop {
-    left: var(--tx);
+    left: var(--tall-x);
     scroll-margin: 60px 0 calc(var(--tabbar) + 90px);
-    top: var(--ty);
+    top: var(--tall-y);
   }
   .stop button {
     transform: translate(-50%, -25px);
