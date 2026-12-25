@@ -265,7 +265,8 @@ ol.goals-week {
 /* The scene above the Today page */
 .goals-scene {
   min-height: 190px;
-  background: var(--sky) right bottom / cover no-repeat;
+  /* The drawing goes on past its edges, so a wide window shows more shore instead of a closer one. */
+  background: var(--sky) 0 0 / 100% 100% no-repeat;
 }
 .goals-scene > div {
   max-width: 1160px;
@@ -354,5 +355,64 @@ ol.goals-week {
   .goals-sky img {
     height: 280px;
     margin-bottom: 170px;
+  }
+}
+
+/*
+ * Short laptop windows: beside the map, today and the week must fit without scrolling, and on the
+ * Today page the big button must show without scrolling.
+ */
+@media (min-width: 900px) and (max-height: 760px) {
+  .goals-scene {
+    min-height: 160px;
+  }
+  .goals-scene > div {
+    padding-top: 12px;
+  }
+  .goals-summary {
+    gap: 14px;
+  }
+  .goals .goals-heading {
+    margin-bottom: 0;
+  }
+  .goals .goals-heading h2 {
+    font-size: 25px;
+  }
+  .goals .help {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .goals p {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .goals .goals-list {
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .goals .goals-goal {
+    padding: 3px 8px;
+    border-radius: 16px;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .goals .goals-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .goals .goals-start {
+    min-height: 50px;
+    padding-block: 4px;
+    font-size: 20px;
+  }
+  .goals .goals-week {
+    margin: 8px 0;
+  }
+  .goals .goals-week li {
+    line-height: 1.2;
+  }
+  .goals .goals-day {
+    width: 36px;
+    margin-bottom: 2px;
   }
 }
