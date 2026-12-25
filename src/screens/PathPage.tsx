@@ -4,7 +4,7 @@ import { useProgress } from '../lesson/useProgress';
 import { useProfile } from '../lib/profiles';
 import { go } from '../lib/router';
 import { Hear } from '../shell/ui';
-import { PathMap, placeOf } from './PathMap';
+import { PathMap, placeOf, stops } from './PathMap';
 
 /** Only Level 1 has lessons so far, so every student starts there. */
 export const CURRENT = 1;

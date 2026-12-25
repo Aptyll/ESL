@@ -5,7 +5,7 @@ import wider from '../assets/scenes/path-wider.svg';
 import './path.css';
 
 /** Where each level stands on the three drawings, in percent: wide, wider (short laptop windows), tall (phones). */
-const stops = [
+export const stops = [
   { n: 1, name: 'Entering', place: 'Gulf Shore', wide: [9, 83.7], wider: [7.9, 83.7], tall: [21.8, 87.2] },
   { n: 2, name: 'Emerging', place: 'River Delta', wide: [25.6, 77.7], wider: [22.9, 77.7], tall: [73, 78.5] },
   { n: 3, name: 'Developing', place: 'Pine Woods', wide: [44.8, 83.7], wider: [41.8, 83.7], tall: [27, 68] },
