@@ -12,6 +12,8 @@ export interface Item {
 export type Step = StepKind & {
   /** Too hard before this grade (0 is kindergarten). */
   minGrade?: number;
+  /** Too young after this grade. */
+  maxGrade?: number;
 };
 type StepKind =
   | { type: 'learn' | 'say' | 'do'; id: string }
@@ -84,7 +86,8 @@ export function prepare(level: Level): Level {
 }
 
 /** The steps of a lesson that suit a grade. */
-export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => (s.minGrade ?? 0) <= grade);
+export const fits = (s: Step, grade: number) => (s.minGrade ?? 0) <= grade && grade <= (s.maxGrade ?? 12);
+export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => fits(s, grade));
 
 /** The items a step is about. A sight word is not an item. */
 export const idsOf = (s: Step): string[] => (s.type === 'match' ? s.ids : s.type === 'sight' ? [] : [s.id]);

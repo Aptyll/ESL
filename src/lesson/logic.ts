@@ -1,4 +1,4 @@
-import { type Item, type Level, type Lesson, type Skill, type Step, idsOf, skillOf } from './content';
+import { type Item, type Level, type Lesson, type Skill, type Step, fits, idsOf, skillOf } from './content';
 
 export type ChoiceStep = Extract<Step, { choices: string[] }>;
 export type TileStep = Extract<Step, { tiles: string[] }>;
@@ -107,7 +107,7 @@ export function practiceSteps(level: Level, p: LevelProgress, skill: Skill, grad
   const fromLessons = level.lessons
     .filter((l) => !l.check && l.id in p.done)
     .flatMap((l) => l.steps)
-    .filter((s) => skillOf(s) === skill && (s.minGrade ?? 0) <= grade);
+    .filter((s) => skillOf(s) === skill && fits(s, grade));
   // Speaking needs no wrong answers, so every word the student has met will do.
   const pool: Step[] =
     skill === 'speaking'

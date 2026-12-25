@@ -1,6 +1,6 @@
 import { GoalsDone, GoalsPage } from './goals';
 import { SKILLS, type Skill } from './lesson/content';
-import { useProfile } from './lib/profiles';
+import { updateProfile, useProfile } from './lib/profiles';
 import { go, useRoute } from './lib/router';
 import { PracticeArea } from './practice/PracticeArea';
 import { isPracticeRoute } from './practice/routes';
@@ -28,7 +28,7 @@ export function App() {
   if (route === 'session') return <SessionPage />;
 
   return (
-    <Shell route={route} profile={profile}>
+    <Shell route={route} profile={profile} lang={profile.lang} onLang={(lang) => updateProfile({ lang })}>
       {page(route)}
     </Shell>
   );
