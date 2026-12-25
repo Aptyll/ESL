@@ -64,6 +64,22 @@ article.long-text .hear {
 .meaning {
   justify-content: center;
 }
+/* A text to open again beside a speaking or writing task. */
+.long-source {
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: var(--pale);
+  font-size: 19px;
+  line-height: 1.55;
+}
+.long-source summary {
+  min-height: 32px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.long-source p {
+  margin-top: 12px;
+}
 /* After the first question a phone shows the question first, so that students need not scroll past the text again. */
 @media (max-width: 759px) {
   .long-split.again .long-answer {

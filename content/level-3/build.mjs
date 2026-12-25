@@ -1,6 +1,5 @@
-// Turns the words, texts and pictures into public/levels/3/, checking every item as it goes.
-// --check compares with what is there and writes nothing.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// Turns the words, texts and pictures into public/levels/3/. The work is done in ../long-lessons.mjs.
+import { buildLevel } from '../long-lessons.mjs';
 import { units } from './words.mjs';
 import { pics } from './art.mjs';
 import a from './k-1.mjs';
@@ -8,14 +7,7 @@ import b from './2-5.mjs';
 import c from './6-12.mjs';
 import finalTexts from './check.mjs';
 
-let seed = 11;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const shuffle = x => { x = [...x]; for (let i = x.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [x[i], x[j]] = [x[j], x[i]]; } return x; };
-const fail = m => { throw new Error(m); };
-
-/** One lesson holds the steps of all three versions. The site shows a student only the steps for their grade. */
 const bands = { a: { min: 0, max: 1, texts: a }, b: { min: 2, max: 5, texts: b }, c: { min: 6, max: 12, texts: c } };
-/** Pictures beside the texts, by topic and version: [listening, reading]. A text's own `pic` comes first. */
 const textPics = {
   teamwork: { a: ['turns', 'solve'], b: ['team', 'suggest'], c: ['responsible', 'compromise'] },
   storms: { a: ['inside', 'thunder'], b: ['warning', 'lightning'], c: ['warning', 'storm'] },
@@ -29,165 +21,8 @@ const textPics = {
   voting: { a: ['vote', 'rule'], b: ['community', 'vote'], c: ['debate'] },
 };
 
-const items = {};
-for (const u of units) {
-  u.by = { a: [], b: [], c: [] };
-  for (const [key, [groups, es, mean, use, wrong, text = key]] of Object.entries(u.words)) {
-    const id = `${u.id}.${key}`, at = use.indexOf(text);
-    if (at < 0 || /\w/.test(use[at - 1] ?? '') || /\w/.test(use[at + text.length] ?? '')) fail(`"${text}" is not a word in: ${use}`);
-    if (use.indexOf(text, at + 1) >= 0) fail(`"${text}" twice in: ${use}`);
-    if (new RegExp(`\\b${text}\\b`, 'i').test(mean)) fail(`meaning gives away ${text}`);
-    if (Object.values(items).some(i => i.text === text)) fail(`repeated word ${text}`);
-    if (wrong.length !== 2 || wrong.includes(text)) fail(`wrong answers of ${text}`);
-    items[id] = { text, es, mean, use, pic: key, kind: 'word' };
-    items[`${id}.use`] = { text: use, pic: key, kind: 'phrase', blank: text, wrong };
-    for (const g of groups) u.by[g].push(id);
-  }
-  for (const g in bands) if (u.by[g].length !== 6) fail(`${u.id} ${g} has ${u.by[g].length} words`);
-}
-
-const word = id => ({ type: 'learn', id });
-const sentence = id => `${id}.use`;
-const say = id => ({ type: 'say', id });
-const cloze = id => { const i = items[sentence(id)]; return { type: 'cloze', id: sentence(id), blank: i.blank, choices: shuffle([i.blank, ...i.wrong]), minGrade: 1 }; };
-const match = ids => ({ type: 'match', ids: shuffle(ids).slice(0, 4) });
-// Pictures of these are too alike to be a wrong answer for each other.
-const alike = [['storm', 'lightning', 'thunder', 'inside', 'safe'], ['graph', 'most', 'fewest', 'compare'], ['more', 'fewer', 'count', 'same'], ['story', 'beginning', 'title', 'end', 'character'], ['long', 'short', 'tall', 'row', 'garden', 'measure'], ['wash', 'soap'], ['longago', 'old', 'past', 'ride'], ['turtle', 'crawl', 'shell', 'protect', 'beach', 'ocean'], ['team', 'share', 'turns', 'agree', 'leader'], ['vote', 'choose', 'rule'], ['favorite', 'better', 'choose', 'because', 'think'], ['new', 'change', 'now']];
-const clash = (x, y) => alike.some(g => g.includes(items[x].pic) && g.includes(items[y].pic));
-const others = (id, near, far, ok = () => true) => {
-  const out = [];
-  for (const o of [...shuffle(near), ...shuffle(far)]) if (out.length < 2 && o !== id && !out.includes(o) && ok(id, o) && out.every(x => ok(x, o))) out.push(o);
-  return out.length === 2 ? out : fail(`not enough choices for ${id}`);
-};
-/** What asks about one word: pictures for the youngest, meanings for the others. */
-const ask = (g, id, near, i) => {
-  const all = units.flatMap(u => u.by[g]);
-  if (g !== 'a') return { type: 'meaning', id, options: shuffle([id, ...others(id, near, all)]).map(x => items[x].text) };
-  return { type: ['listen', 'label', 'listen', 'read'][i % 4], id, choices: shuffle([id, ...others(id, near, all, (x, y) => !clash(x, y))]) };
-};
-const text = (type, key, t, pic) => t.q.map(([question, answer, wrong, why], part) => {
-  if (wrong.length !== 2 || new Set([answer, ...wrong]).size !== 3) fail(`choices of ${question}`);
-  const source = `${t.title ?? ''} ${t.text}`.replace(/\s+/g, ' ');
-  for (const [, quote] of why.matchAll(/"([^"]+)"/g))
-    if (!source.toLowerCase().includes(quote.replace(/[.,!?]$/, '').toLowerCase()) && !question.includes(quote) && !loose.has(quote)) fail(`Not in the text: "${quote}" (${key})`);
-  return { type, key: `${key}-${part + 1}`, title: t.title ?? '', text: t.text, pic: t.pic ?? pic, part, question, answer, options: shuffle([answer, ...wrong]), why };
+buildLevel({
+  level: 3, name: 'Developing', seed: 11, bands, units, pics, textPics, finalTexts,
+  alike: [['storm', 'lightning', 'thunder', 'inside', 'safe'], ['graph', 'most', 'fewest', 'compare'], ['more', 'fewer', 'count', 'same'], ['story', 'beginning', 'title', 'end', 'character'], ['long', 'short', 'tall', 'row', 'garden', 'measure'], ['wash', 'soap'], ['longago', 'old', 'past', 'ride'], ['turtle', 'crawl', 'shell', 'protect', 'beach', 'ocean'], ['team', 'share', 'turns', 'agree', 'leader'], ['vote', 'choose', 'rule'], ['favorite', 'better', 'choose', 'because', 'think'], ['new', 'change', 'now']],
+  loose: ['The rest', 'because', 'while', 'for example', 'However,', 'Yes', 'watch', 'warning'],
 });
-/** Quoted words in an explanation that name a word rather than quote the text. */
-const loose = new Set(['The rest', 'because', 'while', 'for example', 'However,', 'Yes', 'watch', 'warning']);
-const order = (id, t, first = false) => {
-  items[id] ??= { text: t, pic: '', kind: 'phrase' };
-  const parts = t.split(' ');
-  let tiles; do tiles = shuffle(parts); while (tiles.join() === parts.join());
-  return { type: 'order', id, tiles, minGrade: 1 };
-};
-const forBand = (g, steps) => steps.map(s => ({ ...s, minGrade: Math.max(bands[g].min, s.minGrade ?? 0), maxGrade: bands[g].max }));
-
-const lessons = [];
-const add = (unit, day, title, es, build, more = {}) => {
-  const l = { id: `3-${unit}${day ? `-${day}` : ''}`, unit, day: day || 1, title, es, ...more, warmup: [], steps: [], review: [] };
-  for (const g in bands) {
-    const parts = build(g, bands[g].texts);
-    for (const part of ['warmup', 'steps', 'review']) l[part].push(...forBand(g, parts[part] ?? []));
-  }
-  if (more.check) { delete l.warmup; delete l.review; }
-  lessons.push(l);
-};
-
-// How often each word has come up in warm-ups and reviews, so that the rarest goes next
-const used = {};
-const rarest = (ids, n) => { const out = shuffle(ids).sort((x, y) => (used[x] ?? 0) - (used[y] ?? 0)).slice(0, n); for (const x of out) used[x] = (used[x] ?? 0) + 1; return out; };
-
-units.forEach((u, n) => {
-  const known = g => units.slice(0, n).flatMap(v => v.by[g]);
-  const before = (g, n2) => (known(g).length ? rarest(known(g), n2) : []);
-  const warmup = (g, ids) => ids.map((id, i) => (i % 3 === 2 ? cloze(id) : ask(g, id, known(g).length ? known(g) : u.by[g], i)));
-  const unitText = (g, t) => t[u.id] ?? fail(`no ${g} texts for ${u.id}`);
-  const key = (g, k) => `3-${u.id}-${g}-${k}`;
-  const pic = (g, k) => textPics[u.id][g][k];
-
-  add(u.id, 1, 'New words', 'Palabras nuevas', g => {
-    const ids = u.by[g], s = shuffle(ids);
-    return {
-      warmup: warmup(g, before(g, 5)),
-      steps: [
-        ...ids.slice(0, 3).map(word), ...shuffle(ids.slice(0, 3)).map((id, i) => ask(g, id, ids, i)),
-        ...ids.slice(3).map(word), ...shuffle(ids.slice(3)).map((id, i) => ask(g, id, ids, i + 1)),
-        ...s.slice(0, 3).map(cloze), say(sentence(s[3])), say(sentence(s[4])),
-      ],
-      review: [match(ids), ...before(g, 4).map((id, i) => ask(g, id, known(g), i)), ...s.slice(3).map(cloze), say(sentence(s[0])), say(sentence(s[5])), ...before(g, 2).map(id => say(sentence(id)))],
-    };
-  });
-  add(u.id, 2, 'Listen and read', 'Escuchar y leer', (g, t) => {
-    const x = unitText(g, t), s = shuffle(u.by[g]);
-    return {
-      warmup: warmup(g, s.slice(0, 3)),
-      steps: [...text('talk', key(g, 'talk'), x.talk, pic(g, 0)), ...text('passage', key(g, 'read'), x.read, pic(g, 1)), order(key(g, 'join1'), x.order[0]), say(key(g, 'join1'))],
-      review: [match([...s.slice(2, 5), known(g).at(-1) ?? s[0]]), ...s.slice(3).map((id, i) => ask(g, id, u.by[g], i)), ...before(g, 4).map(cloze), ...before(g, 2).map(id => say(sentence(id)))],
-    };
-  });
-  add(u.id, 3, 'Speak and write', 'Hablar y escribir', (g, t) => {
-    const x = unitText(g, t), s = shuffle(u.by[g]);
-    const { prompt, starter, words, check, example } = x.write;
-    return {
-      warmup: warmup(g, s.slice(3)),
-      steps: [
-        order(key(g, 'join2'), x.order[1]), say(key(g, 'join2')),
-        ...x.tell.map(({ q, starter: from, words: w, model }, i) => ({ type: 'tell', key: key(g, `tell-${i + 1}`), question: q, starter: from, words: w, model })),
-        { type: 'compose', key: key(g, 'write'), prompt, starter, words, checklist: check, example },
-      ],
-      review: [...s.slice(0, 3).map(cloze), ...before(g, 5).map((id, i) => ask(g, id, known(g), i)), ...before(g, 3).map(id => say(sentence(id)))],
-    };
-  });
-  // Every sentence starter must be how the example begins, so that students can follow it.
-  for (const g in bands) {
-    const x = unitText(g, bands[g].texts);
-    const plain = s => s.toLowerCase().replace(/[.,!?]/g, '');
-    if (!plain(x.write.example).startsWith(plain(x.write.starter))) fail(`example of ${u.id} ${g} does not begin with its starter`);
-    for (const m of x.tell) if (!plain(m.model).startsWith(plain(m.starter))) fail(`model of "${m.q}" does not begin with "${m.starter}"`);
-  }
-});
-
-add('check', 0, 'Level 3 check', 'Prueba del nivel 3', g => {
-  const picked = units.map(u => shuffle(u.by[g])[0]);
-  return { steps: [
-    ...picked.slice(0, 7).map((id, i) => ask(g, id, units.flatMap(u => u.by[g]), i)), ...picked.slice(7).map(cloze),
-    ...text('talk', `3-check-${g}-talk`, finalTexts[g].talk), ...text('passage', `3-check-${g}-read`, finalTexts[g].read),
-  ] };
-}, { check: true });
-
-// Checks on the finished lessons
-const every = lessons.flatMap(l => [...(l.warmup ?? []), ...l.steps, ...(l.review ?? [])]);
-const wordCount = t => t.split(/\s+/).length;
-let questions = 0, longest = 0;
-const place = [0, 0, 0];
-for (const s of every) {
-  for (const id of s.ids ?? (s.id ? [s.id, ...(s.type === 'cloze' ? [] : (s.choices ?? []))] : [])) items[id] ?? fail(`missing ${id}`);
-  if (s.type === 'match' && new Set(s.ids).size !== 4) fail('bad match');
-  const right = s.type === 'cloze' ? s.blank : s.type === 'meaning' ? items[s.id].text : s.answer ?? s.id, from = s.options ?? s.choices;
-  if (from) { if (from.length !== 3 || new Set(from).size !== 3 || !from.includes(right)) fail(`bad choices ${JSON.stringify(s)}`); place[from.indexOf(right)]++; }
-  if (s.answer) { questions++; if (s.options.every(o => o === s.answer || o.length < s.answer.length)) longest++; }
-  if (s.pic && !pics[s.pic]) fail(`no picture ${s.pic}`);
-}
-for (const i of Object.values(items)) if (i.pic && !pics[i.pic]) fail(`no picture ${i.pic}`);
-if (/[\u2014\u2013]/.test(JSON.stringify([items, lessons]))) fail('long dash in the text');
-if (longest / questions > 0.45) fail(`The right answer is the longest one in ${longest} of ${questions} questions`);
-
-const clean = Object.fromEntries(Object.entries(items).map(([id, { blank, wrong, ...i }]) => [id, i]));
-const doc = { level: 3, name: 'Developing', version: 1, spanish: 'draft', items: clean,
-  units: units.map(u => ({ id: u.id, title: u.title, es: u.es, color: u.color, area: u.area, words: Object.keys(u.words).map(k => `${u.id}.${k}`), phrases: [], sight: [] })), lessons };
-const out = new URL('../../public/levels/3/', import.meta.url);
-const files = { 'level.json': JSON.stringify(doc, null, 1) + '\n' };
-for (const [name, body] of Object.entries(pics)) files[`pictures/${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${body}</svg>\n`;
-const read = f => { try { return readFileSync(new URL(f, out), 'utf8'); } catch { return null; } };
-if (process.argv.includes('--check')) {
-  const old = Object.keys(files).filter(f => read(f) !== files[f]);
-  if (old.length) fail(`Out of date, run "npm run content": ${old.join(', ')}`);
-} else {
-  mkdirSync(new URL('pictures/', out), { recursive: true });
-  for (const f of readdirSync(new URL('pictures/', out))) if (!files[`pictures/${f}`]) rmSync(new URL(`pictures/${f}`, out));
-  for (const [f, body] of Object.entries(files)) writeFileSync(new URL(f, out), body);
-}
-const size = g => lessons.map(l => [l.warmup, l.steps, l.review].map(p => (p ?? []).filter(s => s.minGrade <= bands[g].max && s.maxGrade >= bands[g].min).length).join('+')).join(' ');
-console.log({ words: units.flatMap(u => Object.keys(u.words)).length, lessons: lessons.length, textQuestions: questions, longestIsRight: `${longest}/${questions}`, rightAnswerPosition: place,
-  textLengths: Object.fromEntries(Object.entries(bands).map(([g, x]) => [g, ['talk', 'read'].map(k => { const n = units.map(u => wordCount(x.texts[u.id][k].text)); return `${k} ${Math.min(...n)}-${Math.max(...n)} words`; }).join(', ')])),
-  partsPerLesson: { a: size('a'), b: size('b'), c: size('c') } });

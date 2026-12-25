@@ -6,7 +6,7 @@ import '../../practice/practice.css';
 import { Icon } from '../../shell/Icon';
 import { Hear, Help } from '../../shell/ui';
 import { SoundCard } from '../../sound/SoundCard';
-import type { Level, Step } from '../content';
+import type { Level, Source, Step } from '../content';
 import { Picture, Speak } from '../Player';
 import './level3.css';
 
@@ -233,7 +233,8 @@ function Tell({ level, step, onDone }: Of<'tell'>) {
           <h2>{step.question}</h2>
           <Hear text={step.question} />
         </div>
-        <Starter text={`${step.starter} ...`} />
+        {step.source && <SourceText {...step.source} />}
+        {step.starter && <Starter text={`${step.starter} ...`} />}
         <Words words={step.words} onTap={(w) => void speak(w)} />
         <Speak onDone={() => setSaid(true)} />
         {said && <Example text={step.model} />}
@@ -242,6 +243,19 @@ function Tell({ level, step, onDone }: Of<'tell'>) {
     </>
   );
 }
+
+/** The text the task is about, closed at first so that the question stays in view. */
+const SourceText = ({ title, text }: Source) => (
+  <details className="long-source">
+    <summary>
+      Read "{title}" again
+      <Help es="Lee el texto otra vez" />
+    </summary>
+    {text.split('\n\n').map((p) => (
+      <p key={p}>{p}</p>
+    ))}
+  </details>
+);
 
 const Starter = ({ text }: { text: string }) => (
   <div className="pa-source">
@@ -321,7 +335,8 @@ function Compose({ level, step, onDone }: Of<'compose'>) {
           <h2 id={step.key}>{step.prompt}</h2>
           <Hear text={step.prompt} />
         </div>
-        <Starter text={step.starter} />
+        {step.source && <SourceText {...step.source} />}
+        {step.starter && <Starter text={step.starter} />}
         <Words words={step.words} onTap={(w) => void speak(w)} />
         {paper ? (
           <div className="row pa-get-paper">

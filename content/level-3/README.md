@@ -20,7 +20,7 @@ Every step carries `minGrade` and `maxGrade`, so `level.json` has one lesson id 
 - `k-1.mjs`, `2-5.mjs`, `6-12.mjs`: texts, questions, speaking and writing tasks
 - `check.mjs`: new texts for the check at the end
 - `art.mjs`, `icons.json`, `letters.json`: pictures, drawn with the Level 1 helpers
-- `build.mjs`: makes the lessons and checks them. It stops if an explanation quotes words that are not in the text, if a model answer does not begin with its starter, or if the right answer is too often the longest
+- `build.mjs`: gives all of this to `../long-lessons.mjs`, which makes the lessons for Level 3 and up and checks them. It stops if an explanation quotes words that are not in the text, if a model answer does not begin with its starter, or if the right answer is too often the longest
 
 ## A topic
 
