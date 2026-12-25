@@ -97,7 +97,7 @@ export default {
     order: ['Too little sleep can affect your memory and your mood.', 'I felt stress, so I talked to a friend.'],
   },
   turtles: {
-    talk: { text: 'Welcome, volunteers, and thank you for coming so early. From May to October, we walk this beach every morning and look for turtle tracks. If you find a nest, do not touch the eggs. Call me, and I will mark the place with signs. We also fill in holes and pick up trash. Remember, only about one in a thousand baby turtles survives to become an adult, so every nest matters.', q: [
+    talk: { text: 'Welcome, volunteers, and thank you for coming so early. From May to August, we walk this beach every morning and look for turtle tracks. If you find a nest, do not touch the eggs. Call me, and I will mark the place with signs. We also fill in holes and pick up trash. Remember, only about one in a thousand baby turtles survives to become an adult, so every nest matters.', q: [
       ['Who is the speaker talking to?', 'People who came to help', ['Tourists who want to swim', 'Scientists on a ship'], 'The speaker says, "Welcome, volunteers."'],
       ['What should a volunteer do after finding a nest?', 'Call the speaker', ['Move the eggs', 'Cover it with trash'], 'You hear, "do not touch the eggs. Call me."'],
       ['Why does the speaker say that every nest matters?', 'Very few baby turtles live to be adults.', ['There is only one nest on the beach.', 'The nests are easy to find.'], 'You hear, "only about one in a thousand baby turtles survives."'] ] },
