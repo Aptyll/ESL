@@ -1,0 +1,78 @@
+.long-step {
+  justify-items: stretch;
+  text-align: left;
+  align-content: start;
+}
+.long-step .ask,
+.long-step .speak {
+  text-align: center;
+}
+.long-step h2 {
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.25;
+}
+.long-step .row > h2 {
+  flex: 1;
+}
+.long-step > .picture {
+  justify-self: center;
+}
+.long-split {
+  display: grid;
+  gap: 22px;
+}
+.long-text {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.long-text .picture {
+  width: min(150px, 30vw);
+  justify-self: center;
+}
+article.long-text {
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--pale);
+  font-size: 20px;
+  line-height: 1.55;
+}
+article.long-text .picture {
+  background: var(--paper);
+}
+article.long-text .hear {
+  background: var(--paper);
+}
+.long-answer {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.choices.long-choices {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.choices.long-choices button:not(.hear) {
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 18px;
+  text-align: left;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.meaning {
+  justify-content: center;
+}
+@media (min-width: 760px) {
+  .long-split {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 30px;
+  }
+}
+.learn-mean {
+  font-size: 22px;
+}
+.learn-use {
+  color: var(--muted);
+  font-size: 19px;
+}

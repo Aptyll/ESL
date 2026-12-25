@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { loadFor, saveFor, useProfile } from '../lib/profiles';
 
 /** Levels with lessons. Add a number here once public/levels/N/level.json is ready for students. */
-export const READY = [1];
+export const READY = [1, 3];
 const KEY = 'level';
 
 /** Lesson ids of level 2 and up start with their level, such as 2-day-1. Level 1 came first and has none. */

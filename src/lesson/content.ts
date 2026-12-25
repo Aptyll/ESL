@@ -6,6 +6,9 @@ export interface Item {
   es?: string;
   pic: string;
   kind: 'word' | 'phrase';
+  /** What the word means, in easy English, and a sentence that uses it. Level 3 and up. */
+  mean?: string;
+  use?: string;
   /** What to give a computer voice when the spelling can be read two ways. */
   say?: string;
 }
@@ -22,7 +25,23 @@ type StepKind =
   | { type: 'cloze'; id: string; blank: string; choices: string[] }
   | { type: 'spell'; id: string; copy?: boolean; tiles: string[] }
   | { type: 'order'; id: string; tiles: string[] }
-  | { type: 'match'; ids: string[] };
+  | { type: 'match'; ids: string[] }
+  | { type: 'meaning'; id: string; options: string[] }
+  | {
+      type: 'passage' | 'talk';
+      key: string;
+      title: string;
+      text: string;
+      pic?: string;
+      /** Which question about the text this is, from 0. */
+      part: number;
+      question: string;
+      answer: string;
+      options: string[];
+      why: string;
+    }
+  | { type: 'tell'; key: string; pic?: string; question: string; starter: string; words: string[]; model: string }
+  | { type: 'compose'; key: string; pic?: string; prompt: string; starter: string; words: string[]; checklist: string[]; example: string };
 export interface Unit {
   id: string;
   title: string;
@@ -68,6 +87,11 @@ const skills: Record<Step['type'], Skill | null> = {
   cloze: 'writing',
   spell: 'writing',
   order: 'writing',
+  meaning: 'reading',
+  passage: 'reading',
+  talk: 'listening',
+  tell: 'speaking',
+  compose: 'writing',
 };
 export const skillOf = (s: Step) => skills[s.type];
 
@@ -90,7 +114,7 @@ export const fits = (s: Step, grade: number) => (s.minGrade ?? 0) <= grade && gr
 export const stepsFor = (steps: Step[], grade: number) => steps.filter((s) => fits(s, grade));
 
 /** The items a step is about. A sight word is not an item. */
-export const idsOf = (s: Step): string[] => (s.type === 'match' ? s.ids : s.type === 'sight' ? [] : [s.id]);
+export const idsOf = (s: Step): string[] => (s.type === 'match' ? s.ids : s.type === 'sight' || 'key' in s ? [] : [s.id]);
 
 export const pictureUrl = (level: number, pic: string) => `./levels/${level}/pictures/${pic}.svg`;
 

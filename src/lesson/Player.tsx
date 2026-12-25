@@ -8,6 +8,7 @@ import { VoiceWave } from '../sound/Wave';
 import { Hear, Help } from '../shell/ui';
 import { type Item, type Level, type Skill, type Step, idsOf, pictureUrl, skillOf } from './content';
 import { type ChoiceStep, type Run, type TileStep, advance, answerOf, finished, shuffle, startRun, targetOf } from './logic';
+import { LongStepView, isLong } from './steps/level3';
 import './lesson.css';
 
 interface Props {
@@ -36,12 +37,16 @@ const asks: Record<Step['type'], [string, string]> = {
   say: ['Listen. Then you say it.', 'Escucha. Luego dilo tú.'],
   match: ['Match. Tap a picture, then its word.', 'Une cada dibujo con su palabra.'],
   do: ['Listen. Do it!', 'Escucha. ¡Hazlo!'],
+  // These have screens of their own, in steps/level3.tsx.
+  ...{ meaning: ['', ''], passage: ['', ''], talk: ['', ''], tell: ['', ''], compose: ['', ''] },
 };
 /** In these the words are what the student must work out, so nothing is read aloud first. */
 const silent: Step['type'][] = ['read', 'label', 'cloze', 'match'];
 const itemOf = (level: Level, s: Step): Item =>
   s.type === 'sight' ? { text: s.text, pic: '', kind: 'word' } : level.items[idsOf(s)[0]];
 const hear = (i: Item, rate?: number) => void speak(i.say ?? i.text, rate);
+/** A new word is followed by its meaning and its sentence. */
+const spoken = (i: Item) => [i.say ?? i.text, i.mean, i.use].filter(Boolean).join('. ');
 
 export function Player({ level, steps, check = false, onItem, from, onStep, onFinish, onQuit }: Props) {
   const [run, setRun] = useState(() => from ?? startRun(steps));
@@ -86,7 +91,11 @@ export function Player({ level, steps, check = false, onItem, from, onStep, onFi
           <i style={{ width: `${(run.at / run.queue.length) * 100}%` }} />
         </div>
       </div>
-      <StepView key={run.at} level={level} step={step} check={check} newKind={before !== step.type} onDone={next} />
+      {isLong(step) ? (
+        <LongStepView key={run.at} level={level} step={step} check={check} onDone={next} />
+      ) : (
+        <StepView key={run.at} level={level} step={step} check={check} newKind={before !== step.type} onDone={next} />
+      )}
     </div>
   );
 }
@@ -118,7 +127,7 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
     let live = true;
     void (async () => {
       if (readAsk) await speak(ask);
-      if (live && !silent.includes(step.type)) hear(item);
+      if (live && !silent.includes(step.type)) step.type === 'learn' ? void speak(spoken(item)) : hear(item);
     })();
     return () => {
       live = false;
@@ -163,6 +172,8 @@ function StepView({ level, step, check, newKind, onDone }: StepProps) {
             <div>
               {word}
               <Help es={item.es} />
+              {item.mean && <p className="learn-mean">{item.mean}</p>}
+              {item.use && <p className="learn-use">{item.use}</p>}
             </div>
             {sound}
           </>
@@ -439,7 +450,7 @@ function Tiles({
   );
 }
 
-function Speak({ onDone }: { onDone: () => void }) {
+export function Speak({ onDone }: { onDone: () => void }) {
   const { state, live: stream, start, stop, play } = useRecorder();
   useEffect(() => {
     if (state === 'recorded') onDone();

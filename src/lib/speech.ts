@@ -45,7 +45,16 @@ export async function speak(text: string, rate = NORMAL): Promise<void> {
     }
   }
   if (!('speechSynthesis' in window)) return setBroken(true);
-  await new Promise<void>((done) => {
+  // Chrome cuts off clips longer than about 15 seconds, so a longer text is read one sentence at a time.
+  const parts = text.length > 150 ? (text.match(/[^.!?]+(?:[.!?]+["”]?\s*|$)/g) ?? [text]) : [text];
+  for (const part of parts) {
+    if (mine !== turn) return;
+    await say(part, rate);
+  }
+}
+
+function say(text: string, rate: number) {
+  return new Promise<void>((done) => {
     const u = new SpeechSynthesisUtterance(text);
     const voices = speechSynthesis.getVoices();
     u.lang = 'en-US';

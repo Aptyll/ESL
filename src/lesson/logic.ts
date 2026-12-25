@@ -40,7 +40,7 @@ export interface SavedRun {
   steps: string;
   run: Run;
 }
-const keyOf = (s: Step) => `${s.type}:${s.type === 'sight' ? s.text : idsOf(s).join()}`;
+const keyOf = (s: Step) => `${s.type}:${s.type === 'sight' ? s.text : 'key' in s ? s.key : idsOf(s).join()}`;
 const signature = (steps: Step[]) => steps.map(keyOf).join(' ');
 export const saveRun = (page: string, steps: Step[], run: Run): SavedRun => ({ page, steps: signature(steps), run });
 export const resume = (saved: SavedRun | null, page: string, steps: Step[]): Run | null =>
@@ -111,11 +111,13 @@ export function practiceSteps(level: Level, p: LevelProgress, skill: Skill, grad
   // Speaking needs no wrong answers, so every word the student has met will do.
   const pool: Step[] =
     skill === 'speaking'
-      ? p.words.filter((id) => id in level.items).map((id) => ({ type: 'say', id }))
+      ? [...p.words.filter((id) => id in level.items).map((id): Step => ({ type: 'say', id })), ...fromLessons.filter((s) => s.type === 'tell')]
       : fromLessons;
   const seen = new Set<string>();
   const unique = shuffle(pool, random).filter((s) => {
-    const key = s.type === 'sight' ? `sight ${s.text}` : idsOf(s).join();
+    // Writing a paragraph takes a while, so it stays in the lesson.
+    if (s.type === 'compose') return false;
+    const key = s.type === 'sight' || 'key' in s ? keyOf(s) : idsOf(s).join();
     return !seen.has(key) && seen.add(key);
   });
   return unique.length < 2 ? [] : unique.slice(0, size);

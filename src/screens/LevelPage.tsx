@@ -1,7 +1,8 @@
-import { useLevel, pictureUrl } from '../lesson/content';
+import { pictureUrl, stepsFor, useLevel } from '../lesson/content';
 import { READY, useCurrentLevel } from '../lesson/levels';
 import { nextLesson } from '../lesson/logic';
 import { useProgress } from '../lesson/useProgress';
+import { useProfile } from '../lib/profiles';
 import { Icon } from '../shell/Icon';
 import { EmptyPage, Hear, Help } from '../shell/ui';
 import { LoadError } from './LessonPage';
@@ -30,6 +31,7 @@ export function LevelPage({ n }: { n: number }) {
 function Lessons({ n }: { n: number }) {
   const { level, failed, retry } = useLevel(n);
   const [progress] = useProgress(n);
+  const grade = useProfile()?.grade ?? 0;
   const [current, setCurrent] = useCurrentLevel();
   if (failed) return <LoadError retry={retry} />;
   if (!level) return null;
@@ -40,7 +42,7 @@ function Lessons({ n }: { n: number }) {
       <span>{label}</span>
       {l.id in progress.done ? (
         <span className="row" style={{ gap: 6 }}>
-          {l.check && `Best ${progress.done[l.id]} of ${l.steps.length}`}
+          {l.check && `Best ${progress.done[l.id]} of ${stepsFor(l.steps, grade).length}`}
           <Icon name="check" width={3.2} />
           <span className="unseen-label">Done</span>
         </span>
