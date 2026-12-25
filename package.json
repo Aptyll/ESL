@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "content": "node content/level-1/build.mjs && node content/level-2/build.mjs && node content/level-3/build.mjs",
+    "content": "node content/level-1/build.mjs && node content/level-2/build.mjs && node content/level-3/build.mjs && node content/level-4/build.mjs",
     "publish:root": "rm -rf assets levels && cp -R dist/. ."
   },
   "dependencies": {
