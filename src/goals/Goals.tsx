@@ -1,6 +1,11 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
+import caverns from '../assets/scenes/caverns.svg';
+import delta from '../assets/scenes/delta.svg';
+import mountains from '../assets/scenes/mountains.svg';
 import night from '../assets/scenes/night.svg';
+import pines from '../assets/scenes/pines.svg';
 import shore from '../assets/scenes/shore.svg';
+import space from '../assets/scenes/space.svg';
 import rocket from '../assets/rocket.svg';
 import { useLevel } from '../lesson/content';
 import { useProgress } from '../lesson/useProgress';
@@ -292,6 +297,9 @@ export function GoalsSummary({ onStart }: Props) {
   );
 }
 
+/** The view above the Today page for levels 1 to 6. */
+const scenes = [shore, delta, pines, caverns, mountains, space];
+
 interface Stop {
   n: number;
   place: string;
@@ -303,10 +311,12 @@ export function GoalsPage({ stop, onStart }: Props & { stop: Stop }) {
   const grade = profile?.grade ?? 4;
   const state = useGoals();
   const now = useNow();
-  // Every student is at the Gulf Shore until other levels have lessons. Then each place needs its own scene.
   return (
     <>
-      <div className="goals-scene" style={{ backgroundImage: `url("${shore}")` }}>
+      <div
+        className={`goals-scene${stop.n === 6 ? ' goals-scene-dark' : ''}`}
+        style={{ backgroundImage: `url("${scenes[stop.n - 1]}")` }}
+      >
         <div>
           <h1>Hi, {profile?.name}!</h1>
           <p className="goals-place">

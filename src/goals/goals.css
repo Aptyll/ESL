@@ -278,6 +278,9 @@ ol.goals-week {
   font-size: clamp(28px, 7.5vw, 48px);
   overflow-wrap: anywhere;
 }
+.goals-scene-dark h1 {
+  color: var(--paper);
+}
 .goals-place {
   display: inline-block;
   margin-top: 10px;
