@@ -41,7 +41,6 @@
   top: var(--y);
   width: 0;
   height: 0;
-  scroll-margin: 60px 0 calc(var(--tabbar) + 90px);
 }
 .stop button {
   position: absolute;
@@ -119,6 +118,7 @@
   }
   .stop {
     left: var(--tx);
+    scroll-margin: 60px 0 calc(var(--tabbar) + 90px);
     top: var(--ty);
   }
   .stop button {
