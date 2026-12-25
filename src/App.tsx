@@ -1,14 +1,15 @@
-import { GoalsPage } from './goals';
+import { GoalsDone, GoalsPage } from './goals';
 import { SKILLS, type Skill } from './lesson/content';
 import { useProfile } from './lib/profiles';
 import { go, useRoute } from './lib/router';
+import { PracticeArea } from './practice/PracticeArea';
+import { isPracticeRoute } from './practice/routes';
 import { LessonPage, SkillPage } from './screens/LessonPage';
 import { LevelPage } from './screens/LevelPage';
 import { PathPage } from './screens/PathPage';
 import { Welcome } from './screens/Welcome';
 import { WordsPage } from './screens/WordsPage';
 import { Shell } from './shell/Shell';
-import { EmptyPage } from './shell/ui';
 
 export function App() {
   const profile = useProfile();
@@ -31,8 +32,9 @@ export function App() {
 function page(route: string) {
   const level = /^level-([1-6])$/.exec(route)?.[1];
   if (level) return <LevelPage n={Number(level)} />;
-  if (route === 'practice' || route.startsWith('practice-')) return <EmptyPage title="Practice" />;
+  if (isPracticeRoute(route)) return <PracticeArea route={route} />;
   if (route === 'today') return <GoalsPage onStart={(skill) => go(`skill-${skill}`)} />;
+  if (route === 'goals-done') return <GoalsDone onClose={() => go('today')} />;
   if (route === 'words') return <WordsPage />;
   return <PathPage />;
 }

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import tall from '../assets/scenes/path-tall.svg';
 import wide from '../assets/scenes/path-wide.svg';
 import { GoalsSummary } from '../goals';
@@ -10,7 +11,7 @@ import './path.css';
 
 /** Places on the two map pictures, in percent: [wide x, wide y, tall x, tall y]. */
 const stops = [
-  { n: 1, name: 'Entering', place: 'Gulf Shore', at: [9, 83.7, 21.8, 89.7] },
+  { n: 1, name: 'Entering', place: 'Gulf Shore', at: [9, 83.7, 21.8, 87.2] },
   { n: 2, name: 'Emerging', place: 'River Delta', at: [25.6, 77.7, 73, 78.5] },
   { n: 3, name: 'Developing', place: 'Pine Woods', at: [44.8, 83.7, 27, 68] },
   { n: 4, name: 'Expanding', place: 'Caverns', at: [58.2, 65.5, 73, 54.5] },
@@ -24,6 +25,11 @@ export function PathPage() {
   const profile = useProfile();
   const { level } = useLevel(CURRENT);
   const [progress] = useProgress(CURRENT);
+  // On short screens the map is taller than the window. Open it where the student is.
+  const here = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    here.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
   const total = level?.lessons.length ?? 0;
   const done = level?.lessons.filter((l) => l.id in progress.done).length ?? 0;
   return (
@@ -46,7 +52,7 @@ export function PathPage() {
             const style = { '--x': `${x}%`, '--y': `${y}%`, '--tx': `${tx}%`, '--ty': `${ty}%` } as React.CSSProperties;
             const current = s.n === CURRENT;
             return (
-              <li key={s.n} style={style} className={current ? 'stop current' : 'stop'}>
+              <li key={s.n} ref={current ? here : undefined} style={style} className={current ? 'stop current' : 'stop'}>
                 <button
                   type="button"
                   onClick={() => go(`level-${s.n}`)}

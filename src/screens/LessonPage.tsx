@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import rocket from '../assets/rocket.svg';
 import { recordActivity } from '../goals';
 import { Picture, Player } from '../lesson/Player';
@@ -25,7 +25,18 @@ export function LoadError({ retry }: { retry: () => void }) {
   );
 }
 
-const record = (skill: Skill, seconds: number) => void recordActivity({ skill, seconds });
+/** Reports items to the daily goals, and remembers whether one of them finished the day's goals. */
+function useGoals() {
+  const met = useRef(false);
+  return {
+    record: (skill: Skill, seconds: number) => {
+      if (recordActivity({ skill, seconds })) met.current = true;
+    },
+    /** The last button of a lesson: shows the goals reward if it was just earned. */
+    leave: (to: string) => go(met.current ? 'goals-done' : to),
+    met,
+  };
+}
 
 /** One lesson of a level, such as #lesson-hello-1. */
 export function LessonPage({ id }: { id: string }) {
@@ -33,6 +44,7 @@ export function LessonPage({ id }: { id: string }) {
   const [progress, setProgress] = useProgress(1);
   const grade = useProfile()?.grade ?? 0;
   const [run, setRun] = useState<Run | null>(null);
+  const goals = useGoals();
   const lesson = level?.lessons.find((l) => l.id === id);
   const steps = useMemo(() => (lesson ? stepsFor(lesson.steps, grade) : []), [lesson, grade]);
   if (failed) return <LoadError retry={retry} />;
@@ -53,7 +65,7 @@ export function LessonPage({ id }: { id: string }) {
         level={level}
         steps={steps}
         check={lesson.check}
-        onItem={record}
+        onItem={goals.record}
         onQuit={() => go('level-1')}
         onFinish={(r) => {
           setProgress(completeLesson(progress, { ...lesson, steps }, r));
@@ -70,7 +82,8 @@ export function LessonPage({ id }: { id: string }) {
       line={lesson.check ? 'You finished the check.' : 'You finished the lesson.'}
       es={lesson.check ? 'Terminaste la prueba.' : 'Terminaste la lección.'}
       words={steps.flatMap((s) => (s.type === 'learn' ? [s.id] : []))}
-      more={next ? { label: 'Next lesson', run: () => go(`lesson-${next.id}`) } : undefined}
+      more={next ? { label: 'Next lesson', run: () => goals.leave(`lesson-${next.id}`) } : undefined}
+      onGoals={() => goals.leave('today')}
     />
   );
 }
@@ -80,6 +93,7 @@ export function SkillPage({ skill }: { skill: Skill }) {
   const { level, failed, retry } = useLevel(1);
   const [progress] = useProgress(1);
   const grade = useProfile()?.grade ?? 0;
+  const goals = useGoals();
   const [round, setRound] = useState(0);
   const [done, setDone] = useState(false);
   // A new set each round, and the same set while the student works through it.
@@ -93,7 +107,7 @@ export function SkillPage({ skill }: { skill: Skill }) {
   if (!steps.length) return <LessonPage id={(nextLesson(level, progress) ?? level.lessons[0]).id} />;
   if (!done)
     return (
-      <Player key={round} level={level} steps={steps} onItem={record} onQuit={() => go('today')} onFinish={() => setDone(true)} />
+      <Player key={round} level={level} steps={steps} onItem={goals.record} onQuit={() => go('today')} onFinish={() => setDone(true)} />
     );
   return (
     <Finish
@@ -105,10 +119,12 @@ export function SkillPage({ skill }: { skill: Skill }) {
       more={{
         label: 'Keep going',
         run: () => {
+          if (goals.met.current) return goals.leave('today');
           setRound(round + 1);
           setDone(false);
         },
       }}
+      onGoals={() => goals.leave('today')}
     />
   );
 }
@@ -120,8 +136,9 @@ interface FinishProps {
   es: string;
   words: string[];
   more?: { label: string; run: () => void };
+  onGoals: () => void;
 }
-function Finish({ level, title, line, es, words, more }: FinishProps) {
+function Finish({ level, title, line, es, words, more, onGoals }: FinishProps) {
   return (
     <div className="finish">
       <div className="sky">
@@ -147,7 +164,7 @@ function Finish({ level, title, line, es, words, more }: FinishProps) {
           </div>
         )}
         <div className="row">
-          <button type="button" className="btn quiet" onClick={() => go('today')}>
+          <button type="button" className="btn quiet" onClick={onGoals}>
             See my goals
           </button>
           {more && (

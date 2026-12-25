@@ -19,6 +19,7 @@
 .map picture img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1048 / 824;
 }
 .hello {
   position: absolute;
@@ -39,6 +40,8 @@
   left: var(--x);
   top: var(--y);
   width: 0;
+  height: 0;
+  scroll-margin: 60px 0 calc(var(--tabbar) + 90px);
 }
 .stop button {
   position: absolute;
@@ -94,6 +97,9 @@
 @media (max-width: 640px) {
   .path-page aside {
     display: none; /* phones have the Today tab */
+  }
+  .map picture img {
+    aspect-ratio: 390 / 700;
   }
   .hello {
     color: #fff;
