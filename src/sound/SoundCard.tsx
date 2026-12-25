@@ -5,8 +5,12 @@ import { Help } from '../shell/ui';
 import { PlayWave } from './Wave';
 
 interface Props {
-  /** What is read aloud, in order. */
+  /** What is read aloud, in order. The student can ask to see it. */
   lines: string[];
+  /** Read aloud in place of the lines, where the voice needs another spelling. */
+  say?: string;
+  /** No "Show words", because the words would give the answer away. */
+  hideWords?: boolean;
   /** Read before the clip the first time, for students who cannot read the instructions. */
   intro?: string;
   /** Shows the words for good, such as after the question is answered. */
@@ -14,8 +18,8 @@ interface Props {
 }
 
 /** The dark card for listening: play, slow, and the words for a student who needs them. */
-export function SoundCard({ lines, intro, reveal = false }: Props) {
-  const text = lines.join(' ');
+export function SoundCard({ lines, say, hideWords = false, intro, reveal = false }: Props) {
+  const text = say ?? lines.join(' ');
   const [at, setAt] = useState(0);
   const [asked, setAsked] = useState(false);
   const broken = useSyncExternalStore(onSoundChange, soundBroken);
@@ -72,7 +76,7 @@ export function SoundCard({ lines, intro, reveal = false }: Props) {
           Slow
           <Help es="Lento" />
         </button>
-        {!reveal && !broken && (
+        {!reveal && !broken && !hideWords && (
           <button type="button" className="sound-card-extra" aria-pressed={asked} onClick={() => setAsked(!asked)}>
             {asked ? 'Hide words' : 'Show words'}
             <Help es={asked ? 'Ocultar palabras' : 'Ver palabras'} />
