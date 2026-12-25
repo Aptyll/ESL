@@ -4,7 +4,9 @@ import { type Level, prepare } from '../lesson/content';
 import { noProgress } from '../lesson/logic';
 import { type Now, nextUp } from './plan';
 
-const level = prepare(JSON.parse(readFileSync('public/levels/1/level.json', 'utf8')) as Level);
+const file = prepare(JSON.parse(readFileSync('public/levels/1/level.json', 'utf8')) as Level);
+// Without review parts, except in the test about them.
+const level: Level = { ...file, lessons: file.lessons.map((l) => ({ ...l, review: [] })) };
 const [first, second] = level.lessons;
 const today = '2027-01-20';
 const words = first.steps.flatMap((s) => (s.type === 'learn' ? [s.id] : []));
@@ -14,15 +16,22 @@ const goals: Now['goals'] = [
   { skill: 'writing', left: 1 },
 ];
 const now: Now = { level, progress: noProgress, unfinished: null, goals, grade: 4, today };
-const afterFirst = { done: { [first.id]: 9 }, words, lastNew: today };
+const afterFirst = { done: { [first.id]: 9 }, words, lastNew: today, lastId: first.id };
 
 describe("the day's session", () => {
   it('starts with a new lesson', () => {
     expect(nextUp(now)).toBe(`lesson-${first.id}`);
   });
   it('goes back to the lesson the bell cut short', () => {
-    const unfinished = { lesson: second.id, steps: '', run: { queue: [0], at: 0, redo: [], first: {} } };
+    const unfinished = { page: `lesson-${second.id}`, steps: '', run: { queue: [0], at: 0, redo: [], first: {} } };
     expect(nextUp({ ...now, progress: afterFirst, unfinished })).toBe(`lesson-${second.id}`);
+  });
+  it('reviews the new lesson once, on the same day', () => {
+    const withReview = { ...level, lessons: level.lessons.map((l) => ({ ...l, review: l.steps })) };
+    const after = { ...now, level: withReview, progress: afterFirst };
+    expect(nextUp(after)).toBe(`review-${first.id}`);
+    expect(nextUp({ ...after, progress: { ...afterFirst, reviewed: [first.id] } })).toBe('skill-speaking');
+    expect(nextUp({ ...after, today: '2027-01-21' })).toBe(`lesson-${second.id}`);
   });
   it('practices the first open goal after the new lesson', () => {
     expect(nextUp({ ...now, progress: afterFirst })).toBe('skill-speaking');

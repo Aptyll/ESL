@@ -1,4 +1,4 @@
-import { type Item, type Level, type Lesson, type Skill, type Step, skillOf } from './content';
+import { type Item, type Level, type Lesson, type Skill, type Step, idsOf, skillOf } from './content';
 
 export type ChoiceStep = Extract<Step, { choices: string[] }>;
 export type TileStep = Extract<Step, { tiles: string[] }>;
@@ -34,15 +34,17 @@ export const finished = (run: Run) => run.at >= run.queue.length;
 
 /** An unfinished lesson, kept so that a student can go on after the bell. */
 export interface SavedRun {
-  lesson: string;
+  /** The page name, such as lesson-hello-1 or review-hello-1. */
+  page: string;
   /** Which steps the run was for. They change with the student's grade and with new content. */
   steps: string;
   run: Run;
 }
-const signature = (steps: Step[]) => steps.map((s) => `${s.type}:${s.type === 'sight' ? s.text : s.id}`).join(' ');
-export const saveRun = (lesson: string, steps: Step[], run: Run): SavedRun => ({ lesson, steps: signature(steps), run });
-export const resume = (saved: SavedRun | null, lesson: string, steps: Step[]): Run | null =>
-  saved?.lesson === lesson && saved.steps === signature(steps) && !finished(saved.run) ? saved.run : null;
+const keyOf = (s: Step) => `${s.type}:${s.type === 'sight' ? s.text : idsOf(s).join()}`;
+const signature = (steps: Step[]) => steps.map(keyOf).join(' ');
+export const saveRun = (page: string, steps: Step[], run: Run): SavedRun => ({ page, steps: signature(steps), run });
+export const resume = (saved: SavedRun | null, page: string, steps: Step[]): Run | null =>
+  saved?.page === page && saved.steps === signature(steps) && !finished(saved.run) ? saved.run : null;
 
 export interface SkillResult {
   skill: Skill;
@@ -59,8 +61,8 @@ export function resultsOf(steps: Step[], run: Run, items: Level['items']): Skill
     const r = out.get(skill) ?? { skill, correct: 0, total: 0, words: [] };
     r.total++;
     if (run.first[i]) r.correct++;
-    const text = s.type === 'sight' ? s.text : items[s.id].text;
-    if (!r.words.includes(text)) r.words.push(text);
+    const texts = s.type === 'sight' ? [s.text] : idsOf(s).map((id) => items[id].text);
+    for (const text of texts) if (!r.words.includes(text)) r.words.push(text);
     out.set(skill, r);
   });
   return [...out.values()];
@@ -73,18 +75,30 @@ export interface LevelProgress {
   words: string[];
   /** The day the student last finished a lesson for the first time, such as 2027-01-19. */
   lastNew?: string;
+  /** The lesson finished that day. */
+  lastId?: string;
+  /** Lessons whose review part is done. */
+  reviewed?: string[];
 }
 export const noProgress: LevelProgress = { done: {}, words: [] };
 
 export function completeLesson(p: LevelProgress, lesson: Lesson, run: Run, today: string): LevelProgress {
   const score = Object.values(run.first).filter(Boolean).length;
   const met = lesson.steps.flatMap((s) => (s.type === 'learn' ? [s.id] : []));
+  const again = lesson.id in p.done;
   return {
-    lastNew: lesson.id in p.done ? p.lastNew : today,
+    ...p,
+    lastNew: again ? p.lastNew : today,
+    lastId: again ? p.lastId : lesson.id,
     done: { ...p.done, [lesson.id]: Math.max(score, p.done[lesson.id] ?? 0) },
     words: [...new Set([...p.words, ...met])],
   };
 }
+
+export const completeReview = (p: LevelProgress, id: string): LevelProgress => ({
+  ...p,
+  reviewed: [...new Set([...(p.reviewed ?? []), id])],
+});
 
 export const nextLesson = (level: Level, p: LevelProgress) => level.lessons.find((l) => !(l.id in p.done)) ?? null;
 
@@ -101,13 +115,13 @@ export function practiceSteps(level: Level, p: LevelProgress, skill: Skill, grad
       : fromLessons;
   const seen = new Set<string>();
   const unique = shuffle(pool, random).filter((s) => {
-    const key = s.type === 'sight' ? `sight ${s.text}` : s.id;
+    const key = s.type === 'sight' ? `sight ${s.text}` : idsOf(s).join();
     return !seen.has(key) && seen.add(key);
   });
   return unique.length < 2 ? [] : unique.slice(0, size);
 }
 
-function shuffle<T>(list: T[], random: () => number): T[] {
+export function shuffle<T>(list: T[], random: () => number = Math.random): T[] {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

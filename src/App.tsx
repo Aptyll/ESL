@@ -20,6 +20,8 @@ export function App() {
   // Lessons fill the screen, without the tabs.
   const lesson = /^lesson-(.+)$/.exec(route)?.[1];
   if (lesson) return <LessonPage key={route} id={lesson} />;
+  const review = /^review-(.+)$/.exec(route)?.[1];
+  if (review) return <LessonPage key={route} id={review} review />;
   const skill = /^skill-(.+)$/.exec(route)?.[1] as Skill | undefined;
   if (skill && SKILLS.includes(skill)) return <SkillPage key={route} skill={skill} />;
 

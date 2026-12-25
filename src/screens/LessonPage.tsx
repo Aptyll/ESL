@@ -4,7 +4,7 @@ import { recordActivity } from '../goals';
 import { dateKey } from '../goals/logic';
 import { Picture, Player } from '../lesson/Player';
 import { type Level, type Skill, type Step, stepsFor, useLevel } from '../lesson/content';
-import { type Run, type SavedRun, completeLesson, nextLesson, practiceSteps, resume, saveRun } from '../lesson/logic';
+import { type Run, type SavedRun, completeLesson, completeReview, nextLesson, practiceSteps, resume, saveRun } from '../lesson/logic';
 import { useProgress } from '../lesson/useProgress';
 import { loadFor, saveFor, useProfile } from '../lib/profiles';
 import { go } from '../lib/router';
@@ -41,8 +41,8 @@ function useGoals() {
   };
 }
 
-/** One lesson of a level, such as #lesson-hello-1. */
-export function LessonPage({ id }: { id: string }) {
+/** One lesson of a level, such as #lesson-hello-1, or the review after it, such as #review-hello-1. */
+export function LessonPage({ id, review = false }: { id: string; review?: boolean }) {
   const { level, failed, retry } = useLevel(1);
   const [progress, setProgress] = useProgress(1);
   const grade = useProfile()?.grade ?? 0;
@@ -51,7 +51,13 @@ export function LessonPage({ id }: { id: string }) {
   const [saved] = useState(() => loadFor<SavedRun | null>(RUN_KEY, null));
   const goals = useGoals();
   const lesson = level?.lessons.find((l) => l.id === id);
-  const steps = useMemo(() => (lesson ? stepsFor(lesson.steps, grade) : []), [lesson, grade]);
+  const [repeat] = useState(() => id in progress.done);
+  const page = `${review ? 'review' : 'lesson'}-${id}`;
+  const steps = useMemo(() => {
+    if (!lesson) return [];
+    if (review) return stepsFor(lesson.review ?? [], grade);
+    return stepsFor([...((!repeat && lesson.warmup) || []), ...lesson.steps], grade);
+  }, [lesson, review, repeat, grade]);
   if (failed) return <LoadError retry={retry} />;
   if (!level) return null;
   if (!lesson || !steps.length)
@@ -71,11 +77,15 @@ export function LessonPage({ id }: { id: string }) {
         steps={steps}
         check={lesson.check}
         onItem={goals.record}
-        from={resume(saved, lesson.id, steps)}
-        onStep={(r) => saveFor(RUN_KEY, saveRun(lesson.id, steps, r))}
+        from={resume(saved, page, steps)}
+        onStep={(r) => saveFor(RUN_KEY, saveRun(page, steps, r))}
         onQuit={() => go('level-1')}
         onFinish={(r) => {
-          setProgress(completeLesson(progress, { ...lesson, steps }, r, dateKey(new Date())));
+          setProgress(
+            review
+              ? completeReview(progress, id)
+              : completeLesson(progress, { ...lesson, steps }, r, dateKey(new Date())),
+          );
           saveFor(RUN_KEY, null);
           setRun(r);
         }}
@@ -86,8 +96,8 @@ export function LessonPage({ id }: { id: string }) {
     <Finish
       level={level}
       title={lesson.check ? `${right} of ${steps.length}` : 'Great work!'}
-      line={lesson.check ? 'You finished the check.' : 'You finished the lesson.'}
-      es={lesson.check ? 'Terminaste la prueba.' : 'Terminaste la lección.'}
+      line={lesson.check ? 'You finished the check.' : review ? 'You finished the review.' : 'You finished the lesson.'}
+      es={lesson.check ? 'Terminaste la prueba.' : review ? 'Terminaste el repaso.' : 'Terminaste la lección.'}
       words={steps.flatMap((s) => (s.type === 'learn' ? [s.id] : []))}
       onMore={() => goals.leave('session')}
       onGoals={() => goals.leave('today')}
