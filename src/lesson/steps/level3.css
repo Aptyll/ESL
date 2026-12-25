@@ -1,4 +1,5 @@
-.long-step {
+.stage.long-step {
+  grid-template-columns: minmax(0, 1fr);
   justify-items: stretch;
   text-align: left;
   align-content: start;
@@ -63,7 +64,17 @@ article.long-text .hear {
 .meaning {
   justify-content: center;
 }
+/* After the first question a phone shows the question first, so that students need not scroll past the text again. */
+@media (max-width: 759px) {
+  .long-split.again .long-answer {
+    order: -1;
+  }
+}
 @media (min-width: 760px) {
+  .stage.long-step:not(:has(.long-split)) {
+    width: min(100%, 720px);
+    justify-self: center;
+  }
   .long-split {
     grid-template-columns: 1.1fr 1fr;
     gap: 30px;
@@ -75,4 +86,9 @@ article.long-text .hear {
 .learn-use {
   color: var(--muted);
   font-size: 19px;
+}
+/* The practice area gives its word list a place in its own grid. */
+.stage.long-step > .pa-wordlist {
+  grid-area: auto;
+  padding-bottom: 0;
 }

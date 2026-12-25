@@ -19,7 +19,7 @@ const bands = { a: { min: 0, max: 1, texts: a }, b: { min: 2, max: 5, texts: b }
 const textPics = {
   teamwork: { a: ['turns', 'solve'], b: ['team', 'suggest'], c: ['responsible', 'compromise'] },
   storms: { a: ['inside', 'thunder'], b: ['warning', 'lightning'], c: ['warning', 'storm'] },
-  graphs: { a: ['count'], b: ['graph'], c: ['survey'] },
+  graphs: { a: ['more'], b: ['graph'], c: ['survey'] },
   stories: { a: ['lost', 'title'], b: ['brave', 'title'], c: ['narrator', 'travel'] },
   past: { a: ['ride', 'longago'], b: ['past'], c: ['industry'] },
   health: { a: ['wash', 'healthy'], b: ['heart', 'sleep'], c: ['stress', 'affect'] },

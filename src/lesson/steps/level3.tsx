@@ -112,7 +112,7 @@ function Text({ level, step, check, onDone }: Of<'passage' | 'talk'>) {
           text={talk ? 'Listen. Then answer.' : young ? 'Listen and read. Then answer.' : 'Read. Then answer.'}
           es={talk ? 'Escucha. Luego responde.' : young ? 'Escucha y lee. Luego responde.' : 'Lee. Luego responde.'}
         />
-        <div className="long-split">
+        <div className={!talk && step.part ? 'long-split again' : 'long-split'}>
           {talk ? (
             <div className="long-text">
               {step.pic && <Picture level={level} pic={step.pic} />}
@@ -276,7 +276,7 @@ function Compose({ level, step, onDone }: Of<'compose'>) {
   useEffect(() => {
     if (grade <= 1) void speak(step.prompt);
   }, []);
-  useEffect(() => scrollTo(0, 0), [checking]);
+  useEffect(() => void scrollTo(0, 0), [checking]);
   const count = text.trim().split(/\s+/).filter(Boolean).length;
   if (checking)
     return (
